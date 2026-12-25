@@ -1,0 +1,293 @@
+\section{The mixed fold}\label{cu:sec:mixed}
+
+\subsection{Reading from opposite ends}
+In the retained list give even times sign \(+1\) and odd times sign
+\(-1\). Rotate immediately after the shortest prefix of minimum sum.
+On wrapping around add \(T\) to the times. Every prefix now has
+nonnegative sum, and the total is zero. Cut this list after any
+\(j\) letters. Read the first \(j\) forward, calling evens primary,
+and the rest backward, calling odds primary. In either reading call
+the other parity secondary and use elapsed time in that direction.
+Both readings have the same nonnegative excess \(d\) of primaries
+over secondaries. Every prefix of either reading also has nonnegative
+excess. Together they contain \(k+d\) primaries and \(k-d\) secondaries.
+
+Give a primary weight 5 and a secondary weight \(-3\). On each
+reading split off the shortest nonempty suffix of nonnegative weight
+and repeat to the left. Every prefix has nonnegative weight, so this
+works. In a piece every proper nonempty suffix has negative weight.
+Its first letter is primary, and if the last is primary the piece is
+that single letter. In a nonsingleton piece with \(b\) primaries and
+\(a\) secondaries, removing the first letter leaves negative weight, so
+\begin{equation}\label{cu:eq:piece}
+ 0\le5b-3a<5,\qquad
+ \#\{\text{secondaries in last }z\text{ letters}\}>5z/8
+\end{equation}
+for every proper nonempty suffix of length \(z\). Every prefix of
+the piece has nonnegative weight by subtraction.
+
+Call a primary a \emph{site} and the run of secondaries immediately
+after it its \emph{target}, possibly empty. Denote the target size
+at site \(i\) by \(y_i\), numbering sites from 0 within the piece.
+Charge that site
+\begin{equation}\label{cu:eq:bill}
+ p_i=3\min(2,y_i)+2
+ [\,y_i\ge3,\ i>0,\ y_{i-1}=0,\ \text{previous nonempty target
+ was not a singleton}\,].
+\end{equation}
+The history test looks back through the whole reading, and passes if
+there was no such target. The other tests are local to the piece.
+Let \(p=\sum_i p_i\) and let \(P\) sum these prices over both readings.
+For example, targets \(0,3\) at the start of a reading have price
+\(0+8\), leaving one third of a secondary uncharged. A preceding
+singleton suppresses the extra two units. The next rule makes an
+extra site available precisely when this exception could matter.
+
+\subsection{What a piece can earn}
+Process the pieces from left to right. A site may be kept as a marker
+or omitted. Omitting it leaves its time available for an excursion.
+A marker with no excursion is ordinary. It earns one direct contact
+when the next site exists in this piece, the target is nonempty,
+the time gap exceeds two and the last target time is one step before
+the next site. This is the basic interval of \cref{cu:sec:frame}.
+The last site has no direct credit.
+
+On a nonsingleton piece with \(b<228\), if the previous piece paid
+zero, borrow its last marker. Remove that marker and prefix the current
+list by it with empty target and no direct credit. This only changes
+the optimization, never \eqref{cu:eq:bill}. As shown below the borrowed
+marker was ordinary with no credit and will be kept. Write \(l\) for
+the number of sites including any loan. The phase is the number of
+markers already kept, modulo four, after removing the loan.
+
+An action either keeps one ordinary site or keeps one or two ordinary
+\emph{reserves}, keeps a branch start \(j\), and omits the next \(q\)
+sites. Its endpoint will be the next kept marker. Reserves precede the
+start immediately and belong to the action. Write \(h\ge1\) for the
+height parameter. Define \(A(u,v)\) to mean that \(q\ge u\) and
+\[
+                         \sum_{i=j+u}^{j+q} y_i\ge v .
+\]
+Thus we can use \(u\) omitted primaries followed by \(v\) secondaries
+before the endpoint. Put \(a_0=y_j\), \(a_1=y_{j+1}\), and \(a_q=y_{j+q}\).
+A start is in phase 2 when its \emph{emitted} zero-based rank is
+2 modulo 4, counting the reserves.
+
+\begin{table}[tb]
+\centering\small
+\caption{Actions in the mixed fold. A branch needs \(h\le q\),
+\(a_q>0\) and a strictly positive payment \(2(c-f)-3q\).
+Here \(c\) is the contact count and \(f\) a collision allowance.
+Only the last row takes two reserves.}\label{cu:tab:menu}
+\begin{tabular}{@{}lccp{.56\linewidth}@{}}
+\toprule
+Action & \(c\)&\(f\)& Further conditions\\
+\midrule
+Plain & \(2h-1\)&0& \(A(h,h+1)\), phase 2 if \(h>4\)\\
+Tip & \(2h\)&0& \(A(h,h+2)\), phase 2 if \(h>4\)\\
+Extra & \(2h+1\)&0& \(A(h,h+3)\). For \(h=2,3\) require \(q\le h+1\).
+Otherwise \(4\le h\le28,\ q\le37\), phase 2\\
+Coupled & \(2q+1\)&0& \(h=q\le3,\ a_0\ge3,\ a_q\ge q+2\)\\
+Boosted & \(2q+2\)&0& \(h=q\le3,\ a_0\ge3,\ a_q\ge q+3\)\\
+Octet & 8 &0& \(h=q=2\) and the test below\\
+Double & \(3h\)&16& \(A(h+2,h+4)\), phase 2\\
+Double & \(3h\)&8& \(A(h+2,h+4)\), phase 2\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The optimizer distinguishes two boosted cases according to whether \(a_0=3\)
+and the last secondary there immediately precedes the next primary.
+The octet requires \((a_0,a_1,a_q)\) to dominate one of
+\((7,0,7),(4,6,6),(6,6,4)\), or to have a 3 at one end with both
+other entries at least 6. In the latter case require that end to
+lack direct credit, and for a final 3 require another site in the
+piece after it. These tests specify the full menu in the verified
+implementation. The numerical argument uses only tips, extras,
+coupled and boosted actions and doubles.
+
+For \(b<228\) maximize the sum \(v\) of the doubled payments from
+\cref{cu:tab:menu}, adding twice every direct credit on ordinary sites,
+including reserves. Break ties by maximizing the number of kept
+markers. A suffix table indexed by the next site and phase suffices.
+For each fitting action add its value to the best value on the suffix
+after it, advancing the phase by the number kept. The empty suffix
+pays zero. This recurrence is exact by splitting at the first action.
+Payment zero forces an all-ordinary schedule, justifying the loan rule.
+
+For \(b\ge228\) do not borrow. Keep the first \(c_0\in\{2,3,4,5\}\)
+sites so the last is in phase 2. If \(m\) secondaries occur among
+the last \(b\) letters, take a one-reserve double at this last kept
+site with
+\[
+             h=m-c_0-2,\qquad q=b-c_0 .
+\]
+Ignore all direct credits in this case. Before that suffix there
+are exactly \(m=c_0+h+2\) primary sites, and the suffix supplies
+at least \(h+4\) secondaries. By \eqref{cu:eq:piece},
+\begin{equation}\label{cu:eq:long}
+ v=6h-32-3q\ \ge\ 6\floor{5b/8}-3b-53 .
+\end{equation}
+Thus \(10v\ge3\floor{5b/3}+1\ge3a+1\). For \(b=228,\ldots,233\)
+the margins from \eqref{cu:eq:long} are \(9,36,0,24,51,15\), respectively.
+For \(b\ge234\) use \(8\floor{5b/8}\ge5b-7\), which gives
+\(10v\ge(15b-1165)/2\ge5b+1\).
+
+\begin{lemma}[Local payment]\label[lemma]{cu:lem:payment}
+Let \(u=1\) initially and after a positive piece, and \(u=0\)
+after a zero piece. For each piece,
+\[
+ v>0\ \Longrightarrow\ 3a+1\le p+10v,\qquad
+ v=0\ \Longrightarrow\ 3a\le p+u .
+\]
+\end{lemma}
+\begin{proof}
+The long case follows from \eqref{cu:eq:long}. In a zero piece a target
+of size at least three cannot end at or beyond the third site counting
+any loan. Otherwise one reserve and a height-one tip omitting the site
+with that target earn \(4-3=1\). By prefix capacity the only remaining
+possibility is \(0,3\) at the first two sites with no loan. If the last
+nonempty target before the piece was a singleton, the preceding piece
+was either a single primary or a primary followed by one secondary.
+Indeed that last pair already has nonnegative weight. Even with a
+loan either piece pays zero, forcing a loan now. Thus the extra two
+units in \eqref{cu:eq:bill} apply, and absence of a loan gives \(u=1\).
+All other entries are covered in full. For positive pieces the finite
+argument in \cref{cu:app:trial} proves the first inequality.
+\end{proof}
+
+A positive piece leaves one unit for the next piece. A zero piece
+leaves none. Summing the lemma, using one initial unit on each arm,
+gives \(3(k-d)\le P+10V+2\) where \(V\) is the total of the \(v\)'s.
+
+\subsection{Finding the meeting point}
+Write \(S(j)\) for the number of markers after processing a prefix
+of length \(j\) in one reading. A piece contributes between 1 and
+\(\min(b,227)\) net markers. A loan still leaves a positive increment
+since at least two markers are kept in an extended piece.
+Omissions number at most \(b-1\le3a/5\) per piece. If a prefix has
+\(p_0\) primaries it follows that \(S(j)\ge2p_0/5\).
+
+Appending a primary adds exactly one marker. Appending a secondary
+can increase the count by at most 226, even though it may change
+many earlier decisions. Indeed let \(i\) start the new last piece.
+Writing \(W\) for cumulative weight, we have
+\(W(i)\le W(j+1)< W(s)\) for \(i<s<j+1\).
+Thus \(i\) was a boundary at the previous end \(j\) as well.
+To see this, a backward shortest-suffix split cannot step past \(i\)
+while starting from a later endpoint of weight at least \(W(i)\).
+The old count was at least \(S(i)+1\), the new one at most
+\(S(i)+227\).
+
+At cut \(j\) subtract the reverse count on \(2k-j\) letters from
+the forward count on \(j\). The difference starts negative and ends
+positive. Its upward steps are at most \(1+226\) since the letter
+crossing the cut is primary in exactly one reading. Take the closer
+to zero of the first nonnegative difference and its predecessor.
+The counts differ by at most 113. Computing every prefix from scratch
+is already polynomial.
+
+\subsection{Keeping four tracks of equal length}
+Let \(s\) be the smaller count at this meeting, put
+\(\ell=\floor{s/8}-1\) and retain \(m=8\ell\) markers per arm,
+so that \(n=m/2\) in \cref{cu:sec:frame}. We have \(s\ge2086\)
+even for \(k\ge11000\), since the sum of the counts is at least
+\(2k/5\). Each arm has at most \(5(s+114)/2\) secondaries, less than
+both \(22\ell\) and \(12(2\ell+1)\) at these sizes.
+
+For each marker let its net credit be \(c-f\), using \(c=0,1\)
+on ordinary markers. If \(S_0,S_1\) are the two original counts, then
+\begin{equation}\label{cu:eq:emitted}
+              3(k+d)+V=3(S_0+S_1)+2\sum(c-f).
+\end{equation}
+This counts the cost of the omissions once. Borrowing rewrites a
+zero-credit marker and leaves the identity unchanged. Charge a
+\emph{demand} of \(h+4\) secondaries to a double, \(\ceil{c/2}\)
+otherwise. The action tests provide this many from disjoint targets,
+reserving the ordinary targets separately. A double has \(h\ge8\)
+by positive payment. Off phase 2 every marker earns at most eight.
+A single earns at most 62 anywhere. Indeed for a plain or tipped
+single with \(h\ge32\), a one-reserve double of height \(h-3\)
+uses weaker supplies at the same phase with the same omissions,
+and \(6h-50>4h\) improves the optimum.
+
+Group markers by fours. Protect a block containing a double of
+height at least 18. Such a double starts at offset 2, so if it is
+terminal append one dummy to complete the block. Discard the remaining
+incomplete tail, losing at most \(3\cdot62\) per arm. With \(B\)
+complete blocks there are at least \(2\ell+1\), fewer than \(\ell\)
+protected ones and at most \(2\ell+1\) of demand at least 12.
+Remove the first \(u=B-2\ell-1\) blocks of demand below 12.
+Each costs at most 22 since it contains no double. From the remaining
+\(2\ell+1\) remove the first unprotected block of zero-based index
+at least \(\ell\). This costs at most \(8+8+62+8=86\), also
+covering any unprotected double. The first \(\ell\) surviving blocks
+form the ascending track and the rest the descending track.
+
+Make the intervals starting at both track ends, the first marker,
+the first two markers of the descending track and the predecessor
+of every broken block join ordinary with no credit. Each affected
+start is off phase 2, so the loss is at most \(8(u+1+5)\).
+No active start loses its preceding ordinary interval, and two-reserve
+starts retain both within their block. Including incomplete tails,
+the per-arm loss is at most \(30u+320\). Since \(8\le s-m\le15\)
+and the discrepancy is at most 113, the total excess count over
+\(2m\) is at most 144, and the two \(u\)'s sum to at most 34,
+even with dummies. The loss in score units in \eqref{cu:eq:emitted}
+is therefore at most
+\[
+                 30\cdot34+640+3\cdot144/2=1876.
+\]
+
+If no block was skipped at the turn, the first descending block
+is protected by the deletion rule. In this case advance the first
+three descending markers by three \emph{primary ranks} each. The
+double at the third can give up three omitted primaries by reducing
+its height by three. The two preceding intervals were silenced.
+The turn now spans at least four primary ranks in either case and
+has even length at least eight. A terminal dummy takes the last
+time of primary parity at or before the last retained letter of
+the arm. Reduce the preceding double's height by one and leave one
+last secondary unused. Its preceding secondary is at least two steps
+earlier. Thus even the shortened double has its required samples
+strictly before the dummy. The two changes cost at most 12 per arm.
+All other surviving branches retain their actual sites and supplies.
+Both gaps joining the arms are positive odd lengths because the arms
+occupy disjoint arcs with opposite endpoint parities.
+
+\subsection{Resolving collisions simultaneously}\label{cu:sec:shift}
+For a branch starting at rank \(i\) call its effective rank \(u=i\)
+unless it moves, in which case \(u=i-1\). In the coordinates of
+\cref{cu:lem:frame} before exchange, the private rays of a basic interval
+belong to its rank alone. Other points of a branch lie in
+\[
+    x+2\le y,\quad x<t,\quad y\ge1,\quad
+    0\le x+y-2r'<4,\qquad
+    r'=\begin{cases}u&\text{ascent},\\m-2-u&\text{descent}.\end{cases}
+\]
+Singles remain in \(z\le0\) on ascent and \(z\ge1\) on descent.
+Only doubles may cross layers. The local drawings in \cref{cu:app:routes}
+allow a double to move its exterior one rank earlier while keeping
+both endpoints and its payment. This is why two reserves are valuable.
+
+Two effective starts at distance at least two on one track have
+disjoint exterior bands. Across arms on the same side, only a sum
+of effective ranks in \([m-3,m-1]\) can overlap. For a double at \(i\)
+put \(j=m-2-i\). Its possible opposite hits before any moves are
+\(j-1,j,j+1\), all off phase 2. At most two are active. If there
+are two and the double has two reserves, move it and erase just
+the branch at \(j+1\). Indeed the two hits must be \(j-1,j+1\),
+and \(j,j+2\) are inactive by spacing. Otherwise erase all hits.
+Erasing means using a basic interval at the same times. Charge at
+most eight per erasure to the corresponding double's allowance.
+
+All decisions use the original lists. The two reserves make the
+new same-track spacing at least two. Two opposite doubles originally
+have rank sum divisible by four, so a conflict after moving would
+require original sum \(m\). But the hit at \(j+1\) necessary for
+either move would then be adjacent to the other double. Thus this
+case cannot occur. The remaining gross credits cover the former
+net credits, and \cref{cu:lem:frame} applies. The three matchings lose
+at most nine contacts from \(3m\). Together with the two height
+adjustments this costs at most \(9+24\le548\). Adding 1876 proves
+the second inequality of \eqref{cu:eq:mixed}.

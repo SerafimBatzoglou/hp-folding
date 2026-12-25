@@ -1,0 +1,157 @@
+\section{The 199/500 guarantee for every word}\label{cu:sec:exact}
+
+The obstacle at small \(k\) is that an arbitrary number of \(\HH\)'s of
+the other parity and an arbitrary number of \(\PP\)'s may remain. One
+cannot enumerate all folds up to a fixed input length. Instead we bound
+the number of changes of direction needed by \emph{some} optimum.
+
+\begin{theorem}\label{cu:thm:fixed}
+For each fixed \(K_0\) there is a polynomial-time algorithm that returns
+a legal fold on every input and is exact whenever \(k\le K_0\).
+\end{theorem}
+
+In an optimum mark every minority \(\HH\) and each of its contact
+partners. By \eqref{cu:eq:parity} at most \(5k+2\) positions are marked.
+Preserving all adjacencies among their images at the same times
+preserves every contact. Other residues retain their letters and may
+only add contacts. The algorithm will never have to guess the marks.
+
+\begin{lemma}[Bounded runs]\label[lemma]{cu:lem:runs}
+For a simple cubic walk with at most \(m\) marked times, there is a
+simple walk of the same length preserving every adjacency between
+marked times and having at most \(F(m)\) straight runs, for a computable
+function \(F\) independent of length.
+\end{lemma}
+
+\begin{proof}
+Include both endpoints as anchors, increasing the initial bound by two.
+Empty and one-vertex walks need no construction. Let \(a\) bound the
+current number of anchors. Tile space by cubes of \(L=6a+3\) lattice
+sites per side. Use the same offset modulo \(L\) on the three axes.
+Each anchor excludes at most six offsets that would put it on a face,
+so choose an offset leaving all anchors strictly inside. Every neighbor
+of an anchor is in its cube.
+
+Keep the at most \(a\) cubes containing anchors. Number them from zero
+and translate cube \(j\), formerly centered at \(z\), to center
+\[
+          (u,u,u),\qquad u=2jL+\big((z_1+z_2+z_3)\bmod 2\big).
+\]
+This preserves the color of every translated point and separates the
+cubes' projections on each axis. In particular it preserves all
+adjacencies between anchors. We need the following routing fact.
+
+\medskip\noindent
+\emph{Routing fact.} Distinct boundary sites of these cubes, paired in
+any way, can be joined simultaneously outside the cubes by disjoint
+paths of any prescribed sufficiently large lengths of the correct
+parities. Both the threshold \(B(a)\) and the number of runs per path
+are bounded computably in \(a\).
+
+\smallskip
+Choose one outward face normal at each site. Extend along it to a common
+larger cube centered at zero, of radius at least two beyond all the
+small cubes. On leaving a small cube the signed normal coordinate
+relative to its center strictly dominates both tangents. Thus different
+faces cannot conflict, and extensions from one face are parallel.
+Lines from different cubes have at least one common fixed coordinate
+axis, with disjoint projections. The same observation excludes any
+other small cube.
+
+On each face of the large cube fix tangent axes \(u,v\).
+Order the exits by \((u,v)\), and assign increasing distinct new
+\(u\)-coordinates above all old ones. Extend normally until all
+assigned coordinates are strictly inside the new face. In decreasing
+order of the keys, use successive outer radii to move one exit at a time
+along \(u\) to its new coordinate. Between moves continue normally.
+An unmoved exit at the same \(v\) is behind the moving point, and
+a moved one is beyond its destination. Equal \(u\)'s at different
+\(v\)'s cause no intersection. Strict face dominance separates faces.
+Thus in a bounded number of steps we have distinct lanes indexed by
+the face and the first tangent.
+
+Assign one further, distinct cube radius to each pair, increasing
+the radius by at least two before the first pair. Both ends follow
+their lanes to that shell. Keeping \(u\) fixed, move each toward
+the positive \(v\)-rim. Connect the two rim points by a simple path
+in the connected edge graph of the cube. Approaches to the rim have
+strictly dominant normals and distinct lanes. Rims at different
+radii are disjoint and meet no such approach in its interior.
+
+On one approach replace its first tangential edge by a ladder.
+After reaching the shell, go \(b\) further steps outward, take
+that edge, and return \(b\) steps parallel to the first part
+(\cref{cu:fig:route}). Both columns stay in the same reserved face
+and lane and strictly off every rim, including those of later pairs.
+The first edge is chosen with its two ends strictly inside the face.
+The parallel columns meet the old path only at the two desired ends.
+This adds exactly \(2b\) steps with at most two additional turns
+in the replacement itself. Color preservation makes the required
+increment even. All construction before extension is bounded in
+terms of \(a\). For instance, with \(E=2a\) available exits for
+gaps between anchors, one may take a starting radius
+\(R=2(a+1)L+2\), ramp coordinates \(R+1,\ldots,R+E\), and complete
+all ramps and shells by radius \(R+4E+6\). For arbitrary boundary
+pairings use \(E=aL^3\) instead. The number of sites of this last
+cube bounds the length of each unextended simple connection, so
+this number suffices as \(B(a)\), and \(B(a)+3\) bounds its runs.
+This proves the routing fact.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.55cm,>=Latex,thick]
+\fill[mist] (-.25,-.2) rectangle (5.3,1.9);
+\draw[ink,thin] (-.25,1.9)--(5.3,1.9);
+\draw[ink,dashed] (1.25,1.9)--(2.25,1.9);
+\draw[sea,very thick] (1.25,.15)--(1.25,4.8)--(2.25,4.8)--(2.25,1.9)--(4.8,1.9);
+\foreach \x/\y in {1.25/1.9,2.25/1.9,1.25/4.8,2.25/4.8}
+ \fill[sea] (\x,\y) circle(2pt);
+\draw[<->,clay] (.8,1.9)--node[left,font=\small] {\(b\)}(.8,4.8);
+\node[font=\small,ink] at (3.8,.9) {inside shell};
+\node[font=\small,ink,above] at (4,2.05) {to rim};
+\begin{scope}[xshift=5.5cm]
+\draw[->,thin,ink] (-.3,0)--(5,0) node[right] {\(u\)};
+\draw[->,thin,ink] (0,-.1)--(0,5.1) node[above,font=\small] {radius};
+\foreach \y in {1.3,2.5,3.7}\draw[dashed,ink!38] (0,\y)--(4.9,\y);
+\draw[clay,very thick] (2.3,0)--(2.3,1.3)--(4.6,1.3)--(4.6,4.85);
+\draw[sea,very thick] (1.5,0)--(1.5,2.5)--(3.8,2.5)--(3.8,4.85);
+\draw[ink,very thick] (.7,0)--(.7,3.7)--(3,3.7)--(3,4.85);
+\end{scope}
+\end{tikzpicture}
+\caption{Prescribing the exact length. Left, replacing one edge by three
+segments adds any even number of steps. Right, exits on a common tangent
+line enter separate lanes, with the rightmost exit moving first.}
+\label{cu:fig:route}
+\end{figure}
+
+Return to the consecutive anchor times. Leave unit gaps unchanged.
+For any gap of at least \(T(a)=2L^3+B(a)+1\) steps, follow the old
+walk inward from both ends of the time interval until first reaching
+the respective cube boundaries. Each retained part takes at most
+\(L^3\) steps by simplicity. A lattice step cannot jump the boundary.
+Translate these parts with their cubes. They are mutually disjoint
+except for intended joins at anchors, and their boundary exits are
+distinct. The remaining gap exceeds \(B(a)\) and has the correct
+parity because translation preserved both colors. Apply the routing
+fact to all such gaps at once. If all gaps are now handled, the
+total number of runs is at most \(a(2L^3+B(a)+4)\).
+
+If a nonunit gap shorter than \(T(a)\) occurs, add all its interior
+times as anchors and start over on the original walk. This increases
+the cardinality bound by at most \(T(a)\) and reduces the number
+of nonunit gaps by one. Starting with \(a=m+2\), iterate the bound
+\(a\mapsto a+T(a)\) at most \(m+1\) times and take the maximum of
+the stopping bounds at all stages. This defines \(F(m)\) and proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cu:thm:fixed}]
+Enumerate \(F(5K_0+2)\) directions and lengths from \(0\) through \(N\),
+allowing zero-length runs to pad a description. Include the straight
+walk, discard illegal walks and maximize the true score. There are at
+most \((6(N+1))^{F(5K_0+2)}\) descriptions. Testing every pair of times
+takes polynomial time with signed coordinates of polynomial bit length.
+The lemma applied to an optimum proves exactness in the promised range.
+The machine can include one extra virtual initial step without changing
+the argument.
+\end{proof}

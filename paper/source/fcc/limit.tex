@@ -1,0 +1,131 @@
+\section{Why one block size suffices}\label{fc:sec:limit}
+
+If a block resembles each of its children in a few statistics, one can
+put the children in adjacent rows and shift the rows independently.
+Local coincidence counts then become products of frequencies. This
+is a useful device on a uniform word. The difficulty is that the input
+can be highly nonuniform at every scale relevant to a particular
+construction. The next lemma explains why a strictly positive surplus
+on uniform blocks suffices.
+
+\subsection{A descent by squared frequencies}
+
+A test assigns a bit to each position of a finite gap list. It may
+inspect the entire list. Fix a finite family of $d$ tests, mark each
+position with their values, and pass the marks unchanged to all
+subintervals. This convention matters, for instance, when a pair of
+matched gaps straddles a cut. For an interval $I$ write $\rho_j(I)$
+for the mean of its $j$th bit. Split an interval into $q$ equal children.
+It is \emph{uniform} if
+\[
+                |\rho_j(I_i)-\rho_j(I)|<\epsilon
+                      \qquad(1\le i\le q,\ 1\le j\le d).
+\]
+The gain on any interval is computed from its own gap list.
+
+\begin{lemma}[Uniform blocks suffice]\label{fc:lem:energy}
+Suppose there are tests as above, positive integers $q,b$, a fixed $k$
+and $\epsilon>0$ such that every uniform interval with children of length
+at least $b$ has $10\gn_k(I)\ge |I|$. Then
+Proposition~\ref{fc:prop:fixed} holds.
+\end{lemma}
+\begin{proof}
+On intervals of lengths $bq^j$ put
+\[
+ u(I)=10\gn_k(I)/|I|,\qquad
+ W(I)=(d+1)u(I)-\sum_j\rho_j(I)^2.
+\]
+The average of the child values of $u$ is at most the parent value
+by~\eqref{fc:eq:gain}. For each mark the corresponding means average
+exactly. Expanding squares gives
+\[
+ \sum_{i=1}^q W(I_i)+
+   \sum_{i=1}^q\sum_j(\rho_j(I_i)-\rho_j(I))^2\ \le\ qW(I).
+\]
+If $W(I)\le0$ at a nonleaf, $I$ cannot be uniform, since then
+$W(I)\ge (d+1)-d=1$. Some child therefore has
+$W(I_i)\le W(I)-\epsilon^2/q$. On the other hand, zero score
+already gives $u\ge-10\cdot3(29380+5876)=-1057680$. Choose
+$N$ with $N\epsilon^2/q>1057680(d+1)+d$. A nonpositive root at
+length $M=bq^N$ would give an impossible leaf by descent. Every
+unmarked list of that length admits the marks, so it has positive gain.
+\end{proof}
+
+\subsection{What a counterexample must look like}
+
+Suppose henceforth that Proposition~\ref{fc:prop:fixed} fails. By
+Lemma~\ref{fc:lem:energy}, for each integer $s\ge2$ and each finite set
+of tests there is an interval of $h=2s^3m$ gaps, $m\ge s$, such that
+\begin{enumerate}
+\item the $2s^3$ successive pieces of length $m$ all agree with the
+whole interval to within $1/s$ on each chosen test,
+\item $10\gn_s<h$, with run budget $(s+1)h$.
+\end{enumerate}
+The ambient word and location of the interval are part of the sample.
+In particular the order of quantifiers permits $m$ to depend on all
+other choices.
+
+Take a simultaneous limit, with $s$ tending to infinity and each fixed
+finite set of tests eventually included. More explicitly, order the
+pairs consisting of $s$ and a finite set by increase and inclusion,
+choose one sample per pair and extend the filter of tails to an
+ultrafilter. Every bounded real statistic then has a limit, since its
+range has compact closure. All limits below use this same filter.
+Only the proof uses this choice. Equivalently, one can extract
+successive subsequences for a countable list of the tests and bounded
+quantities actually used.
+
+Write $\rate{E}$ for the limiting frequency of an event $E$ at a
+uniform gap position. The limit is unchanged by shifting the observation
+by any fixed number of positions, since the two sums differ only at
+the ends. Let $G,R,L$ be the limiting values of $g/h,r/h,\ell/h$.
+They are the rates of a positive gap, a start of positives, and a gap
+of length at least two. Counting starts in the ambient word can change
+the block count by at most one. Finally put
+\[
+ Q=\lim V_s/h,\qquad
+ U=\frac{29380-2926G-4338R-4464L}{5876},\qquad
+ A=\frac34 U+\frac1{100000}.
+\]
+The limit defining $Q$ exists since at most $6h$ pairs can be
+adjacent. Dividing $10\gn_s<h$ by $h$ and taking the limit gives
+\begin{equation}\label{fc:eq:strict}
+               Q\le\tfrac34 U+\tfrac1{235040}< A .
+\end{equation}
+Any construction below with $O(h)$ straight runs has the required
+budget eventually. A bounded loss per row is harmless when the
+number of rows is $o(h)$. All such bounds must be independent of the
+actual polar lengths.
+
+\begin{lemma}[Shifted rows]\label{fc:lem:shift}
+Let $w=s^2m$ and $t=sm$. A fixed test has frequency tending to its
+rate, uniformly over windows of $t$ consecutive positions inside the
+sample. For independent shifts uniform on $\{0,\ldots,t-1\}$ in
+distinct rows, the probability of any fixed conjunction of tests,
+one per row, tends to the product of their rates, provided all the
+read windows remain inside the sample.
+\end{lemma}
+\begin{proof}
+Round the start down to the preceding multiple of $m$ relative to
+the sample. For a binary test the change in the count is at most
+$m$, by cancellation of the overlap. The aligned window comprises
+$s$ pieces, each within $1/s$ of the sample rate. Thus the total
+error from the sample rate is at most $2/s$. Conditional on a fixed
+choice of the observed positions, the shifts are independent.
+Replacing $k$ factors in $[0,1]$ costs at most $2k/s$ in the product.
+\end{proof}
+
+Several observations on one row must first be combined into one
+test. In particular one cannot multiply the frequencies of nearby
+events on the same row. We will use two further consequences.
+First, a bounded number of end rows or $O(t)$ positions at the ends
+of rows of width $w$ have vanishing relative size. Second, for any
+bounded quantity defined on the resulting array, changing the
+root by a fixed displacement preserves its limiting mean whenever
+the displacement has an inverse off these margins. This follows by
+reindexing the sum. It applies even to a quantity whose definition
+uses an entire row.
+
+\guide{\src{Energy}, \src{Subdivision}, \src{Fixed}, \src{Ambient},
+\src{Averages}, \src{Rolling}, \src{Transport}, \src{QueryMean}.
+The signed inequality is derived in \src{LimitingScore}.}

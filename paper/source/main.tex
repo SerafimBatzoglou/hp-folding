@@ -1,0 +1,186 @@
+% Compile with pdfLaTeX and latexmk. See BUILD.md for the source package.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{report}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[margin=1.00in,headheight=15pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathtools,amssymb,amsthm,newtxtext,newtxmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz,listings,array,graphicx,booktabs,tabularx,enumitem,titlesec,fancyhdr,microtype,needspace,placeins}
+\makeatletter
+\def\SourceSansPro@scale{.95}
+\makeatother
+\renewcommand{\sfdefault}{SourceSansPro-TLF}
+\usepackage[font={small,sf},labelfont=bf,justification=raggedright,singlelinecheck=false]{caption}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{accent}{HTML}{006963}
+\definecolor{grayink}{HTML}{435969}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing}
+\colorlet{sea}{accent}
+\definecolor{sand}{HTML}{B85525}
+\definecolor{clay}{HTML}{A44822}
+\definecolor{mist}{HTML}{E8F2F1}
+\usepackage{xurl,hyperref,bookmark}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={Serafim Batzoglou},pdftitle={Approximability of HP Folding on Four Lattices: Improved Algorithms and APX-Completeness},
+pdfsubject={Improved algorithms and APX-completeness},
+pdfkeywords={lattice protein folding, square, triangular, simple cubic, FCC, APX-hardness, Lean 4},
+bookmarksnumbered=true,bookmarksdepth=2}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt plus .6pt minus .6pt}
+\setlist{leftmargin=1.65em,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{label=\textcolor{accent}{\sffamily\bfseries\arabic*.}}
+\setlist[itemize]{label=\textcolor{accent}{\small\textbullet}}
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}{\large\color{accent}\chaptertitlename\ \thechapter}{4pt}{\fontsize{23}{26}\selectfont}[\vspace{5pt}{\color{accent}\titlerule}]
+\titlespacing*{\chapter}{0pt}{-14pt}{13pt}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{accent}}{\thesubsection}{.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{13pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{7pt}{2pt}
+\setcounter{secnumdepth}{2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\hyperref[contentsanchor]{HP FOLDING}}
+\fancyhead[R]{\small\sffamily\color{grayink}\nouppercase{\rightmark}}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{#1}}
+\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\enspace #1}}
+% Give each unnumbered proof heading its own in-line PDF destination.
+% The explicit page breaks at a few theorem and heading boundaries keep
+% the link on the same page as the first line. build.py checks both.
+\newcommand{\proofstep}[1]{\subsubsection*{\leavevmode\phantomsection #1}\addcontentsline{toc}{subsection}{#1}}
+\newcommand{\prooflead}[1]{\par\phantomsection\addcontentsline{toc}{subsection}{#1}\textbf{#1.}}
+\input{contents}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyfoot[C]{\small\sffamily\bfseries\color{ink}\thepage}
+\fancypagestyle{start}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newcommand{\diagram}[2]{\begin{figure}[!htb]\centering
+\includegraphics[width=.98\linewidth]{figures/#1.pdf}\par
+\caption{#2}\label{fig:#1}\end{figure}}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{checklem}[theorem]{Certificate}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{computation}[theorem]{Finite check}
+\newtheorem{example}[theorem]{Example}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{example}{Example}{Examples}
+\crefname{computation}{Finite check}{Finite checks}
+\newcommand{\opt}{\OPT}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\HH}{\mathrm{H}}
+\newcommand{\PP}{\mathrm{P}}
+\newcommand{\apxref}[2]{\if\relax\detokenize{#2}\relax
+  \hyperref[app:#1]{Appendix~\ref*{app:#1}}%
+  \else\hyperref[route:#1#2]{Appendix~\ref*{app:#1}#2}\fi}
+\newcommand{\hpGit}{https://github.com/SerafimBatzoglou/hp-folding}
+\newcommand{\hpSnapshot}{5b8652a87a3c8d34a1846fe30bf9052513555cb3}
+\newcommand{\repo}[2]{\href{\hpGit/blob/\hpSnapshot/#1}{\texttt{#2}}}
+% Share small differences in page depth between ordinary TeX glue
+% and the bottom margin. A finite allowance avoids stretching a short
+% page to full height at the expense of a single display or heading.
+\raggedbottom
+\makeatletter
+\def\@textbottom{\vskip 0pt plus 28pt\relax}
+\makeatother
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\setlength{\emergencystretch}{1.6em}
+\lstset{basicstyle=\small\ttfamily,columns=fullflexible,keepspaces=true,frame=leftline,
+ framerule=1pt,rulecolor=\color{sea},xleftmargin=1em,framesep=6pt,aboveskip=10pt,belowskip=10pt}
+\allowdisplaybreaks[2]
+\fancypagestyle{plain}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setcounter{tocdepth}{1}
+\begin{document}
+\pagenumbering{roman}
+\input{cover}
+\clearpage
+\pdfbookmark[0]{Contents}{contents}
+\phantomsection\label{contentsanchor}\proofcontents
+\pagenumbering{arabic}
+\bookmark[level=part,dest=chapter.1]{Main results and proof methods}
+\addtocontents{toc}{\protect\tocgroup{Main results and proof methods}}
+\chapter{HP folding on four lattices}\label{sec:intro}
+\input{introduction}
+\chapter{Counting contacts and routing polar runs}\label{ch:common}
+\input{common}
+\begingroup
+% Allow the four algorithm titles, including the full lattice names,
+% to fit on one line with the same paragraph spacing as other chapters.
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{ink}}{\large\color{accent}\chaptertitlename\ \thechapter}{4pt}{\fontsize{21.3}{26}\selectfont}[\vspace{5pt}{\color{accent}\titlerule}]
+\begingroup
+\bookmark[level=part,dest=chapter.3]{Approximation algorithms}
+\addtocontents{toc}{\protect\tocgroup{Approximation algorithms in the plane}}
+\chapter{A 69/200-approximation on the square lattice}\label{ch:sq}
+\input{square/body}
+\clearpage\endgroup
+\begingroup
+\chapter{A 2/3-approximation on the triangular lattice}\label{ch:tr}
+\input{triangular/body}
+\clearpage\endgroup
+\begingroup
+\addtocontents{toc}{\protect\tocnext{Approximation algorithms in space}{11.6pt}}
+\chapter{A 199/500-approximation on the simple cubic lattice}\label{ch:cu}
+\input{cubic/defs}
+\input{cubic/overview}
+\input{cubic/frame}
+\input{cubic/mixed}
+\input{cubic/circular}
+\input{cubic/comparison}
+\input{cubic/exact}
+\input{cubic/verification}
+\fontsize{10.1pt}{11.96pt}\selectfont
+\input{cubic/trials}
+\input{cubic/routes}
+\input{cubic/catalogue}
+\clearpage\endgroup
+\begingroup
+\chapter{A 3/4-approximation on the FCC lattice}\label{ch:fc}
+\input{fcc/defs}
+\input{fcc/algorithm}
+\input{fcc/plate}
+\input{fcc/routing}
+\input{fcc/upper}
+\input{fcc/limit}
+\input{fcc/profiles}
+\input{fcc/layers}
+\input{fcc/sheet}
+\input{fcc/returns}
+\input{fcc/strip}
+\input{fcc/comparison}
+\input{fcc/verification}
+\input{fcc/appendix}
+\input{fcc/polynomial}
+\input{fcc/directions}
+\clearpage\endgroup
+\endgroup
+\bookmark[level=part,dest=chapter.7]{APX-completeness proofs and inapproximability}
+\addtocontents{toc}{\protect\tocgroup{APX-completeness proofs and inapproximability}}
+\chapter{APX-completeness on all four lattices}\label{ch:hard}
+\input{hardness/map}
+\input{hardness/recovery}
+\input{hardness/geometry}
+\input{hardness/conclusion}
+\input{hardness/numerical}
+\input{discussion}
+\appendix
+\bookmark[level=part,dest=appendix.A]{Geometric proofs of APX-hardness}
+\addtocontents{toc}{\protect\tocnext{Geometric proofs of APX-hardness}{14.83pt}}
+\input{hardness/square}
+\input{hardness/triangular}
+\input{hardness/cubic}
+\input{hardness/fcc}
+\bookmark[level=part,dest=appendix.E]{Verification and references}
+\addtocontents{toc}{\protect\tocgroup{Verification and references}}
+\input{hardness/record}
+\input{references}
+\end{document}

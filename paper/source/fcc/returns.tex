@@ -1,0 +1,654 @@
+\section{Folding hydrophobic runs into columns}\label{fc:sec:runs}
+
+In a long uninterrupted H run we can use the third dimension of
+the lattice more fully. The cost is that the run must come back
+to the surface to start the next polar excursion. We shall see
+that the same statistic which measures how well a run fits a slab
+also measures how much room it leaves for the shorter runs.
+
+\subsection{Averages without a bound on the longest run}
+Temporarily put one more H after the last gap of a block.
+The $g+1$ maximal H runs have lengths summing to $h+1$. Reading
+a zero increases the current length. A positive gap closes the run
+and resets the length to one. This accounts for all runs, including
+the sentinel. A cut changes the count of runs satisfying any fixed
+predicate on their lengths by at most two at the affected ends.
+After ignoring singleton runs, the count of streaks of runs of size
+two can change by at most three, since the initial memory is reset
+at the first nonsingleton. These conventions give the following
+rates per H.
+\[
+\begin{array}{c|ccccc}
+ &\text{all}&m\ge2&m\ge3&m\ge4&
+ \text{streaks of twos after ignoring ones}\\\hline
+ &G&R&\tau=R-Y&d&F
+\end{array}
+\]
+Hereafter $m$ in a run formula denotes the length of that run.
+Define $\mathcal H(f)$ to be the limit of $h^{-1}\sum_{m\ge3} f(m)$
+over the \emph{actual runs}, with multiplicity. We use functions
+of at most linear growth. Subtracting one for each run and another
+for each nonsingleton gives
+\begin{equation}\label{fc:eq:excess}
+               \mathcal H(m-2)=1-G-R .
+\end{equation}
+This identity would be lost if we first took the limits of individual
+length frequencies. Even a single run can carry a positive fraction
+of the mass.
+
+\pagebreak
+\begin{lemma}[Changing from residues to columns]\label{fc:lem:columns}
+Suppose each run emits a block of columns and a bounded number of
+bits per column. Suppose the width and the counts in each bit track
+are bounded functions of run size or differ by a bounded amount
+from a fixed multiple of run size, with bounded discrepancy on
+cutting a run. Assume the bounded remainders have finite range.
+Then long input intervals have uniform width and bit counts per H.
+If the width rate $\chi'$ is positive, long column windows have
+bit densities given by the corresponding rates divided by $\chi'$,
+provided cutting at a column changes the comparison counts by $O(1)$.
+Here one may take input windows at least $t$ long and column
+windows a sufficiently large constant times $t$ long.
+\end{lemma}
+\begin{proof}
+A bounded finite-range remainder is a linear combination of finitely
+many run predicates. Use~\eqref{fc:eq:excess} for the linear part.
+Rounding the two ends to aligned pieces as in Lemma~\ref{fc:lem:shift}
+costs $O(t/s)$ positions. This proves the first assertion, uniformly
+in the endpoints. For each end of a column interval take the first
+input prefix reaching that width. The overshoot is bounded by the
+one-step change in width, even if prefix widths can decrease.
+Cutting at those two prefixes thus gives the prescribed width and
+bit counts up to $O(1)$. The intervening input has length at least
+the column width divided by a constant, less $O(1)$. Divide its
+two estimates, using $\chi'>0$.
+\end{proof}
+
+In each use below the comparisons at a partial run are particularly
+simple. All but a bounded number of columns have the standard
+occupancy of the construction. Width differs from a multiple
+of length by a bounded amount. The same proof gives a one-sided
+estimate when the count in a subrow is bounded below by a signed
+sum of run functions up to a constant.
+
+\notehead{Assembling the two faces}
+We give details of the limiting layout common to these constructions.
+Partition the two halves into $s$ intervals of $w$ gaps each,
+leaving room for the actual middle join and final tail. In a local
+frame on each half the columns point out in the $y$ direction,
+and a row runs along $x$. Alternate traversal and allow independent
+translations along the row. Reflect one half by central inversion
+and place the two inner faces at $y=0,1$. Read the first half from
+the split outward and reverse it back at the end.
+
+Fix a small $\delta>0$ and reserve $P=O(\delta w)$ gaps at each end
+of each interval. The trimmed length $M=w-2P$ gives width
+$M\chi'+o(w)$ uniformly. Shifts through $O(t)$ positions and width
+discrepancies therefore fit between two common exterior rails.
+First choose the constant in $P$ large enough for the end connections,
+then let $s$ grow, so that $s+t=o(P)$. To connect consecutive rows,
+walk horizontally from each end to the common rail and adjust to
+the same outward level there. Use two outward parallel rays from
+the neighboring rows for all remaining steps, with a diagonal for
+the odd case. The required length is supplied by the reserved gaps,
+each contributing at least one step. The two end spaces of a row
+are disjoint. Interior excursions onto another row are permitted
+only over free internal columns. For variable depth use one extra
+column and at most twenty steps for the adjustment, putting any
+surplus into a ladder. The central join uses the two inner levels
+beyond the left rail. At the far end of each half, go beyond the
+rail by two more columns and descend in local $z$ past every row.
+The inversion makes the two final descents give the lowest and
+highest endpoints. Thus all the omitted flanks, with their actual
+letters, can be included in a bridge. The skew variant below uses
+diagonal rails.
+
+A strip of $O(t)$ exposed columns might contain a long intervening
+word. To bound \emph{its} loss, note that an input interval emitting
+$u$ columns has length at most $t+2(u+O(1))/\chi'$ by the first
+part of Lemma~\ref{fc:lem:columns}. Apply this to the prefix ending
+at the last unusable join on the left and the corresponding suffix
+on the right. The unserved demand is $O(t+\delta w)$ per row.
+Thus discarding all margins and a fixed number of end rows costs
+$O(sP+w+\delta sw)$ in total. A bounded number of runs per H
+and per join fits the budget. In each bound below first let $s$
+tend to infinity, then let $\delta$ tend to zero. A zero width
+rate gives zero income for any construction whose payment is
+bounded above by a constant times its width.
+
+\guide{\src{RunSizes}, \src{RunStreaks}, \src{RunRates}, \src{RegularPrices},
+\src{DepthWindow}, \src{SixService}, \src{SixTurn}, \src{SixMeet},
+\src{SixChoose}, \src{DepthAdapter}, \src{DepthHalf}.}
+
+\subsection{Alternating the short end on a skew row}
+Ignore singletons and use two levels on each face. In one band the
+footprint at index $X$ is
+$(\ceil{X/2},y,z-\floor{X/2})$. Indices one or two apart are
+neighbors at the same $y$. A run of two takes two columns of height
+one, a longer even run takes full columns of height two, and an
+odd run of size at least three has one shortened end column.
+Alternate the preferred short end at every retained run, even a
+run of two. Try both initial choices. Descend and ascend successive
+pairs. For an odd number of columns the last three, after reversal
+if necessary, can have a short first column. Descend to its base
+and follow $00,20,10,11,21$, writing column then level. This
+uses the distance-two edge. Exposed ends differ by at most one
+level, so an outward ladder after equalizing the levels joins them.
+Unused singletons travel on these connectors.
+
+For a row write $N,B$ for width and the number of missing outer
+sites, $J_i,T_i$ for pairs of holes at distances one and two
+in phase $i$. Write $H_0$ for covalent H pairs, $R_0,t_0,F_0$ for
+the counts corresponding to $R,\tau,F$. Then
+$H_0+R_0=2N-B$ and $2J_i\le B+T_i$ by summing
+$ab+bc\le b+ac$ on three consecutive hole bits with zero padding.
+We claim
+\[
+       577B\le386R_0+15t_0+208F_0+192(J_0+J_1+1).
+\]
+Let $(a,b)$ indicate that the preceding retained run has at least
+one, respectively two, holes, with $(0,0)$ initially. Let $(c,d')$
+be the next such pair. The two phases together add $ac+bd'+2d'$
+adjacent pairs. Substituting the nine ordered pairs of types
+from $\{(0,0),(1,0),(1,1)\}$ gives
+\[
+ 577(c+d')+192(1-c)\le386+15(1-d')+208(1-b)d'
+       +192(ac+bd'+2d'+1-a).
+\]
+Sum and telescope. Choosing the larger $J$ with its $T$, substitution
+gives
+\[
+ \frac{543H_0+285R_0-15t_0-208F_0}{128}+H_0
+ \le \tfrac{21}2N-9B+J+T+\tfrac B4-\tfrac N{64}+\tfrac32.
+\]
+
+Indeed a complete four-level prism has degrees $9,12,12,9$, or
+$21/2$ unordered edges per two-level column up to the rim. Removing
+each hole costs at most nine, with $J+T$ added back on its own
+band. Successive bands start two diagonals apart, partitioning the
+board in coordinates $(x,x+z)$. From an odd $X$ the next band gives
+two neighbors at $X+1,X+3$. Thus there is one such edge per column
+up to end effects. With common hole fraction $p$, shifts recover at
+least $p^2$ per column, and $p^2\ge p/4-1/64$. This pays the last
+two extensive terms in the displayed inequality. For the end
+connections choose the lower or upper diagonal on the same rail
+by taking index $2x$ or $2x-1$. Depart on the other diagonal.
+A march of distance-two steps and at most one unit step reaches
+the rail, with surplus length absorbed on the first two columns.
+The final descent needs $O(w_{\rm board}+s)$ steps since the board
+is tilted. Reserve a fixed number of whole end intervals for it
+(eight per half suffice). Dividing by $h$ gives $A_4$ since
+$H_0/h$ summed over rows tends to $1-G$.
+
+\guide{\src{SkewPhases}, \src{SkewInvoice}, \src{SkewAcross},
+\src{SkewDelete}, \src{SkewJoint}, \src{SkewTriple}, \src{SkewStack},
+\src{SkewMeet}.}
+
+\subsection{Straight rows of variable depth}\label{fc:sec:variable}
+Now fix one of the following keys $\kappa=(k,l,p,s_0,s_1)$ for the
+whole construction. Here $k$ is the usual depth on each face.
+\[
+\begin{array}{rrrrr@{\qquad}rrrrr@{\qquad}rrrrr}
+ 4&7&3&2&0&11&14&9&4&4&18&56&10&0&0\\
+ 5&14&3&8&3&12&21&5&4&4&19&26&26&0&0\\
+ 7&14&3&6&6&17&1&37&0&0&20&28&32&0&0\\
+ 10&9&9&4&4&17&56&2&0&0&20&29&32&0&0
+\end{array}
+\]
+Read the three groups downwards. For each $m\ge3$ we may omit
+the run for zero. Try both neighboring even widths bracketing
+$m/k$, and also its floor and ceiling when odd. For width $n\ge2$
+choose $q=0$ or $\min(n,(nk-m)_+)$ and put
+\[
+ e=(nk-m-q)_+,\quad a=\min((m-nk)_+,2\floor{(n-2)/2}),\quad
+ c=\ind{nk-q-e+a<m}.
+\]
+Reject if $e+\ind{q>0}>k$ or $e>0$ and $n=3$. Make the last $q$
+columns one shorter at the top, add a level to columns $1$ through
+$a$ (numbering from zero) and add $c$ to the last. Remove the
+lowest $\ceil{e/2},\floor{e/2}$ sites from the penultimate and
+last columns. These operations leave $d'=nk+a+c-q-e$ sites.
+
+The path descends one column and ascends the next. A bottom step
+is horizontal or descends one, as required in the positive $x$
+direction. With an odd width finish with three columns. Descend
+the first, enter the second at its base, step to the third and
+diagonally back up to the second, repeating until the last level
+or two. If only the second has an extra level, rise before taking
+a descending diagonal. This works since the middle depth exceeds
+the last by at most one. With bottom holes reserve the last pair
+separately, using the triple earlier if needed. Between runs join
+on the exposed rays, including all unused letters. For a drop by
+two, use two rays with bases one level apart and a final downward
+step on the right. The connector ends with a positive gap, so all
+covalent H pairs on it can be included and then canceled in the
+score.
+
+\notehead{Counting on and between rows}
+For two successive column intervals $[l_0,h_0),[l_1,h_1)$
+let $D(s,t)=(s-t)_++(s-t-1)_+$. Counting overlaps at offsets
+zero and minus one and adding the vertical edges in the first
+column gives at least
+\[
+ 3(h_0-l_0)-2-D(h_0,h_1)-D(l_0,l_1)+2(l_0-l_1).
+\]
+The last term telescopes. For a bound on the two charges at a
+run end replace the next column by $[0,k-1)$. This can only
+increase either charge. The bottom differences sum to
+$e-\ind{e\ge2}$, and the top differences cost at most
+$\ind{a>0}+\ind{q<n}+2c$ by inspecting the ends of the rises and
+cuts. Subtract $d'-1$ covalent pairs to obtain the in-row amount
+\[
+ I=2d'+1-2n-e+\ind{e\ge2}-\ind{a>0}-\ind{q<n}-2c .
+\]
+The fictitious end costs at most $2(k+1)$ once per row.
+
+Write $p_i$ for the common occupied fraction at level $i$ on
+one face. Rows are parsed in the order giving increasing $x$
+in local coordinates. The rule depends only on run size, so
+the two faces have the same limiting fractions. Independent
+shifts on both give the following transverse amount per column.
+\[
+ \Phi=2\sum_{i=0}^{k}p_i^2+
+         \sum_{i=0}^{k-1}p_i p_{i+1}+\tfrac32p_0^2 .
+\]
+There are two equal-level directions to the next row, one that
+changes level, and three central directions shared between the
+faces. Put $u_i=1-p_i$ for $i<k$, $q'=u_{k-1}$ and $h'=p_k$.
+Expansion about full depth $k$ gives the linear part
+\[
+ 3k+\tfrac12+h'-5q'-6\sum_{i<k-1}u_i-2u_0 .
+\]
+The remainder is at least
+$2(q'-h'/4)^2+15(h')^2/8+2u_0^2+3u_1^2$.
+Indeed $u_0\ge u_1$, and the other discarded products are
+nonnegative. Apply the tangent inequality $z^2\ge 2tz-t^2$
+to the four squares with $t=l/128,p/128,s_0/128,s_1/128$,
+respectively. Let
+\[
+ H'=a+c,\quad U_0=\min(2,e),\quad U_1=\min(2,(e-2)_+),\quad
+ D_0=16l^2+15p^2+16s_0^2+24s_1^2 .
+\]
+The resulting price for this run, including its share of the
+transverse bound, is
+\begin{align*}
+ &I+(3k+\tfrac12)n+H'-5q-6e-2U_0\\
+ &\qquad+\frac{1024l(4q-H')+3840pH'+4096s_0U_0+6144s_1U_1-D_0 n}{131072}.
+\end{align*}
+All ratios used in the tangent refer to totals divided by total
+width. Thus the price is additive after taking the tangent, and
+we may choose its maximum $\mathcal V_{\kappa}(m)$, including zero, separately
+for every run. The full key distinguishes choices at equal depth.
+To check the use of Lemma~\ref{fc:lem:columns}, widths differ from
+$m/k$ by at most two on active runs. Omission is impossible for
+$m\ge1024$ by the estimate below. Each level differs from standard
+occupancy at no more than $41$ positions per run. This proves
+$Q\ge\mathcal H(\mathcal V_{\kappa})$ for each of the twelve keys.
+
+\guide{\src{DepthPrice}, \src{DepthReach}, \src{DepthRails},
+\src{DepthAssembly}, \src{DepthOverlap}, \src{DepthDrops}, \src{DepthDue},
+\src{DepthTangent}, \src{DepthJoint}, \src{DepthEarns}.}
+
+\subsection{A six-level slab with room for short runs}
+In a second straight-row construction retain all runs of length
+at least three, with
+\[
+       n=\max(2,\ceil{m/3}),\qquad b=\ind{m=3},\qquad q=3n-m-b .
+\]
+Each face uses levels $0,1,2$. Remove the outer site of $q$ end
+columns, called cuts. For a three-site run remove one more site.
+Prefer removing level one at an end facing a cut on the adjacent
+run, and call this removal a mark. Give disjoint successive pairs
+of runs priority at their common join. If the preferred end fails,
+try the other. If neither works remove the bottom left site.
+The two outside ends of a row are never marked. This makes all
+neighboring endpoint levels differ by at most one and the descending
+pair and triple traversals above apply. Internal columns are full.
+A single cut is placed at the left end in the local frame.
+Figure~\ref{fc:fig:slab} shows how the same length-three run changes
+shape according to its neighbors.
+
+\input{fcc/slab}
+
+Write $N,K,B,C,M'$ for the total columns, retained runs, three-site
+runs, cuts and marks on a row. The number of adjacent cut pairs
+is at least $C-K+\#\{m=3,4\}-O(1)$. Indeed there is an internal
+pair at lengths three and four, and across joins $a+b\le1+ab$
+for facing cut bits. We also have
+\[
+           M'\ge B-K+C/2-O(1),\qquad
+           J_{M'}\ge B-K/2-O(1),
+\]
+where $J_{M'}$ counts adjacent marks. For the first, every
+unmarked three-site run needs two facing noncuts except at the
+ends, and there are only $2K-C$ noncuts. For the second, in a
+preferred pair with $j$ three-site runs there are at least $j-1$
+adjacent mark pairs. These bounds hold on subrows, allowing one
+incomplete pair per end. Each mark touches two cuts, at its own
+column and the preceding column, by the placement rule.
+
+The full slab has degrees $9,12,12,12,12,9$. Thus the unordered
+edge count per face-column is $33/2$ up to the rim. Deduct
+$9C+12B$ for the missing sites and $3N-C-B-K$ for retained
+covalent edges. Add back the adjacent cut pairs, twice the marks
+and the adjacent mark pairs. Between consecutive rows the same
+five transverse directions as before give a further
+$2u^2+uv+2v^2$ per column for cut and mark frequencies $u,v$.
+The bound for marks can be signed. Apply a tangent at nonnegative
+$(x',y')$ first, then substitute the lower bounds since the
+linear coefficients are nonnegative. The resulting price per run is
+\begin{align}
+ W_{x',y'}(m)={}&(13.5-2(x')^2-2(y')^2-x'y')n+
+                  (4x'+y'-7)q-11b+\ind{m\le4}\notag\\
+                &+(2+x'+4y')(b-1+q/2)+b-1/2 .\label{fc:eq:six}
+\end{align}
+This counts no contacts of the short runs on the connecting paths.
+We next use their presence.
+
+\guide{\src{TileTriple}, \src{SixShape}, \src{SixMarks}, \src{SixRefunds},
+\src{SixTangent}, \src{SixFive}, \src{SixRebate}, \src{SixEmbed},
+\src{SixMoney}, \src{SixLedger}.}
+
+\subsection{Returning short runs to the surface}
+For this construction write $\chi=\mathcal H(n)$,
+$C_*=\mathcal H(\min(n,3))$ and $\lambda=1-C_*/\chi$.
+In the deficient limit $\chi>0$. Indeed~\eqref{fc:eq:strict},
+$A_{33}\le Q$ and~\eqref{fc:eq:range} imply $1-G-R>1/14$
+by linear elimination, and $3\chi\ge1-G-R$. A column is free
+if internal to a retained run. There are $(n-3)_+$ starts of
+two consecutive free columns and $(n-4)_+$ starts of three.
+Thus the probabilities on a shifted row of finding a pair or
+a specified triple have limiting lower bounds
+\begin{equation}\label{fc:eq:lambda}
+              \lambda,\qquad (4\lambda-1)_+/3 .
+\end{equation}
+For the second use $3(n-4)_+\ge4(n-3)_+-n$.
+This is the reason for keeping track of $C_*$.
+
+Consider a join between retained runs on columns $0,1$ of row
+$Z=0$ in local coordinates $(X,Y,Z)$. There are $k$ intervening
+H runs, each of length one or two. Put $H_2=1$ if at least one
+has length two. On either side count consecutive rows free on the
+pair of columns, stopping at the first failure. Cap the backward
+count $i$ at eight and the forward count $j$ at six. Let $x,y$
+be triple indicators on the nearest backward and forward rows.
+Use columns $0,1,2$ except that the forward test uses $-1,0,1$
+for $k<4$.
+
+For $k=0$ use an outward ladder with no payment. For $k>0$
+choose a short direction before the shifts are revealed. It pays
+zero on a failed pair test and $\min(k,2)$ on success without
+$H_2$. With $H_2$ it pays $3+x$ backward and
+$2+\ind{k<4}y$ forward on success. For $k\ge4$ take the largest
+of that payment and the applicable entries below. Write
+$u=\floor{(k-5)_+/2}$ and $v'=\floor{(k-3)/2}$.
+\[
+\begin{array}{l|l|l|l}
+\text{construction}&\text{condition}&\text{payment}&\text{rows visited off source}\\\hline
+\text{pair}&i\ge2&4+x&-1,-2\\
+\text{front}&j\ge4&6+y&1,2\\
+\text{nested pair}&k\ge7,\ i=8&4+x+u&-1,\ldots,-4\\
+\text{deep front}&k\ge7,\ j=6&6+y+u&1,\ldots,4\\
+\text{lower tube}&k\ge13,\ i\ge2&v'&-1,-2\\
+\text{central tube}&k\ge13,\ i\ge1,\ j\ge3&v'&-1,1\\
+\text{upper tube}&k\ge13,\ j\ge4&v'&1,2
+\end{array}
+\]
+
+\notehead{Short joins}
+If a shallow endpoint at level zero has an H two steps in,
+use the forward side. Rise to level two and fit the intervening
+string across the two rays. A descending diagonal handles the
+shortest shelf with two shallow endpoints. The H at level two
+touches the forward donors. Otherwise the backward heads
+$(0,3,-1),(1,3,-1)$ are reachable. With HH use them consecutively,
+counting the three or four donor edges only. With isolated H's
+put the first H and the following bead on the heads, using
+ladders on the two flanks. A lone H with room only before it
+can take the right head for one. If both flanks are tight, rise
+to level three on the left and descend diagonally to level two
+on the right for a forward credit. The exact length cases are
+given in \src{ShortDirection}, \src{ShortShelf}, \src{ShortBack}
+and \src{ShortPayment}. The short forward route needs no space
+off the source row.
+
+\notehead{Two returns}
+With four intervening runs there are at least five positive gaps.
+Choose H's after two and three such gaps. They are at least four
+steps from their respective ends and at least two steps apart.
+Place them at $(0,3,\pm1),(1,3,\pm1)$ with common sign. Approach
+from level two for the negative direction or level three for
+the positive one. The flanks use ladders at their respective
+$X$. The middle uses the next row outward, with the single-bead
+cases at $(1,3,-2)$ or $(0,3,2)$. The two H's are adjacent.
+For example each forward H at $(X,3,1)$ touches
+\[
+              (X,2,1),\quad(X+1,2,1),\quad(X,2,2).
+\]
+Only the last column $X+1=2$ needs the extra test. There are
+three guaranteed donor edges backward and five forward, giving
+the first two entries including the selected pair.
+
+\begin{lemma}[Six-line tube]\label{fc:lem:tube}
+In the tube $X\in\{0,1\}$, $Z\in\{-2,-1,0\}$, $Y\ge1$,
+join the two first-level sites on a common extreme rail, with
+one on each $X$ plane. For any prescribed positive number of steps
+and $k$ designated bead positions mutually at least two indices
+apart, one can obtain at least $\floor{(k-3)_+/2}$ edges among
+the designated sites using at most $12+10\floor{(k-3)_+/2}$
+straight segments.
+\end{lemma}
+\begin{proof}
+Use a ladder for $k<5$. Otherwise take the largest odd prefix of
+the designated positions and group them in triples with index
+sets $(1,2,3),(3,4,5),\ldots$. Each gap $a,b$ of a triple counts
+the intervening positions and is positive. The unused positions
+before the first and after the last selected position form the
+two flanks. Extend them straight up the two different $X$ planes.
+Build an arm on each plane, reading backwards on the second.
+For $a\le b$ start at $(Y,Z)$ on an extreme rail, put
+$\epsilon=\ind{Z=0}$ and the middle bead at $(Y+\epsilon,-1)$.
+These two sites touch. Take a ladder of $a+1$ steps between them.
+Every intermediate height $r$ satisfies $2r\le2Y+\epsilon+a+1$
+by counting steps from both ends, hence $r\le Y+a$. Cross to
+the opposite extreme rail and rise for the remaining $b$ steps.
+For the other order reflect centrally and reverse.
+The rise in either case is $\max(a,b)+\epsilon$. When $\epsilon=1$
+only the two endpoints occupy the bottom and top levels of
+this triple, respectively. Indeed the near ladder leaves its
+initial level immediately and stays below the top, and the far
+rail reaches the top only at its end. Reflection preserves this
+property. The extreme rail alternates, so at each shared level
+one of the two triples uses just their common endpoint. This
+proves simplicity of each arm. Each triple earns one edge.
+
+Omit one triple for the join. Advance the left arm until the next
+left tip would reach or pass the corresponding right suffix tip.
+The previous comparison gives the opposite inequality. Thus the
+two exposed tips have height difference $\Delta\le
+\max(a,b)+\ind{Z_{\rm low}=0}$ for the omitted gaps. The available
+$a+b+2$ steps leave at least two after equalizing heights. If the
+rails agree, use a ladder after raising the lower tip. For different
+rails write $c=a+b+2-\Delta$. There are three possibilities.
+\begin{itemize}
+\item If $c\ge4$, equalize the heights at $Y$. From rail zero
+move diagonally to $(-1,Y+1)$ in $(Z,Y)$ coordinates. Cross to
+the other plane by a ladder of $c-3$ steps on the middle rail.
+Step to rail $-2$ and descend one.
+\item If $c=3$, then $\Delta>0$. Stop raising the lower tip one
+level early. Rise one, take two steps in $Z$ at the upper level,
+then change $X$ to finish.
+\item If $c=2$, then the bound on $\Delta$ forces $\Delta\ge2$
+and $Z_{\rm low}=0$. Use the preceding route with the first rise
+of its final four steps and the first change of $Z$ combined
+into the diagonal $(0,1,-1)$.
+\end{itemize}
+All intermediate sites on each plane lie strictly above the old
+tip on that plane.
+If an initial straight flank already exceeds the entire opposing
+arm, omit the nearest triple at that end, retaining just the first
+bead on the longer side. Its flank supplies the difference and
+the omitted gaps supply at least four steps. These tests are
+symmetric under reversal. The closure needs at most ten segments,
+the two flanks at most two, and each retained triple at most ten.
+\end{proof}
+
+For the three direct tubes translate $(Y,Z)$ by $(2,0),(3,1),(2,2)$,
+respectively. For the two longer paired routes insert the tube
+between the selected heads, with translations $(3,-2),(2,4)$.
+Use one representative per intervening H run. The ascents can
+consume representatives, but each such H has a donor contact
+on its corresponding neighboring row. This covers its loss in
+the tube formula. The paired version has already selected two
+runs, explaining $k-5$ in place of $k-3$. All internal edges
+so claimed join separated H's. The actual covalent pairs in an
+omitted stretch can separately be included in the geometric
+count to offset their subtraction. The whole join has at most
+$30+10k$ straight segments.
+
+\notehead{Why the joins can be used simultaneously}
+A source blocks both of its columns. Suppose two sources share
+an abscissa and have row separation $d'>0$. Let $f$ be the forward
+reach of the earlier one and $b$ the backward reach of the later
+one. Write $j,i$ for their respective numbers of tested free
+rows in those directions. Then $f\le j<d'$ and $b\le i<d'$.
+If $f=0$ we are done. If $f>0$ and $b\le2$, the table gives
+$f+b\le f+2\le j$. If $b>2$, it gives $f+b\le4+b\le i$.
+In all cases the footprints are disjoint.
+On a common row distinct joins have disjoint column pairs.
+Above other rows the paths stay strictly beyond full free columns.
+Repeated use of an H as a donor is harmless since the new neighbors
+are distinct.
+
+\guide{\src{ReturnTable}, \src{ReturnSeparation}, \src{ReturnPlaced},
+\src{TubeTriple}, \src{TubeArm}, \src{TubePlan}, \src{TubeClose},
+\src{TubeWhole}, \src{TubePicks}, \src{LongPaths}, \src{ReturnPhysical}.}
+
+\subsection{From a random return to a guaranteed price}
+Fix a lower bound $l/1000$ on $\lambda$. At the nearest row
+use the three outcomes failure, pair only and triple with respective
+integer weights
+\[
+          3000-3l,\qquad 3l-b_0,\qquad b_0=(4l-1000)_+ .
+\]
+On later rows combine the two successes. These are independent
+trials after conditioning on the shift of the source. For
+continuation values $x\le y\le z$ the expectation with pair and
+triple probabilities $a,b$ is $x+a(y-x)+b(z-y)$. The table is
+monotone in all success indicators and bounded by $4k$. Thus
+a deficit of at most $\delta$ in both probabilities loses at most
+$4k\delta$ at one row and $56k\delta$ on all fourteen. This
+controls the sum even when a join contains many short runs.
+
+\begin{checklem}[Return payments]\label{fc:cert:returns}
+For each of the 43 triples $(l,r,w')$ in \src{RunQuotes}, at the
+trial probabilities above the mean maximum payment is at least
+$(rk+w'H_2)/10^6$ for every $k$ and either short direction.
+\end{checklem}
+\begin{proof}
+Compute the expectation by stopping each side at its first failure,
+multiplying by $3000$ for each unused row. The denominator is
+$3000^{14}$. Compare integers for $k=1,\ldots,18$, both directions
+and both bits, giving $3096$ tests. The empty join has no request.
+For $k\ge17$ increasing $k$ by two increases the maximum by at
+least one on
+\[
+        i\ge2\quad\text{or}\quad(i\ge1,\ j\ge3)
+                     \quad\text{or}\quad j\ge4 .
+\]
+Indeed the direct tube then matches every constant option and
+all available longer options increase by one. Elsewhere the maximum
+cannot decrease. With $a=l/1000$ the union has probability
+$a^2+2a^4(1-a)$, checked to be at least $2r/10^6$ in each of
+the 43 cases. This proves the assertion by two-step induction.
+\end{proof}
+
+The total intervening run rate is $G-\tau$ and the rate of joins
+with $H_2=1$ is $F$, up to the end errors already bounded.
+Taking the expectation of the \emph{sum} of the return and transverse
+credits provides one assignment attaining at least this sum of
+expectations. Consequently for $x',y'\ge0$ we have
+\begin{equation}\label{fc:eq:bid}
+ Q\ge\mathcal H(W_{x',y'})+\frac{r(G-\tau)+w'F}{10^6}
+                      \qquad(\lambda\ge l/1000).
+\end{equation}
+
+\guide{\src{ReturnMean}, \src{ReturnPrices}, \src{ReturnLoss},
+\src{ReturnCredit}, \src{SixStreak}, \src{SixFace}, \src{SixFunded},
+\src{SixFinite}, \src{SixEarns}.}
+
+\subsection{Twenty-three comparisons on the same run lengths}
+The next section gives two more prices, $A_1$ and
+\begin{equation}\label{fc:eq:plain}
+  A_2+\mathcal H(f_0)/200,\qquad
+  f_0(m)=\max_{(a,b)} a(m-b)_+ ,
+\end{equation}
+where $(a,b)$ ranges over $(84,144),(104,152),(114,160),
+(124,167),(129,174),(134,190)$. We may compare them with
+$A_4$, the twelve prices of Section~\ref{fc:sec:variable} and
+the six-level prices~\eqref{fc:eq:bid}. It is essential to retain
+the dependence of \emph{all} of them on the same list of lengths.
+
+\begin{checklem}[Run comparison]\label{fc:cert:run}
+These prices imply $Q\ge A_i$ for every row of Table~\ref{fc:tab:long}.
+\end{checklem}
+\begin{proof}
+For each proposed price $f$ the data of \src{RunQuotes} cover
+$0\le\lambda\le1$ by 27 closed intervals $[l/1000,u/1000]$.
+A record gives positive weights $w_i$ on a nonempty list of
+available prices $B_i$ and five nonnegative integers $\gamma_j$.
+Put $a=l/1000,b=u/1000$ locally. The test is
+\begin{equation}\label{fc:eq:runcheck}
+ \sum_i w_i(B_i-f)\ge\gamma\cdot
+ \big((1-a)\chi-C_*,\ C_*-(1-b)\chi,\ G-R,\ Y-F,\ \tau-F\big).
+\end{equation}
+For example the first record for $A_8$ covers $[0,.300]$ and
+uses, in order, $A_4,A_1$, the keys of depths four and five,
+and~\eqref{fc:eq:bid} with $(x',y')=(9,2)/64$ and no return payments.
+Its weights are
+\[
+ (4139796065,\ 1489633971,\ 607469442,\ 188137554,\ 3574962968)
+\]
+and $\gamma=(0,13351114617,0,6727168605,0)$.
+All entries on the right of~\eqref{fc:eq:runcheck} before weighting
+are nonnegative on the chosen interval. Thus the check suffices.
+
+Replace one by $G+R+\mathcal H(m-2)$. The difference of the two
+sides is linear in $G,R,F$ and a sum of functions of individual
+runs. Test the three external generators $(1,0,0),(0,1,0),(0,1,1)$
+with weights $G,R-F,F$, and every length $m\ge3$ separately.
+To make this finite, lower the variable-depth prices for $m\ge1024$.
+For the key in Section~\ref{fc:sec:variable} put
+\[
+ c_0=(10k-3)65536-D_0,\quad d_0=\floor{c_0/k},\quad
+ b_0=393216+3840p-1024l .
+\]
+For all twelve keys $0\le b_0\le d_0$ and $d_0\ge131072$.
+With $n=\floor{m/k}\ge50$ the entire remainder $r=m-kn\le19$
+fits as rises even at odd width. The available price in units of
+$1/131072$ is at least
+\[
+ c_0n+b_0r-131072\ \ge\
+ d_0(m+1-k)+b_0(k-1)-131072 .
+\]
+Use the right side. Now all fields have constant three-step
+increments beyond 1023. In particular $f_0=134(m-190)$ there,
+and $n$ in the six-level formula increases by one with the
+same number of cuts.
+
+Thus each record requires only $3+1021+3+1=1028$ signs, including
+the three residue classes starting at $1024,1025,1026$ and one
+common increment. All $621$ records pass, a total of $638388$
+signs. The check uses the common denominator $2048000000$ and a
+further factor $1000$ for the interval endpoints. To evaluate
+many signed lanes at once, bound the absolute value by $2^k-1$
+using the triangle inequality and add a marker $2^k$ to each lane
+in base $2^{k+1}$. The high bit is the desired sign test and no
+carry is possible. The kernel checks the cached columns against
+their definitions. Summing over the actual runs and taking limits
+proves~\eqref{fc:eq:runcheck}. Since each $B_i\le Q$, this gives $f\le Q$.
+\end{proof}
+
+\guide{\src{RunComparison}, \src{DepthTail}, \src{RunField},
+\src{WideLinear}, \src{RunCurrency}, \src{RunBids}, \src{RunBands},
+\src{RunQuotes}, \src{RunLayouts}.}

@@ -1,0 +1,13 @@
+\begin{theorem}[APX-completeness]\label{thm:main}
+For every lattice in Table~\ref{tab:lattices}, maximizing $S_w$ on one explicitly written word is APX-complete under deterministic many-one PTAS-reductions. On each of the two planar lattices hardness holds even when all H letters are isolated and both ends are P.
+\end{theorem}
+\pagebreak
+\begin{theorem}[Fixed gap]\label{thm:gap}
+For each of the four lattices there is a constant $\eta>0$ and a polynomially computable positive threshold $B$ on the constructed instances such that it is NP-hard to distinguish $\OPT\ge B$ from $\OPT\le(1-\eta)B$. On the square and triangular lattices $B$ is an upper bound attained in the yes case. On the triangular lattice one may take
+\[
+ B=2h-\tfrac12 b ,
+\]
+where $h$ counts H letters and $b$ counts maximal blocks $\HH(\PP\HH)^*$ separated by at least two P letters.
+\end{theorem}
+
+The reduction in Theorem~\ref{thm:main} encodes one source instance at a requested accuracy in one word. Any sufficiently good fold yields a feasible source solution at that accuracy. Theorem~\ref{thm:gap} already rules out a PTAS unless $\mathrm P=\mathrm{NP}$. For the constants in Table~\ref{tab:main}, Corollary~\ref{cor:numbers} proves the strict no-case bound $\OPT<(1-\eta)B$, excluding even the stated endpoint.

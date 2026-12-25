@@ -1,0 +1,66 @@
+% One worked example. The index labels remain searchable vector text.
+\begin{figure}[p]
+\centering
+\newcommand{\foldpanel}[1]{%
+  \begin{tikzpicture}
+    \node[anchor=south west,inner sep=0] (panel) at (0,0)
+      {\includegraphics[width=.45\linewidth]{figures/#1.png}};
+    \begin{scope}[x={(panel.south east)},y={(panel.north west)},
+                  every node/.style={inner sep=0pt,text=white,font=\sffamily\bfseries\footnotesize}]
+       \input{cubic/#1.tex}
+    \end{scope}
+  \end{tikzpicture}}
+{\Large\bfseries\color{ink}Four contacts from one change of centers\par}
+\vspace{9pt}
+{\small
+\tikz[baseline=-2.6pt]\shade[ball color=sea] (0,0) circle (4.5pt);
+\enspace Hydrophobic (\(\HH\))\hfill
+\tikz[baseline=-2.6pt]\shade[ball color=blue!18!gray!40] (0,0) circle (3.4pt);
+\enspace Polar (\(\PP\))\hfill
+\tikz[baseline=-2.6pt]\draw[ink!77,line width=2.3pt,line cap=round] (0,0)--(18pt,0);
+\enspace Backbone\hfill
+\tikz[baseline=-2.6pt]\draw[orange!84!clay,line width=1.9pt,line cap=round,
+ dash pattern=on 3pt off 4pt] (0,0)--(18pt,0);
+\enspace Contact\par}
+\vspace{4pt}
+{\color{ink!25}\rule{\linewidth}{.45pt}\par}
+\vspace{6pt}
+\(s=\mathsf{HPHPPHPHPPHHH}\)\qquad
+{\small The numbers give positions in \(s\), starting at zero.}\par
+\vspace{12pt}
+\makebox[.48\linewidth]{\textbf{\color{ink}(a) Basic intervals}\enspace\textperiodcentered\enspace 0 contacts}%
+\hfill
+\makebox[.48\linewidth]{\textbf{\color{ink}(b) Rule 101}\enspace\textperiodcentered\enspace 4 contacts}\par
+\vspace{8pt}
+\makebox[.48\linewidth]{\foldpanel{basic}}\hfill
+\makebox[.48\linewidth]{\foldpanel{exchange}}\par
+\vspace{4pt}
+{\color{ink!25}\rule{\linewidth}{.45pt}\par}
+\vspace{8pt}
+\textbf{\color{ink}(c) A circular candidate}\enspace\textperiodcentered\enspace
+62 residues\enspace\textperiodcentered\enspace 34 contacts\par
+\vspace{5pt}
+\(w=\HH\PP\,\textcolor{sea}{s}\,(\PP\HH)^{11}(\HH\PP)^{12}\HH\)\par
+\vspace{4pt}
+\begin{tikzpicture}
+  \node[anchor=south west,inner sep=0] (panel) at (0,0)
+      {\includegraphics[width=.975\linewidth]{figures/strip.png}};
+  \begin{scope}[x={(panel.south east)},y={(panel.north west)}]
+    \input{cubic/strip.tex}
+    \draw[ink!75,shorten >=9pt] (.036,.56) node[left,ink,font=\small]{0} -- (end0);
+    \draw[ink!75,shorten >=9pt] (.036,.35) node[left,ink,font=\small]{61} -- (end61);
+  \end{scope}
+\end{tikzpicture}
+\caption{Two folds of \(s\) and a full chain containing the second.
+In (a) the centers are \(0,2,10,12\). In (b) rule 101 frees residue
+\(2\) from its center while keeping it on the chain. Residue \(5\)
+now touches \(0,2,10\), and \(2\) also touches \(7\).
+In (c) the dark blue segment is the same walk as (b), seen from
+below at positions \(2\) through \(14\) of \(w\). Its four contacts
+are orange. The other 30 are in light orange. The labels mark the ends
+after removing the padding. This cut has \(n=5\), no dummies and
+four bonus contacts, so \eqref{cu:eq:draw} guarantees \(30\).
+The actual score \(34\) passes the shortcut in \cref{cu:sec:intro}
+since \(k=16\).}
+\label{cu:fig:folds}
+\end{figure}

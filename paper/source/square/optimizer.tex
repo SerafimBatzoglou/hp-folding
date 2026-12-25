@@ -1,0 +1,15 @@
+\subsection{Optimizing over walks with few crossings}\label{sq:sec:row}
+There are two ways to turn the comparison walks into an algorithm. We first describe the one used for formal verification. A horizontal cut is the line $y=j+1/2$. Count only \emph{backbone} edges crossing it. Contacts across a cut are unrestricted.
+
+\begin{lemma}\label{sq:lem:rows}
+For fixed $b$, one can maximize the score in polynomial time over square walks with at most $b$ backbone crossings of each horizontal cut.
+\end{lemma}
+\begin{proof}
+Return the empty fold if the input is empty. Otherwise translate the walk into $[-\ell,\ell]^2$. Sweep the rows from bottom to top. At each cut record which times lie below it by a bit for the first time and a list of at most $b$ changes in that bit along the word. These records describe exactly the subsets of times with at most $b$ crossing steps. Use the empty subset below the box and the full subset above it. Require inclusion at each transition. The difference is the set of times in the new row.
+
+That difference consists of at most $2b+1$ intervals of consecutive times because changes can occur only at the two cuts. Each interval must run monotonically along the row, since a reversal would revisit a site. Enumerate a starting abscissa and a direction per interval, rejecting overlaps and positions outside the box. The state consists of the upper cut record and the intervals of the most recent row, each with its starting abscissa and direction. For a time in the new row whose predecessor or successor lies below, require that neighbor to occur in the preceding row at the same abscissa. Check every such pair, in either order of time. Successive times in the row itself already take unit steps.
+
+Add all contacts within the new row and between it and the preceding row, excluding consecutive times. No other newly determined pair can score. Keep the best total for each state, with a predecessor for reconstruction. Future transitions use only that state. In particular, a neighbor required from an older row would fail the preceding-row test for every history of the state. Nested subsets assign each time once, row disjointness implies injection, and the tests account for every bond. Conversely any eligible walk induces an accepted sequence with its true score. The number of states and transitions is polynomial in $\ell$ for fixed $b$.
+\end{proof}
+
+The formal development uses $b=12$. It proves the crossing bound for its comparison walks and compares the row optimum with every unrestricted competitor. The restriction is internal to the construction. The direct algorithm below realizes the score estimates by following the individual constructions instead. Its external tables and Python implementation have a separate verification record.

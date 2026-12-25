@@ -1,0 +1,472 @@
+\section{Strips built from a finite collection of rows}\label{fc:sec:strip}
+
+This section proves $A_1,A_2,A_3,A_5,A_6,A_7,A_{19},A_{20}$
+and $A_{35},A_{36},A_{37}$, including the correction~\eqref{fc:eq:plain}.
+There are two quite different finiteness issues. A single row must
+accept arbitrary polar lengths. Then some sequence of rows must
+pay for every binary string of positive-gap flags. We give the
+geometric and word arguments separately.
+
+\subsection{A price that can be cut anywhere}
+The core of the strip is the six sites at $x=0,1,2$ and
+$y=0,1$ in each level. A section on one side fills the three
+$y=0$ sites at each of $n$ successive levels and has further H
+sites $A$ in $y\le0$ on those levels. Let $W$ be the full core
+on those levels padded by one more level at each end. Its ordered
+payment is defined by
+\begin{equation}\label{fc:eq:stripprice}
+              M=22n+V(A)+2e(A,W).
+\end{equation}
+One section joined above another inherits both payments, since
+the padded cores are contained in the new padded core. Add twice
+the links between the two extra sets. A restored set $C$ of
+additional H sites can earn $u$ more unordered units if
+$2u\le V(C)+2e(C,A\cup W)$. At a cut it can simply be incorporated
+in $A$. Each restored site must belong to the physical walk
+and avoid all the other credited sets.
+
+\begin{lemma}[Folding a paid list]\label{fc:lem:paid}
+Suppose a contiguous substring of the gap word is divided into
+nonempty pieces with positive heights at most six and ordered
+payments at most $D$. On any nonempty consecutive sublist suppose
+one can place a side starting and ending at $x=y=0$, on its
+prescribed levels, within $-65\le x\le65$, $y\le0$, using a prefix
+of the sublist and at most $D$ segments per piece on average.
+Its payment must cover the sum on the sublist less $D$. If $v$
+is the original sum, then for a sufficiently large fixed run
+budget parameter,
+\begin{equation}\label{fc:eq:stripphysical}
+                v+2g\le 2V_k+2h+2226+212D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For at most 212 pieces the last term suffices. Otherwise leave
+66 pieces on the left, 67 on the right, and split the remaining
+height near its midpoint, with overshoot at most five. Skip the
+next five pieces. Both sides are nonempty since the middle had
+at least 80 pieces, and their heights $n,m$ differ by at most
+40. The left side ends at height zero. Start the right side at
+zero and invert it by $p\mapsto(2,1,0)-p$. This fills the other
+half of the core. The middle has at least five steps. For $b\ge5$
+steps rise one, take a ladder of $b-4$ steps between $(0,0,1)$
+and $(0,1,1)$ going upward, move two in $x$ and descend.
+Any unused ends of the side words join the adjacent unused intervals.
+
+To bound the actual volume, include the full core from
+$-\max(n,m)$ through 1. Its volume is at least
+$44(\max(n,m)+2)-26$ by the nine internal and thirteen crossing
+edges. Deleting $6(\max(n,m)+2)-3(n+m)$ fictitious sites costs at
+most 24 each. Thus $M_1+M_2\le V(S)+226+50|n-m|$ for the actual
+credited set $S$. This pays every use of a fictitious core at once.
+
+Extend both lower ends down one, then out horizontally to the
+left and right respectively. They have different $y$. With 66
+gaps each, reserving the last outgoing gap, they attain the two
+extreme $x$ coordinates. Exchange $x,z$ to get a bridge. There
+are at most thirteen extra segments. The two cuts and the discarded
+pieces lose at most $140D$. Apply~\eqref{fc:eq:credit} and enlarge
+this to $212D$ to include the short case.
+\end{proof}
+
+\guide{\src{StripSpine}, \src{StripVolume}, \src{StripCrown},
+\src{StripArms}, \src{StripTurn}, \src{StripCut}, \src{StripValue}.}
+
+\subsection{Checking one row at every polar length}
+A move draws an oriented row or a section of several levels, then
+connects to the next section one level above. Its entrance and exit
+are at opposite ends. The left coordinate is zero, the right
+coordinate two or three. Reversing the phase switches ends.
+A move consumes a string of flags for its interior and a nonempty
+string for the exit. A single arc between retained H sites can
+consume several original gaps. The required number of steps is the
+sum of $1+a_i$ over those gaps. For instance, flags $00$ can be
+represented by one two-step arc with the intervening H at its
+sole interior site.
+
+\begin{checklem}[Geometric row library]\label{fc:cert:rows}
+The $1490$ entries of \src{StripLibrary} realize the declared
+patterns at any height, with disjoint interiors, the stated
+ordinary and restored H sets, and their two exterior end slots
+clear. The additional $94$ entries in \src{StripStacks} have
+the corresponding property for direct H steps.
+\end{checklem}
+\begin{proof}
+Here are the tests specifying this finite calculation.
+\begin{enumerate}
+\item Encode a site by
+\[
+             x+16+33\min(12,-y)+429z
+\]
+for $-16\le x\le16$, $y\le0$, $z\ge0$ relative to the bottom
+of the section. A bit at depth twelve reserves the entire
+remaining ray. To certify arbitrary lengths between two interior
+entrances, start with parallel rays with an allowed diagonal,
+checking depths zero through twelve. Prepend a fresh site adjacent
+to both entrances. For length one use its direct edge, otherwise
+prepend one step and use the previous result. A two-site corner
+can be prepended if the first site also has the shortcut to the
+old entrance. Handle lengths one and two separately. Reversal
+allows either leg to change. Remove the required bits before
+checking the rest of the script. Thus a script of at most sixty
+instructions uses at most $123$ straight segments by induction.
+\item An arc allows a subset of direct, one internal site, or
+arbitrarily many internal sites starting with two. In the last
+case check the two incident steps and the long route just proved.
+Union the masks of the alternatives. Prepend arcs checking that
+the endpoint agrees and that the rest of the mask is disjoint
+from the suffix. Check also a separate mask for all retained
+H sites, coverage of the near core, and clearance at the two
+end slots. This verifies each path for a Cartesian product of
+allowed lengths. For a type permitting both single and longer
+positive gaps, the library may give two paths instead. Splitting
+these alternatives recursively must cover the entire advertised
+product.
+\item A twelve-bit digit per arc contains three permission bits
+and three three-bit payments, for a single restored site or a
+restoration at the first or last interior site. For each positive
+payment supply that many distinct retained neighbors. As a fallback,
+credit all covalent H bonds of any multi-step arc. Indeed each
+has an interior endpoint, and simplicity distinguishes these
+edges from one another and from retained-to-retained payments.
+A direct step has no such extra credit.
+\item To count ordinary contacts, translate the extras by $(0,-1,1)$
+for the padded core and use the six increasing index differences
+\[
+                    1,\ 33,\ 34,\ 428,\ 429,\ 462 .
+\]
+For each direction mask out wraparound positions, shift the second
+set back by the difference, intersect with the first and count
+bits. Clearing the lowest set bit decreases the count by one.
+A capped count is a lower bound. The six differences represent
+six different allowed steps, so no unordered pair is repeated
+within one set. For two disjoint sets test both orders. With
+eleven per level this gives~\eqref{fc:eq:stripprice} in unordered
+units. Denote this amount by $P_i$ for row $i$. Apply the same
+test to successive extra sets for the crossing payment $v_{ij}$.
+\end{enumerate}
+The data comprise $467$ long routes, $1340$ arcs and $30354$
+patterns with $52442$ physical witnesses, including $926$ restored
+positions with additional claims. The first $723$ rows of each
+phase consist of $113$ ordinary shapes and $610$ further shapes.
+There are also $44$ crossing entries. The dense library checks
+$47$ direct paths in both orientations by the same site tests.
+\end{proof}
+
+At a join use the horizontal slots leading out to $x=-64$ or
+$64$, then turn along negative $y$. At equal abscissas take the
+direct edge for one step or the common outside neighbor for two.
+Otherwise advance both ends one along the slot and recurse with
+two fewer steps. At its end use the parallel ladder. At the right
+end a change from three below to two above allows a direct edge.
+For longer lengths use $(3,0,1)$ just before the upper site, in
+relative coordinates. A change from two to three needs at least
+two steps and uses $(3,0,0)$ just after the lower site. These
+choices also determine the restored-site payments by inspecting
+the first and last interior sites. A join needs at most $134$
+segments independent of polar lengths.
+
+Every section has at most $47$ arcs. Each arc needs at most $125$
+segments including its incident steps. Consecutive moves therefore
+give a pair starting and ending at the left in at most
+$2(47\cdot125+134)=12018$ segments. Discard at most one move at
+either end to pair them in this order. Any consecutive sublist
+can still use its rows and interior joins, forfeiting the payment
+on the last outgoing join. Uniform bounds on payments therefore
+give exactly the hypotheses of Lemma~\ref{fc:lem:paid}.
+
+\guide{\src{StripTravel}, \src{StripPixels}, \src{StripLanes},
+\src{StripArcs}, \src{StripTrack}, \src{StripTerms}, \src{StripCatalog},
+\src{StripStencil}, \src{StripMeter}, \src{StripJoin},
+\src{StripSection}, \src{StripDuo}, \src{StripTrain}.}
+
+\subsection{Three prices from six possible starting positions}
+Let $f$ be a binary word of length $h$ with $g$ ones. We write
+$N_f(u)$ for the number of occurrences of $u$, including overlaps.
+Use $P$ for total unordered payment. By Lemma~\ref{fc:lem:paid} a
+construction giving $480P-1760h\ge B(f)-O(1)$ will give
+\[
+               480 V_k\ge1280h+480g+B(f)-O(1).
+\]
+For $A_{35}$ take $B(f)=360h-408g-1256N_f(01)$. For the other
+two bounds use the sum of
+\[
+                 \max(0,288z-1184,275z-1080)
+\]
+over zero runs of length $z$ completed by a one, charging $288z$
+on the last unfinished run. Both functions satisfy
+$B(uv)\le B(u)+B(v)$. The first can only lose a negative
+boundary term. For the second a completed charge increases by
+at most 288 per additional zero. To see why it suffices, for
+$(a,b)=(288,1184)$ or $(275,1080)$ it dominates
+\[
+ a(h-g)-bN_f(01)+(b-a)N_f(101)+(b-2a)N_f(1001).
+\]
+Indeed the two refunds cancel the negative charge at lengths one
+and two, and any missing initial refund only weakens the expression.
+Add back $1280h+480g$ and divide by $480h$. The three resulting
+rates are exactly $A_{35},A_{36},A_{37}$.
+
+Place a frontier after a three-bit overlap. A class consists of a
+phase and an offset $0,1,2$ into this overlap. A stopping prefix
+$v$ beyond the frontier must supply a permutation $\pi$ of these
+six classes. For each class $a$ it supplies a sequence of rows
+starting at its offset and ending at $|v|$ plus the offset of
+$\pi(a)$, with the specified phases. Test all eight possible
+overlaps. Only crossings internal to that sequence are required.
+The last exit must allow any successor with the stated entrance.
+Require that the sum of $480P-1760\,\mathrm{length}$ for these six
+paths be at least $6B(v)$. The offsets cancel in the sum.
+
+\begin{checklem}[Stopping prefixes]
+For the first charge the tree in \src{RefinedProof} has $14812$
+stops of depth at most $92$. For the second the tree in
+\src{StripSixProof} has $827$ stops of depth at most $36$.
+Both have the required permutations and payments.
+\end{checklem}
+\begin{proof}
+At an internal vertex verify both bit children. At a leaf check
+the six start and end indices, exact lengths and phase changes,
+the allowed masks for the specified flags, and the crossing into
+the next row or the final unrestricted entrance. Check distinct
+output classes and the integer sum above. The first dictionary
+uses $5392$ distinct instructions, the second $380$. The respective
+numbers of row uses are $599202$ and $16418$.
+\end{proof}
+
+Start with six empty paths if the remaining length is less than
+96 or 40 respectively, losing only a constant. Otherwise use a
+stopping prefix, take the last three bits before the new frontier
+as overlap and apply induction to the suffix. Prepend the six paths
+to the six continuations. Each continuation occurs once, so the
+mean gain covers $B(f)$ up to the same constant by subadditivity.
+Choose a path attaining at least the mean. The first overlap and
+the removal of incomplete end pairs cost only a constant. This
+proves the three prices.
+
+\guide{\src{StripSixCost}, \src{StripSixClasses}, \src{StripSixStep},
+\src{RefinedCost}, \src{RefinedRoute}, \src{RefinedTree}, \src{RefinedGoal}.}
+
+\subsection{Eight prices from continuation inequalities}
+For the eight remaining estimates put $N_i(f)$ equal to the
+numerator of the corresponding row in Table~\ref{fc:tab:short}
+with constants multiplied by $h$ and frequencies replaced by
+counts. For $i=1,2$ we may count positive ends instead of starts
+at cost $O(1)$. The target before the extra correction in
+\eqref{fc:eq:plain} is
+\[
+          200P\ \ge\ 200(h-g)+N_i(f)-O(1).
+\]
+The right side before the error is a sum of local charges. Write
+$x,y,z,a,b$ for the next five bits and $[u]$ for the indicator
+that $u$ begins here, padding the right end by zeros. Each charge
+has the form $d+200+\theta(y-x)$ with the following values.
+\[
+\begin{array}{r|l|r}
+ i&d&\theta\\\hline
+ 1&744-338x-145[10]&0\\
+ 2&720-275x-112[10]&0\\
+ 3&742-1770x+1340[10]+1530[111]&1340\\
+ 5&720-275x-300[10]+300([111]-[1111])&-300\\
+ 6&714-272x-112[10]+10[111]+75[11011]&-112\\
+ 7&720-285x-240[10]-45[111]+85[1111]&-240\\
+ 19&720-245x-238[10]-167[11110]&-238\\
+ 20&720+168x-958[10]-387[111]-56[1111]&-958
+\end{array}
+\]
+These formulas follow by expanding $a,b,c$ of Section~\ref{fc:sec:profile}
+in the run counts, with the letters $a,b$ there distinct from the
+fourth and fifth bits here. The shift term uses
+$[01]-[10]=y-x$. For the basic charge at $i=2$ a run of zeros
+costs $920$ per zero with a discount $112$ per nonempty run.
+The possible initial or final convention changes only a constant.
+
+\notehead{A signed induction}
+A request $(u,i,r)$ after reading a prefix asserts that a chain
+covers that prefix except for its suffix $u$. It can be followed
+by row $i$, and its payment times 200 plus the starting credit
+covers all charges so far with the specified credit left.
+Different requests can have different witnesses. On reading $x$
+of charge $c$ one may wait, changing suffix $u$ to $ux$ and
+decreasing credit by $c$. Or one may supply a compatible move
+covering $ux$, with payment $P'$, leaving suffix empty and
+increasing credit by $200P'-c$. It suffices that \emph{each}
+request in each child can be funded from some parent request.
+
+More formally, suppose a nonempty prefix of charge $z$ transfers
+an entry table to a table of suffix credits. For every permitted
+next row and credit $(j,r')$ in the latter there is a compatible
+prefix chain of payment $w$ starting with an allowed $(i,s)$ in
+the former, with $z+r'\le200w+s$. Prepending this chain to a
+suffix solution gives the required bound, even if the prefix
+choice depends on the first row of the suffix. These transfers
+compose, since the intermediate credit cancels. It is enough to
+prove a uniform upper bound on entry credits, a bounded loss for
+short words, and a transfer after a positive, bounded number of
+bits on each branch back to some permitted entry. Induction on
+the remaining length then involves a single error at the end.
+
+\notehead{What the local arithmetic checks}
+For an ordinary row $i$ with $k_i$ sites put $m_i=P_i-k_i$.
+Interpret a raw integer $r$ at pending suffix $u$ as physical credit
+\[
+                r-200(m_i+|u|)-\theta x.
+\]
+A waiting step needs only $s+d\le r$ for a child raw demand $s$.
+For a move with entrance label $i$, final crossing $v$ to label
+$j$, and payment before that crossing at least
+$m_i+|u|+1+D'$, the comparison is
+\begin{equation}\label{fc:eq:fund}
+                  s+d\le r+200(m_j+D'+v).
+\end{equation}
+This follows by inserting the two conversions in the physical
+credit inequality. In particular the fifth bit, when used, must
+be included in the charge for \emph{that child} before taking a
+maximum of the two demands.
+
+The third price needs only ordinary rows and one exit bit. The
+others also allow the following changes, checked before applying
+\eqref{fc:eq:fund}.
+\begin{itemize}
+\item An actual row may represent one label at the entrance and
+another at the exit. Its extra set must contain the entrance
+mask and, after the height adjustment, the needed exit mask.
+Translation adds $429$ per level to both indices of a link, so
+the label crossing count survives. The $44$ crossing paths are
+tested on both interfaces.
+\item A compressed zero is a single zero. A compressed one may
+stand for any nonempty block except a single zero, since the
+total step count is at least two. If $c'$ expands to $f'$ the
+additional bond credit $v'$ satisfies
+\[
+       |f'|+\#1(c')\le |c'|+\#1(f')+v'.
+\]
+For a block of several bits all its covalent H bonds are paid
+by its interior. Thus a single exit allows
+$D'=\#1(c')-\#1(f')$. A cut mask specifies the blocks in the
+history. One doubled interior arc can use the larger of its
+ordinary and restored-site credit, less one for the extra bit.
+A doubled exit can use the ordinary credit less one.
+\end{itemize}
+
+\begin{checklem}[Continuation tables]\label{fc:cert:strip}
+All eight local charges have the bounded transfers above. For the
+second price the unpaired chain on each word of length at least
+28 can be taken to read the full word, with at most 27 interior
+flags per move, bounded exit length and only ordinary exit credit.
+\end{checklem}
+\begin{proof}
+The files named below give the integer data and checking proofs.
+Each record carries four upcoming bits, enough recent history to
+test the proposed rows, two child references, and offers of the
+form~\eqref{fc:eq:fund}. The new bit gives the child window. Check
+that retained history agrees on each reference. Shift pending
+requests one age backward, and check every fresh request by
+a legal offer. At a common label and age only the largest demand
+matters. For example the seven extended tables keep 350 labels
+at each of 28 ages. A field $w$ at age $a$ supports $r$ if
+$w\ge524288$ and $r+786432\le w+1200a$. Adding $d+1200$ before
+the maximum on each branch and lowering the age by one effects
+precisely the waiting test. Check the reserved high bit of each
+21-bit field to prevent overflow. Immediate offers are checked
+by~\eqref{fc:eq:fund} with the same displacement removed.
+
+References within a block are to earlier computed records or
+supplied inputs. References between blocks are strictly backward.
+The exported summaries must dominate the computed active requests
+and have the same frame. Induction in block order therefore proves
+all their transfer assertions with some finite depth bound.
+Block zero contains entry tables, usable initially as stopping
+points only \emph{after} a bit has been consumed. For each root
+check additionally that it covers a genuine two-child step from
+a positive block. This prevents an immediate restart with no
+progress. Check all initial windows, empty pending suffixes and
+a bare row at each restart. A bare row consumes any two interior
+flags and a nonempty final exit with payment eleven. Short tails
+can be absorbed by extending the last exit or using the bare row.
+The largest of the finitely many depth and exit bounds suffices
+for all restarts. This proves the signed induction above with
+uniform constants.
+
+The arithmetic proof is divided into $113974$ successive block
+links, checking $58352992$ instructions. In particular the third
+estimate uses $1082$ links and $553948$ instructions. The assembly
+checks the end indices of every interval and discharges every
+backward reference. The count of instructions measures the size
+of this proof, independent of the length of a word to be folded.
+\end{proof}
+
+\guide{\src{StripLocal}, \src{StripBalancePay}, \src{StripRestart},
+\src{StripBurstStep}, \src{StripBurstPaid}, \src{StripFlexPrice},
+\src{StripFlexStretch}, \src{StripFlexOffer}, \src{StripFlexRun},
+\src{StripFlexBank}, \src{StripFlexRoots}, \src{StripFlexCertified}.
+The seven assemblies are \src{StripFlex1Paid}, \src{StripFlex2Paid},
+\src{StripFlex5Paid}, \src{StripFlex6Paid}, \src{StripFlex7Paid},
+\src{StripFlex19Paid} and \src{StripFlex20Paid}.}
+
+\subsection{Putting back long strings of zeros}
+The remaining correction in~\eqref{fc:eq:plain} can be large even on
+a single run. We make room for it by first shortening that run
+and then inserting an even stack of dense rows on a join.
+
+For a run of $z\ge144$ zeros, use the $116$ recipes in
+\src{StripRecipes}. A recipe consists of an even, nonzero number
+of dense rows, with total size $n$ and total unordered payment
+$w$ including only internal crossings. On each interval $[a,b]$
+check
+\[
+               n+29\le a,\qquad
+               920n+720+f_0(b+1)\le200w .
+\]
+The intervals cover $144$ through $664$. Each recipe ending
+at or beyond $569$ includes row 42. This row has size 48,
+payment 133 and crossing 120 with itself. Inserting two copies
+beside it increases $n$ by 96 and $w$ by 506. The increment
+$200\cdot506-920\cdot96=12880$ exceeds $134\cdot96=12864$,
+an upper bound on the increase of $f_0$. Induction from $z-96$
+therefore covers every $z>664$.
+
+To see why the old crossing payment need not be lost, write $A,B$
+for original neighbors and $S,T$ for arbitrary first and last
+dense rows. The checked interface inequality is
+\[
+                 v_{AB}\le v_{AS}+v_{TB}.
+\]
+For each interlevel direction a fixed destination mask assigns
+each old link to its destination if marked, otherwise to its
+source. In either class the assigned endpoint determines the
+link. The test in \src{StripSplitMasks} bounds these two totals
+against dense shapes 2 and 6, and every dense shape contains
+one of the two masks. This proves the inequality by monotonicity.
+
+At a zero on an exit $f\,0\,g$ replace the exit by $f\,00$,
+the stack with its intervening exits, and a last exit $0\,g$.
+The first join can widen since it has at least two steps.
+The even number of rows preserves the original side. The ordinary
+exit payments gain at least one, and the previous crossing is
+covered as above. In the count of flags this inserts $n+1$
+zeros, and the payment increases by at least $w+1$. The precise
+numerical implication is
+\[
+ 920(n+1)+f_0(z+1)\le200(w+1).
+\]
+Shorten each such run by $n+1$ zeros, leaving at least 28.
+Its discount for being nonempty is unchanged. Every 28 consecutive
+positions of the complete chain include an exit, since each
+interior has length at most 27. Thus one can choose the insertion
+sites \emph{after} solving the shorter word. Several insertions
+on one exit are possible by passing its destination payment on
+to the last stack. The original exit length is bounded, hence so
+is the payment per individual move after insertion, independently
+of the number of dense rows. This yields~\eqref{fc:eq:plain}.
+
+\guide{\src{StripStackPrice}, \src{StripStackTail}, \src{StripInterfaces},
+\src{StripGate}, \src{StripInflate}, \src{StripRecover}, \src{StripStock},
+\src{StripPlainReduction}.}
+
+\begin{proof}[Proof of Proposition~\ref{fc:prop:physical}]
+The paired strip argument, divided by $h$, gives the eleven stated
+estimates and~\eqref{fc:eq:plain}. They complete the inputs to
+Certificate~\ref{fc:cert:run}, giving Table~\ref{fc:tab:long}. The skew
+estimate, the two moving-layer estimates,~\eqref{fc:eq:simple} and
+Certificate~\ref{fc:cert:sheet} give all remaining entries.
+\end{proof}

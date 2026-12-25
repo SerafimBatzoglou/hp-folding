@@ -1,0 +1,207 @@
+\section{Planar reductions using enclosed area}\label{sec:planar}
+Both planar constructions use a closed curve made of subarcs of the walk and a small number of contacts. The unscored portion trapped inside needs a distinct site for each letter. The boundary length gives an upper bound on the possible area. We choose the lengths so close to equality that a large, approximately prescribed region must be reserved in every sufficiently good fold. Planarity serves a second purpose. After closing the backbone through the exterior, contacts drawn on either side cannot have interleaved endpoints. This restricts which parts of the word can have formed the boundary.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{The square lattice reduction from three-dimensional matching}\label{sec:square}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+Write $v$ for the largest matching in a list of $m\ge q$ triples on three parts of size $q$. The square construction has an integer ceiling $U\le2\cdot10^{10}m$ and satisfies
+\begin{equation}\label{eq:square}
+ U-\OPT\le5400(q-v),\qquad
+ q-|\text{decoded matching}|\le40000(U-S)+2\cdot10^8 .
+\end{equation}
+The offset on the right is paid once for the entire union.
+
+\prooflead{Why a matching appears}
+Each triple has a frame with three recesses, one for each element. Each element has just one movable token. The remaining objects are $m-q$ long covers. A cover occupies the usable part of a frame. An uncovered frame can receive three tokens. If all the objects are accommodated with no waste, the uncovered frames select a perfect matching.
+
+The difficulty is preventing convenient exchanges, such as putting a short token into a wider recess. The recess for label $t$ has width $120+4t$ above two squares of radius $30+t$. A token of label $s$ has width $120+4s-4\lambda$ and end radius $13-s/2-\lambda$. Horizontal fit bounds $s-t$ from above. In a strip of height 100 the terminal squares of radius 44 confine the frame's center line between heights 44 and 56, up to small errors. Fitting the token vertically therefore bounds $t-s$ from above. Both errors are smaller than the spacing $100\lambda$. This works on either side of a frame. \apxref{sq}{.1} gives the exact tolerances. If $d$ pieces disappear and the strip has excess length $E$ over the combined frame lengths, at least $q-150d-3(E+1)$ disjoint triples can be read off.
+
+\diagram{wells}{Two legal uses of the same frame. A token trades width for height as its label increases. The dividers prevent movement between wells. A cover spans both dividers. Label offsets and clearances are exaggerated.}
+
+\prooflead{Deriving the strip}
+The chain has 21 successive arms in two parity classes. All H sites are internal, and an H can score at most twice. Put $U$ equal to twice the number of minority H sites. Then $s=U-S$ counts missing contact incidences at these sites. In the plane the contact paths form a forest. At high score, most paths meeting one minority arm must pass through all ten minority arms. The two noncrossing orders together with the exterior joins force the paths to run straight across the arms in a common order. This is the source of the five-row groups used for the two boundaries and the moving inventory.
+
+The ranks on different rows still have to agree. Four spacers encode the signed values $j,-j,j^2,-j^2$ for each block number $j$. A long interior walk enclosed by its neighbors forces the available perimeter to be large enough. Applying the inequalities to both signs forces the three block numbers $i,o,c$ to satisfy
+\[
+ 4i=3o+c,\qquad 4i^2=3o^2+c^2.
+\]
+Thus $3(o-i)^2+(c-i)^2=0$. A retained group now encloses four nearly filled squares about one origin. Separation of the four occupied quadrants prevents a turn inside a retained piece. A much larger square forces two boundary paths to enclose a common strip.
+
+If $s$ is large the empty matching already suffices. Otherwise the column and confinement arguments of \apxref{sq}{.2} and~\ref{route:sq.3} give $d\le224s+10^6$ and $E=4000$. The packing bound gives the right side of~\eqref{eq:square}. In the other direction choose the $v$ matching frames and any $q-v$ others. At most $3(q-v)$ tokens need the wrong label. Five parallel lanes visit the objects in word order, passing below later visits and above earlier visits. Length corrections on the approaches allow a wrong token to occupy its assigned rectangle while sacrificing at most 1800 contacts. All the paths, including the joins, are spelled on the original word in \apxref{sq}{.4}. This gives the left side of~\eqref{eq:square}. All spacings isolate the H letters. Even the long exterior tails have polynomial length.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{The triangular lattice reduction from bounded-occurrence SAT}\label{sec:tri}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+For a formula with $f$ clauses, use $t$ disjoint levels and a fixed positive integer label period $p$. Let $f_i$ be the number of clauses on level $i$. The word has $h$ isolated H letters in $b$ alternating blocks and a ceiling $U=2h-b/2\le C_U f$. For an assignment with $u$ failures and a fold of score $S$, respectively, the two guarantees are
+\begin{equation}\label{eq:tri}
+ U-\OPT\le C_{\rm rel}u,\qquad
+ u_i^{\rm dec}\le 200D(U-S)+6000D f_i/p .
+\end{equation}
+Here a single decoded assignment works for all $i$. Both constants on the construction side can depend on $t,p$. It is important that the last term scales with the size of its own level.
+
+\prooflead{Why the ceiling has a half-block correction}
+Retain both P ends. Each H is incident to two marks and each of the $h-b$ single P gaps contributes another doubly marked site. There are $h$ H runs and $2h$ marks. The triangular row of Lemma~\ref{lem:crown} gives
+\[
+ U=2h+h-2h+\tfrac12(2h-b)=2h-b/2 .
+\]
+The issue for decoding is what a small loss forces about the shapes of the H components.
+
+Split every alternating block whenever a single P joins H sites of different contact components. For a component with $n$ vertices, $e$ edges and $a$ remaining pieces, put $d=2n-a/2-e$. The distinct exterior neighbors required by the backbone give $d\ge a/2-3$. In the remaining potentially tight cases all H vertices are on the outer face, giving $e\le2n-3$ for $n\ge2$, hence $d\ge3-a/2$. Equality requires exactly six pieces. If $J$ splits were made then $U-S=\sum d+J/2$. Positive losses are half-integral or larger. After discarding split components and positive losses, all but $22(U-S)$ blocks remain in whole groups of six. The shape analysis in \apxref{tri}{.2} gives cyclic sizes $(1,1,x,1,1,y)$ with $|x-y|\le1$. Distinct odd sizes greater than one can therefore mark pairs that must have equal labels.
+
+\prooflead{A clause as a transit constraint}
+The marked contacts attach disks to one side of a large nearly regular hexagon. A variable disk can move horizontally. Round its displacement to a bit once, for all its occurrences. A row threaded under these disks carries smaller test disks at specific times. Delay is elapsed time minus forward displacement, with a common choice of origin. It cannot decrease since each step advances by at most one.
+
+In normalized units the three literal tests are centered at delay values $a=0,2,4$. When the literal is false, an entry delay at least $a-0.08$ forces exit delay above $a+0.08$. After each of the first two literals, 23 private tests advance this bound in steps of $0.08$ to $a+1.92$, the next entry bound. A row with three false literals would exceed $4.08$. Its prescribed length forbids that much delay. The chosen true literal permits the row to spend its time where the obstruction is absent. When none is true we can release one small disk, losing only its local contacts.
+
+\diagram{delay}{Propagation of a lower bound on delay in a working clause row. Each rising segment represents 23 smaller tests. The third false literal crosses the forbidden bound. The drawing shows time constraints, not a physical trajectory.}
+
+The perimeter estimates and the two openings in the large hexagon are proved in \apxref{tri}{.3}--\ref{route:tri.5}. The movable disks, delay tests and exact simultaneous routes are given in \apxref{tri}{.6}--\ref{route:tri.8}. The remaining issue is that a repeated label might find another partner. On each level contract successive periods of the local labels on the two noncrossing pages. The simple graph of interacting periods is planar. On a fixed page, two distinct residues connecting the same two periods would interleave. Thus only $O(f_i/p)$ disks at that level can be lost to such substitutions. The longer boundary lists are protected by synchronization strings~\cite{sync}. A damaged variable is charged only to its occurrences. This gives~\eqref{eq:tri} with the displayed constants in \apxref{tri}{.9}.
+
+\section{Spatial reductions using coded comparisons}\label{sec:code}
+The graph of Lemma~\ref{lem:source} has $g$ edges of each type and degree at most $\Delta=36$. A strand for each edge carries the names of its endpoints. Each name is a sequence of $P$ packets of $w$ bits. At each bit use six possible events. The two outer edges provide events and the central edge requires them according to
+\begin{equation}\label{eq:slots}
+\begin{array}{c|l}
+ AB&A_a,\ B_b\\
+ BC&B_{1-b'},\ C_c\\
+ AC&A_{a'},\ B_0,\ B_1,\ C_{c'} .
+\end{array}
+\end{equation}
+The first two rows partition the third precisely when $a=a'$, $b=b'$ and $c=c'$. In particular the complement in the middle column enforces equality. We will force the same partners to take part throughout a packet. A single comparison is then enough, provided equality identifies the name and the absolute packet number. A fixed-length packet clearly cannot do this for arbitrary names everywhere.
+
+\begin{lemma}[Local identification]\label{lem:local}
+Let $r$ be a sufficiently large power of two, $w=r^4$, and let $B$ be bounded by a fixed polynomial in $r$. Suppose each endpoint packet has a lattice site as reference, at most two references use a site, and the references of any $l$ consecutive packets in a stream have diameter at most $Bl$ in maximum norm. For $B\ge1$ there is a deterministic code with $P\ge2^{2r}$, polynomial in $g$ for fixed $r$, with the following property for every such placement. One may flag at most $648\Delta\,2^{-r}gP$ endpoint packets, after which equal unflagged packets at distance at most $B$ have the same original vertex and absolute index.
+\end{lemma}
+\begin{proof}
+Use the binary-exponent construction of Guruswami, Umans and Vadhan~\cite{guv}. We include the estimates since locality must hold simultaneously over all comparisons made by the fold.
+
+\prooflead{One expansion} Treat a $u$-bit input as the coefficients of $f$ of degree less than $u$ over $\mathbb F_q$. For an irreducible $E$ of degree $u$ send one symbol for each port $y\in\mathbb F_q$,
+\[
+ \Gamma(f,y)=(y,f_0(y),\ldots,f_{k-1}(y)),\qquad f_j=f^{2^j}\bmod E .
+\]
+On $a\le2^k$ distinct inputs at least $a(q-k(u-1))$ output symbols are distinct. Otherwise interpolate a nonzero polynomial in $Y,Z_0,\ldots,Z_{k-1}$ vanishing on all outputs, using the first $a$ squarefree monomials in the $Z$'s in binary mask order, with coefficient polynomials in $Y$ of degree below $q-k(u-1)$. There are more unknowns than equations. On each input, substituting $Z_j=f_j(Y)$ gives degree below $q$ and vanishing everywhere, hence the zero polynomial. Divide the coefficients by their greatest common power of $E$ and reduce modulo $E$. Now put $Z_j=Z^{2^j}$. The result is nonzero because distinct masks give distinct powers. It has degree at most $a-1$ and $a$ distinct roots in the extension field, a contradiction. Consequently at most $2ak(u-1)$ positions collide with another input-port pair, by charging a multiplicity $l\ge2$ to $2(l-1)$.
+
+\prooflead{Recursive addresses}
+Put $u_0=r^4$, $u_i=u_{i-1}^2$. Choose the least $H\ge1$ for which $u_H$ bits suffice to label the nonisolated vertices. At level $i>0$ put
+\[
+ r_i=u_i^{1/8},\qquad q_i=2^{2r_i},\qquad k_i=20r_i .
+\]
+Here $r_1=r$, $r_{i+1}=r_i^2$. Expand a level-$i$ symbol using $u_i,q_i,k_i$. Each child occupies $2r_i(20r_i+1)\le u_{i-1}$ bits with injective padding. The fractional loss of distinct symbols is at most $20r_i^9/2^{2r_i}\le2^{-r_i}$. Output the leaves in port order. Each node covers $L_i=\prod_{j=1}^i q_j\le2^{3r_i}$ consecutive packets, with $L_0=1$ and $P=L_H$. Except at fixed base sizes $u_H=O(\log^2(g+2))$, so $P$ is polynomial.
+
+The field sizes and extension degrees permit successive quadratic extensions. In characteristic two find a trace-one element $c$ by scanning a binary basis. The trace polynomial over a field of size $2^j$ is $\sum_{i<j}X^{2^i}$, nonzero of degree below the field size. Thus the binary linear trace is onto. The polynomial $X^2+X+c$ has no root. At the last extension the new generator lies outside the index-two subfield, hence outside every proper intermediate field since the degree is a power of two. Its minimal polynomial gives $E$ by linear algebra. Tower arithmetic takes polynomial time in bit dimension by the constant branching and logarithmic depth of multiplication.
+
+\prooflead{Deleting collisions after placement}
+Represent a node by its first descendant's reference. Put $S_0=B$ and $S_i=2^{5r_i}$ for $i>0$. Descend from the roots maintaining that equal unflagged symbols within $4S_i$ have identical vertex and port address. Flagging removes a whole subtree. For each cube of side $S_i$ in a half-open tiling, list the unflagged parents there and in its 26 neighbors. The list has at most $2(3S_i)^3\le2^{k_i}$ entries. By its diameter and the induction hypothesis, each distinct symbol occurs at most $\Delta$ times. Apply the preceding expansion bound to the distinct symbols, flagging all copies of children in collisions of different symbol-port pairs. Use the same initial parent set for every list.
+
+Equal surviving children within $4S_{i-1}$ have parents within
+$4S_{i-1}+2BL_i\le S_i$ for sufficiently large $r$. They occur together on a list. Hence their parent symbols and their ports agree. This proves the induction, and the address at a leaf specifies its absolute index.
+
+Each parent occurs on 27 lists. Counting descendants, the loss at this step is at most $54\Delta\,2^{-r_i}$ times the total $6gP$ endpoint packets. Sum using $\sum_i2^{-r_i}\le2\cdot2^{-r}$. Only occupied cubes and their neighbors need be considered.
+\end{proof}
+
+\prooflead{From packets to a packing}
+At a fixed absolute index, every group passing the three comparisons on unflagged packets represents a graph triangle. When no packet is used twice, the triangles are edge-disjoint. Taking the largest packing over the $P$ indices loses at most the average number of missing groups. This is why one needs an absolute index as well as a name. A comparison at the wrong time could otherwise use the same graph edge twice.
+
+\section{The simple cubic reduction using four leaves}\label{sec:cu}
+Take $K=4+6w$, $m=KP$ and let $h$ count H letters. The score shortfall counted at H sites is $d=4h-2S$. Every H has two backbone neighbors, so $d\ge0$. A packing missing $j$ triangles gives a fold, and any fold gives a packing missing a fraction $\theta$, with
+\begin{equation}\label{eq:cubic}
+ \begin{aligned}
+ 4h-2\OPT &\le C(m\sqrt g+jm+g),\\
+ \theta &\le C K^6(d+g)/(gP)+648\Delta\,2^{-r}.
+ \end{aligned}
+\end{equation}
+Here and below $C$ can increase by an absolute factor between formulas.
+
+\prooflead{Encoding the events}
+A strand has triple runs HHH separated by varying numbers of dimers HH, with exactly three P letters between successive H runs. A packet lists the dimer counts $0,0,2,0$ followed by $6w$ twos. An $AB$ or $BC$ strand changes an active two to four according to~\eqref{eq:slots}. An $AC$ strand cuts the list at its required events. Between cuts it traverses the interval forward, backward and forward, using a one at each reversal. This defines the word before any triangles have been selected.
+
+In a realizing fold each triangle occupies five lanes in a cross. The return path runs in the center. The two forward passes use two leaves and the $AB,BC$ strands use the others. At an event the active outer path changes leaves through the center and the two ends of the return path reverse on opposite faces of the switch. The explicit turns and the three additional idle lanes per tile are in \apxref{cu}{.2}--\ref{route:cu.3}. A nearly square patch of tiles has $O(\sqrt g)$ boundary. The missing triangles, boundary and caps give the three terms of the first line of~\eqref{eq:cubic}.
+
+\prooflead{Why the cross is forced}
+Away from endpoints and H sites with positive shortfall, any square corner of three H sites has its fourth site H. Otherwise that site would have to be a backbone P of two H sites, impossible with the chosen spacings. Interchanging perpendicular steps shows that the local H components are boxes. The exposed directions at the ends of runs restrict them to slabs of thickness two or three. The three P steps out of a face are forced straight. \apxref{cu}{.4} then classifies the possible dimer traversals and excludes false crossings at the intended reversals.
+
+Color a triple by the checkerboard color of its two terminals. Choose the coloring so that return triples are white and the two forward passes and data triples black. A white return triple can neighbor at most four black triples transversely. Every black triple in a clean region neighbors a return triple, by following a forward pass to its reflection or a data path to its next event. Globally there are exactly $g(m+1)$ return triples and $4g(m+1)$ black triples. Thus every excess incidence at a black triple can be charged to an uncovered triple. This converts local coverage into uniqueness without assuming that all crosses have the intended orientation.
+
+Outside the resulting exceptional neighborhoods each return keeps its four leaves. The same two data paths persist throughout the packet. The consecutive zero gates and the asymmetric following gates fix the phase and direction. Thus~\eqref{eq:slots} holds bit by bit. A packet cannot be reused since its initial leaf belongs to a unique center. The two successive neighborhoods of radius $O(K)$ in \apxref{cu}{.5}--\ref{route:cu.7} discard at most $CK^6(d+g)$ center packets. The remaining comparisons have $B=2000K$ in Lemma~\ref{lem:local}. Deleting flagged packets and averaging proves~\eqref{eq:cubic}.
+
+\diagram{lanes}{Two physical realizations of the same comparison. In the cubic cross, the return occupies the central site. In FCC a donor lends two of its three positions to the center for two short excursions. Colors identify strands at one cross section.}
+
+If $g\ge2^{2r}$, $j/g\le y$ and the fold has factor $1+\beta$, then $d\le4h-2\OPT+4h\beta$. Using $h=O(gm)$, $P\ge 2^{2r}$ and $K=O(r^4)$ gives
+\begin{equation}\label{eq:cuweighted}
+ \theta\le C r^{28}(2^{-r}+y+\beta).
+\end{equation}
+The exponent comes from the two volume estimates and the length of one packet.
+
+\section{The FCC reduction using turns at an interface}\label{sec:fcc}
+A cubic slab argument based on checkerboard colors cannot apply to FCC, which contains triangles. Instead consider the interface of the H set with its complement. Vacant sites and P sites have the same color in this accounting. A mark distinguishes each HP bond of the backbone.
+
+\subsection{An incidence identity}
+Let $h$ count H sites, $a$ the H runs, $m$ the marks, and $b$ the sites incident to two marks. Set
+\[
+ U=5h+a-\tfrac32m+\tfrac34 b .
+\]
+Use the local losses $d_v$ of Lemma~\ref{lem:crown}, with \emph{all} marks retained, even at the ends of the chain. If $\delta$ counts black--white edges, the identity reads
+\begin{equation}\label{eq:inc}
+ S=6h-\delta/2-(h-a),\qquad
+ \sum_v d_v=2\delta-6m+3b=4(U-S).
+\end{equation}
+This identity controls arbitrary folds, including those with unused sites touching H.
+
+\subsection{What the marks convey}
+For one packet set
+\[
+ q=216w,\quad b_0=5000+10q,\quad w_i=b_0+i\ (0\le i<q),
+ \quad M=2(b_0+q),\quad F=10^8 q M,\quad n_0=qP .
+\]
+Read subscripts cyclically. A forward visit of type $i$ is
+\[
+ (\PP\HH)^{w_{i-1}}\,\HH\,(\HH\PP)^{w_i}.
+\]
+Its middle H is the middle of HHH. Consecutive visits make a PP bond. Its two alternating pieces have lengths $2w_{i-1}$ and $2w_i$ in letters. Their unordered pair identifies the type even if the visit is reversed. The edge strands use the even types. Idle strands use the odd types.
+
+In regions of zero incidence loss the possible interfaces are severely restricted. A mixed tetrahedron cannot have two sites of each color in a good neighborhood. The remaining mixed configurations give boundary sites with one, three or five opposite neighbors. A bend propagates in a straight row. In a neighborhood where these rows have common axes, long alternating pieces between HHH and PP cannot cross a bend. Counting disjoint initial portions of the pieces limits the number of rows that can contain middle H sites. Between successive such rows there are just enough sites on the two faces for the shortest possible traversals, up to a controlled exceptional set.
+
+Precisely, put $d=4(U-S)+s_0$, where $s_0=O(gM)$ exceptional letters cover the visits at strand ends. For integers $R\ge10^{12}F$, $T\ge100R$, the number of exceptional middles is at most
+\begin{equation}\label{eq:middle}
+ C\big(M^4 h/R+R^4 h/T+T^3d\big).
+\end{equation}
+At each remaining middle one can use signed coordinates $s=x+y,t=x-y,z$. The rows run along $t$. If the middle occurs at height $z_i$, the two alternating lengths are exactly $2(z_i-z_{i-1})$ and $2(z_{i+1}-z_i)$. The distinction of the lengths makes both faces compulsory. \apxref{fcc}{.1}--\ref{route:fcc.3} prove these assertions. The three losses in~\eqref{eq:middle} allow for excess length, poorly aligned neighborhoods and proximity to a defective site.
+
+Adjacent slabs can be offset. It is necessary to show that a reversal did not instead pass into a different slab. The normal joins and the designated arms on which reversals are permitted fix the relative order, including the offset case. The exact stack and this converse are in \apxref{fcc}{.4}--\ref{route:fcc.5}.
+
+\subsection{From seven positions to three graph edges}
+In the realized section the outer strands occupy three positions each and the central strand one. A donor closes a pair of positions at the cut where a borrower opens a pair. At the next sections the borrower makes two short excursions. An excursion of one unit occupies three consecutive positions because the return must touch a different pass at each end. Collapsing such triples and following the order of the remaining paths through the cuts proves that the longer excursions are contiguous too. The order of whole blocks persists. This argument in \apxref{fcc}{.6} controls a neighborhood of one packet and needs no prescribed outer boundary.
+
+An $AC$ packet must borrow at one $A$ and one $C$ test of every bit. Its two persistent neighbors must therefore be an $AB$ and a $BC$ packet. Together they can donate exactly four times, precisely the demand. They must give all four donations to this center, proving~\eqref{eq:slots} and ruling out sharing with any other such center.
+
+For an explicit decoder start at the $A$ and $C$ borrowing turns of the first bit. The marked step from H to P gives the outward direction, and the PP step the axial direction. In signed coordinates they are $(1,1,0)$ and $(1,-1,0)$. For a borrowing pair at $(s,z)$ with axial coordinates $t,t+2$, look for donor closing pairs at
+\[
+ \begin{array}{ll}
+ (s+2,z) &\text{with the same two axial coordinates},\\
+ (s+1,z\pm1) &\text{with coordinates }t+1\text{ and either }t-1\text{ or }t+3.
+ \end{array}
+\]
+These are the P coordinates. In a clean neighborhood only one opposing marker row is possible. The gap between through paths contains one pair in the aligned case. In the offset case the middle position identifies the opposing turn. Skip ambiguous or impossible lookups and require the three absolute indices to agree and the graph edges to make a triangle.
+
+Discard for analysis references within $2F$ of an exception in~\eqref{eq:middle} or an original bad site or seed. Each exception costs at most $(4F+1)^3$ center references. On the remaining neighborhoods the preceding arguments apply. For Lemma~\ref{lem:local} use the first visited middle as reference for both endpoints and take $B=2F$. A packet contains at most $3q/2$ visits of length at most $2M+1$ with no internal spacers. Thus the diameter requirement holds. After deletion of the coding flags the good candidates are mutually edge-disjoint at each index. The decoder can simply delete every candidate sharing an edge there. Each spurious candidate spoils at most three good ones. Taking the largest packing over all indices gives a missing fraction
+\begin{equation}\label{eq:decodeFCC}
+ \theta\le C\left[\frac{F^3}{gP}
+   \left(\frac{M^4 h}R+\frac{R^4 h}T+T^3d\right)+2^{-r}\right].
+\end{equation}
+The decoder uses neither $R$ nor $T$.
+
+\subsection{Balancing the two scales}
+A packing missing $j$ triangles can be realized in a rectangular patch of seven-lane groups. Including the idle paths and connecting the ends in the given word order, \apxref{fcc}{.7} proves
+\[
+ 4(U-\OPT)\le C\big((j+\sqrt g)n_0 M+gM\big),
+ \qquad h=O(gn_0 M).
+\]
+A fold of factor $1+\beta$ has $\OPT-S\le6h\beta$. Using $g,P\ge2^{2r}$, $j/g\le y$, $F=O(r^8)$, $q,M=O(r^4)$ in~\eqref{eq:decodeFCC} yields
+\begin{equation}\label{eq:balance}
+ \theta\le C r^{60}\big(R^{-1}+R^4/T+T^3 x\big),
+ \qquad x=2^{-r}+y+\beta .
+\end{equation}
+For example $F^3 M^4 qM=O(r^{48})$. For $0<x\le1$ choose $R=\lceil x^{-1/16}\rceil$ and $T=R^5$. When admissible the three terms are bounded by $x^{1/16},x^{1/16},2^{15}x^{1/16}$, respectively. If $R<10^{12}F$ or $R^4<100$, then $x^{1/16}$ is at least a positive constant times $r^{-8}$. The trivial bound $\theta\le1$ suffices in that case. Thus for the same input and decoder, in all cases,
+\begin{equation}\label{eq:fccweighted}
+ \theta\le C r^{60}x^{1/16}.
+\end{equation}
+This is the origin of the exponent in Lemma~\ref{lem:weights}. The choice of analysis scales may depend on the unknown last feasible threshold.

@@ -1,0 +1,67 @@
+\clearpage
+\chapter{Lean verification and use of AI}\label{sec:record}
+\input{verification}
+Chapter~\ref{ch:common} gives common proofs where the formal developments proceed separately. For example, the crown calculation proves a single identity with four sets of constants. The source package checks these local counts and the opening examples directly. We describe the scope of the formal hardness statements below.
+
+Four separate Lean developments~\cite{lean,software} prove the APX-hardness assertion of Theorem~\ref{thm:main} for unrestricted folding. For each problem a separate specification defines the lattice, legal placements, the contact score and the approximation requirement without importing the HP proof library. A bridge proves this statement using the library theorem. Lake Comparator checked agreement of the challenge and the proved solution. The identifiers link to the specifications and the theorem names link to the proofs. The hardness archive includes the manifests, local copies of the planar dependencies and instructions for replay.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule Lattice & Revision & Comparator targets\\ \midrule
+Square & \repo{HPSquare/Lean/Validation/Spec.lean}{8163da4e} & \repo{HPSquare/Lean/Validation/Solution.lean}{SquareChallenge.squareHP}\\
+Triangular & \repo{HPTriAPX/Lean/HPStatement.lean}{1ea731e8} & \repo{HPTriAPX/Lean/HPSolution.lean}{HPClaim.apx}, \repo{HPTriAPX/Lean/HPSolution.lean}{HPClaim.gap}\\
+Simple cubic & \repo{HPAPX/Lean/Review/Statement.lean}{e4ea5a32} & \repo{HPAPX/Lean/Review/Solution.lean}{HPReview.target}, \repo{HPAPX/Lean/Review/Solution.lean}{HPReview.reduction}\\
+FCC & \repo{HPFCCAPX/Lean/Comparator/FCCSpec.lean}{f91fc0aa} & \repo{HPFCCAPX/Lean/Comparator/FCCSolution.lean}{FCCSpec.certified}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+The statements quantify over the competing physical walks. The programs use binary input and solution strings with deterministic machine time bounds for each fixed rational request. Square and simple cubic allow a source domain specified as a promise. The FCC formulation requires a polynomial-time domain test and a joint evaluator returning either infeasibility or a value. An ordinary NPO evaluator can be extended this way by rejecting invalid instances first. The square comparison requires a computable accuracy map. The other three also prescribe an increasing bijection with a computable inverse. The FCC statement places the two polynomial-time machines inside the quantifier over precision. The mathematical constructions here also describe how to choose parameters effectively.
+
+The formal proofs establish their own amplification and recovery lemmas. The planar developments reuse pinned releases of the cubic complexity library. Square converts edge-disjoint triangles back to a matching, with padding accounted for in the extraction loss. The triangular development constructs its synchronization labels and proves the sharp-ceiling gap of Theorem~\ref{thm:gap}. The spatial developments include the code, finite layouts and polynomial bounds for recovery. Their implementations differ in details such as the size of the punctured torus and witness encoding. The triangular comparison includes the documented proof patch to its pinned dependency.
+
+These certificates cover unrestricted hardness and existence of a triangular gap at the sharp ceiling. This paper proves membership, the common weights and the explicit gaps. For Corollary~\ref{cor:numbers}, a separate Lean file \texttt{GapBounds.lean} checks the arithmetic conditional on the reduction and geometric estimates. Those hypotheses still require the mathematical proofs in Chapter~\ref{sec:numbers} and the appendices.
+
+\section{Kernel checks of the hardness statements}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\linewidth}{@{}l X r@{}}
+\toprule Lattice & Accepting checks on the solution export & Negative controls rejected\\ \midrule
+Square & Lean, con-ron, con-leche & 6\\
+Triangular & Lean, Lean paranoid, Lean4Lean, Nanoda, con-leche, con-ron & 5\\
+Simple cubic & Lean, Lean paranoid, con-leche, con-ron & 4\\
+FCC & Lean, con-ron & 2\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+
+Lean and Lean paranoid are modes of one implementation. The two Con checkers share a design. Square's con-leche check was a separate invocation on the same bytes. The solution audits allowed only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Unanswered questions in the challenge inputs are deliberately separate from the proofs. Controls included changing the contact definition to include backbone pairs and trying to submit an unanswered question. The triangular comparison used a Linux sandbox. The other comparisons used local macOS restrictions and trusted builds. The statements were written with knowledge of the proofs. This checks the formal formulations against separately expressed definitions and gives additional kernel evidence. Independent human review of the mathematics and the correspondence with the intended problem remains valuable.
+
+\pagebreak
+\section{Contributions and measured work}
+Serafim Batzoglou posed the algorithmic and approximation-hardness questions, proposed studying local rules indexed by polar gaps, directed the investigations across the four lattices and requested the formal verification and synthesis. OpenAI Codex using GPT-6.3 Astra contributed to mathematical discovery, developed constructions, reductions and proofs, wrote and ran computational checks, produced formalizations and comparison specifications, and drafted the manuscript and diagrams. Lean checked the formal proofs described above.
+
+The measured work below covers the four \emph{hardness} projects through their comparison reports. It excludes the four approximation projects, the later numerical refinements and the writing of this paper.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.27}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Project & Completed turns & Recorded time & Lean files & Lines & Theorem lines\\\midrule
+Square & 29 & 12:14:55 & 488 & 34,265 & 2,358\\
+Triangular & 17 & 10:31:55 & 641 & 45,984 & 3,304\\
+Simple cubic & 13 & 11:54:40 & 719 & 42,585 & 2,903\\
+FCC & 16 & 11:24:33 & 1,119 & 62,831 & 4,023\\\midrule
+Total & 75 & 46:06:04 & 2,967 & 185,665 & 12,588\\\bottomrule
+\end{tabular*}
+\end{center}
+
+Recorded time is the sum of application-reported durations of completed research, formalization and verification turns through the four comparison reports on 18 December 2026. Across projects, 11 h 33 min went to proof development and checks, 32 h 46 min to formalization and 1 h 46 min to final statement and kernel review. The aggregate is 165,963,504 milliseconds. Each table entry is rounded independently. Turns include tools, compilation and waiting. The four histories overlap, spanning 19 h 11 min from first start to last completion. Shared history is counted once. Four failed and two interrupted turns, the earlier exact-hardness work and manuscript preparation are excluded. These times measure neither human labor nor processor time.
+
+Source counts are for the named library subtrees \texttt{SquareHP}, \texttt{TriAPX}, \texttt{CubicHP} and \texttt{FccHP} at the recorded revisions. They exclude external dependencies, top-level import files, audit programs and comparison adapters. Lines include comments and blanks. The last column counts explicit theorem headers by a line pattern, so it does not count distinct mathematical results. Related developments share some source text. From the public repository root, run \texttt{python3 records.py -{}-check} to recompute the table from \texttt{timing.csv} and the four libraries. This also checks the archived records against their manifests without rerunning the kernels.
+
+For the combined text, \href{\hpGit/blob/v1.0.0/paper/checks.py}{\texttt{paper/checks.py}} tests the $97{,}320$ local configurations of Lemma~\ref{lem:crown}, the cyclic cuts of Lemma~\ref{lem:cuts} through length ten and all walks of Proposition~\ref{prop:seven} up to translation and symmetry of the first step.
+
+For the hardness arguments, a separate finite check exercised Proposition~\ref{prop:approx} on every binary word of length at most 15 in both step conventions, then on 2,500 longer words per convention. It enumerated the 636 surviving faces of the original torus and all 64 input patterns in~\eqref{eq:slots}. For the smaller torus it checked 60 flows and recovered a packing violating $p\le2e$ with $p=15,e=6$. Additional tests covered skipped square ranks, triangular phase choices, cubic gate widths and FCC orientation changes. The script \repo{gaps.py}{gaps.py} reproduced the four gaps in Chapter~\ref{sec:numbers} using exact fractions. The independent calculation in \repo{GapBounds.lean}{GapBounds.lean} checked the four rows of torus weights, the conditional arithmetic and explicit counterexamples to the four implications with tenfold larger gaps. These counterexamples concern only the inequalities, with no claim of realizable folds. These additional checks and the combined paper are outside the totals above.

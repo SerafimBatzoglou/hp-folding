@@ -1,0 +1,365 @@
+\clearpage
+\chapter{Explicit inapproximability thresholds}\label{sec:numbers}
+\begin{corollary}[Numerical gaps]\label{cor:numbers}
+Theorem~\ref{thm:gap} holds with the following parameters and a strict bound in the no case, $\OPT<(1-\eta)B$. Unless $\mathrm P=\mathrm{NP}$, no polynomial-time algorithm always returns a fold scoring at least $(1-\eta)\OPT$ on the indicated lattice.
+\end{corollary}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.14}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+Lattice & Yes threshold $B$ & Gap $\eta$ & Ceiling $U$ used here\\\midrule
+Square & $U$ & $2\cdot10^{-12}$ & Twice the minority-parity H count\\
+Triangular & $U$ & $10^{-11}$ & $2h-b/2$ of Section~\ref{sec:tri}\\
+Simple cubic & $U-2\cdot10^{-22}h$ & $10^{-22}$ & $2h$\\
+FCC & $U-6\cdot10^{-87}h$ & $10^{-87}$ & $5h+a-3m/2+3b/4$ of Section~\ref{sec:fcc}\\\bottomrule
+\end{tabular*}
+\end{center}
+Here $h$ counts H letters. On the triangular lattice $b$ counts alternating blocks. In FCC $a$ counts H runs, $m$ counts HP bonds and $b$ counts sites incident to two such bonds. These bounds quantify one reduction. They leave open the best approximation ratios. We specialize the constructions to one decision threshold. The parameter changes in this chapter apply only to this corollary.
+
+\paragraph{Proof guide.}
+Start with Section~\ref{num:source} in all four cases. For the square lattice continue to Section~\ref{num:square} and for the triangular lattice to Sections~\ref{num:tritime}--\ref{num:triwall}. The planar yes instances attain $U$ and the no instances force a deficit greater than $\eta U$. Both spatial proofs also use the code in Section~\ref{num:code}, followed by Section~\ref{num:cubic} for simple cubic and Sections~\ref{num:fcc}--\ref{num:axial} for FCC. There a yes instance may lose $\lambda h$ to the boundary, but every fold of a no instance must lose more than $2\lambda h$.
+
+We keep binary implications for the triangular construction. The other three constructions put consistency directly into a matching. In space, a smaller graph and shorter code packets reduce the number of H letters needed per comparison. In FCC we also count errors on a whole clean interval at once.
+
+\section{A numerical source gap with perfect completeness}\label{num:source}
+Start afresh at a single level. H{\aa}stad's theorem~\cite[Theorem 6.5]{hastad} with $\epsilon=1/200$ gives hardness of distinguishing satisfiable three-literal formulas from those for which every assignment misses at least $3/25$ of the clauses. Repeat each clause $2^{20}$ times and let $s$ be the resulting number. For a variable with $d>0$ occurrences make $n^2$ copies, $n=\lceil\sqrt d\rceil$, one per occurrence with the rest unused in these clauses. We have $n^2\le(1025/1024)^2d$.
+
+Use the degree-eight expander of~\cite[Construction 8.1 and Theorem 8.2]{hlw}. On pairs modulo $n$ its four outgoing maps add $2y$ or $2y+1$ to $x$, or $2x$ or $2x+1$ to $y$. Keep a single binary clause $x_i\Rightarrow x_j$ per nonloop arc, retaining multiplicity. Each copy occurs at most nine times. Write $v$ for the number of copies and $f$ for the total number of clauses. The two horizontal maps together have $2n$ loops. Indeed $2y=0,-1$ have two solutions in total for either parity of $n$. Count vertical loops similarly. Since $n\ge1024$,
+\[
+ 3s\le v\le3(1025/1024)^2s,\qquad s+(4-4/1024)v\le f\le s+4v .
+\]
+Thus $12s<f<13.1s$ and $4v\le f$. The sum of the directed adjacency matrix and its transpose has second eigenvalue at most $5\sqrt2$. For a minority set of size $a$, apply the Laplacian to its centered indicator. At least $(8-5\sqrt2)a(1-a/n^2)$ arcs cross the cut in either direction combined. Exactly half go out, by balance. Thus for $a>0$ the number of failed implications is at least $(8-5\sqrt2)a/4>23a/100>2a/9$, whichever bit is in the minority. Rounding to majority spoils at most $a$ original occurrences. Each failed implication costs a clause of its own. Consequently $u$ failed clauses before rounding give at most $9u/2$ original failures. Hence in the no case
+\[
+ u/f\ge (3/25)(2/9)/13.1>1/500 .
+\]
+Every yes instance remains satisfiable. Take $s\ge2^{45}$ and meet later size requirements by disjoint repetition.
+
+\prooflead{Direct matching for the other three lattices}
+Keep the grids but replace all the implications by shared tokens. Include loops. There is one third-part token per directed arc, with parallel arcs distinct. At each copy make a cycle with four positions for the four maps, and one more if it carries an original occurrence. At position $i$ give $x_i$ the two choices $y_i$ (true) and $y_{i+1}$ (false), cyclically. At a map position use the outgoing token for true and the incoming token for false. Both are well defined since each map is a permutation. At an occurrence use the literal tokens of Lemma~\ref{lem:source}.
+
+For each original clause give the special pair the three satisfying tokens. Give a second pair both tokens at positions 1 and 2 and a third both tokens at 2 and 3. Uniform bits for each original variable consume every arc token once, including loops. Use a true literal at the special pair and the free tokens of the other positions in order at the remaining pairs. This proves completeness. Maximum degree is four, and the part size and triple count are
+\[
+ q=4v+6s,\qquad m=8v+17s .
+\]
+
+With $a$ misses, a cycle with all its first-part positions covered is uniform. Else round to the majority among its occupied map positions, breaking ties arbitrarily. For $d$ uncovered positions at most $2d$ map positions are missing or disagree. Indeed for $d=1$ three occupied map positions have at most one dissent, or four have at most two. For $d\ge2$ there are only four. Each true-to-false arc needs such a fault since both ends would use its token. A fault pays for at most one arc, the one prescribed by the rounded bit. At most $a$ clauses fail before rounding to the original variables. Each needs an uncovered special pair or an incomplete cycle, disjoint first-part costs since a copy carries at most one occurrence. The cut bound gives at most $200a/23$ minority copies. Hence
+\[
+ 3s/25\le a+200a/23,\qquad a>s/81 .
+\]
+
+\prooflead{A smaller torus for space}
+Use the torus construction of Lemma~\ref{lem:source} with coordinates modulo six, holes at $00,22,44$, writing $ij$ for $(i,j)$. The rim at zero is $00,10,20,11,02,01$ in order, with the three midpoint edges removed. Direct subtraction shows the three rims are disjoint with no edges between them. Thus the same identification by part gives every triangle a unique torus. Degree is at most 24. Each torus contributes 27 internal edges per color pair. Each of the $3q$ shared rims adds two per pair. So
+\[
+ g=27m+6q<1219s .
+\]
+Index the two face classes by $U_{ij}$ with corners $ij,(i+1,j),(i,j+1)$ and $V_{ij}$ with the two plus signs replaced by minus signs. All $V$ survive except $11,33,55$. The surviving $U$ indices in order are
+\[
+\begin{array}{*{9}{c}}
+02&03&04&05&11&12&13&14&15\\
+20&21&24&25&30&31&33&34&35\\
+40&41&42&43&50&51&52&53&55
+\end{array}
+\]
+Across its three internal edges $U_{ij}$ meets $V$ at indices $(i+1,j),(i,j+1),(i+1,j+1)$ in that order. The six rim edges at zero meet the $V$ faces indexed by $01,02,10,12,20,21$, one each. The other rims are translates. As before, all $V$ faces on selected tori and all $U$ elsewhere give a partition from a perfect matching.
+
+For the converse select a torus when it covers at least four edges on \emph{each} rim. This gives a matching since two sets of four intersect. On an unselected torus with $p$ packed rim edges and $e$ uncovered internal edges we claim $p\le3e$. Give a $V$ face value one if packed and a $U$ face value one if unpacked, zero otherwise. Then $x_U-x_V$ on each internal edge is the indicator of noncoverage.
+
+Here is a certificate. Translate three uncovered edges on a common rim to the first rim and record their $V$ indices. The symmetries swapping coordinates and sending $(x,y)$ to $(2-x-y,y)$ preserve the holes and induce the swap and $(i,j)\mapsto(3-i-j,j)$ on $V$. The following representatives have orbit sizes $6,6,6,2$, accounting for all 20 choices.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Missing & \multicolumn{3}{c}{Edge weights in the three rows of the $U$ list}\\\midrule
+\ttfamily 010210 & \ttfamily 576666546666564749 & \ttfamily 655657665664667666 & \ttfamily 658385856393957655\\
+\ttfamily 010220 & \ttfamily 576666666676665645 & \ttfamily 756557596664666767 & \ttfamily 667375764593957655\\
+\ttfamily 011012 & \ttfamily 947566645976665649 & \ttfamily 666757665666667666 & \ttfamily 657575756485657555\\
+\ttfamily 011220 & \ttfamily 857566665976665645 & \ttfamily 666757586666666767 & \ttfamily 667575664585667555\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each $U$ read two digits $a,b$ as the three weights $a-6,b-6,12-a-b$. Each is at most three and the sum is zero. Adding at each $V$ in the specified incidence order gives $-1$ at every rim face other than the three designated faces, and zero off the rims. The three exceptions have $x_V=0$. Thus summing the weighted differences gives $p\le3e$. Negative weights cause no problem since each difference is nonnegative.
+
+Each missed element has six rim edges covered only by unselected tori or left uncovered. With $I,B'$ the total uncovered internal and rim edges, $I+B'=3j$ for packing deficit $j$. Thus
+\[
+ 6a\le3I+B'\le9j,\qquad j/g>6\cdot10^{-6}.
+\]
+
+\section{Short guards in the square lattice reduction}\label{num:square}
+In \apxref{sq}{.2} use $t=40m-15q=260v+590s<1372s$ mobile groups, spacing 3 and $M=3(39+33t)$ ranks. Take spacing $s$ on both rails, so $A=171s$. Put $G=2\lceil5M/2\rceil$ and $N=G+M$. Then $135630s\le M\le135945s$ and
+\[
+ U=2(10G+4A+2M)<14200000s.
+\]
+Use these values throughout, including in the scales, exterior joins and tails. The drawing of \apxref{sq}{.4} still attains $U$ for a perfect matching. The guards extend straight, the two rails use identical spacings at least three, and the ordinary steps cost at most $Nd$ per row.
+
+Suppose $\Delta=U-S\le2\cdot10^{-12}U$. Then $672\Delta<s$. Write $T=2A+M$. We first show that the full columns bracket every program despite the short guards.
+
+\prooflead{Extreme arms suffice} Of the $G+T+\Delta$ contact paths in \apxref{sq}{.3}, at least $G-\Delta_i$ visit B arm $i$ at degree two, where $\sum\Delta_i=\Delta$. Any three B arms occur with degree two on a common path since $G>2T+3\Delta$. Take the two extreme B arms and any third one. The order comparison puts the third between them in the forest on arms. The path there is unique, so every contact path with degree-two visits to the two extremes visits all ten in order. There are at least $H=G-T-2\Delta$ such paths.
+
+The nine internal A arms occur in increasing order. Therefore the first lies in rows $0,2,4$ and the last in $16,18,20$. Both have length at most $G+A$. The bracketing argument of \apxref{sq}{.3} loses at most $G+A-H+2$ terminal bends per end. Since $H>2(G+A-H+2)$ a straight path survives, forcing adjacent rows on alternating pages.
+
+\prooflead{Counting bends again} Use the two B arms in rows 1 and 3. Let $\ell,\ell'$ count their sites below degree two. For the first let $a,b$ count bends toward the common and outer A rows, respectively, and use primes for the second. The outer rows have $G,G+A$ ranks, so $b\le\ell+a$ and $b'\le\ell'+a'+A$. The second B occupies at least $G-2\ell'-A$ common ranks by degree-two visits. Each inward bend of the first needs a common-row rank unavailable to the second, so $a\le2\ell'+A$. This costs at most $\ell+4\ell'+2A$ bends at the first extreme. The other extreme, on the upper rail, has the same bound without $2A$ by equal row sizes. Thus per row at most
+\[
+ N-H+2A+10\Delta<G/2
+\]
+ranks miss the full straight columns. Both end guards are reached on every row. On each rail the original loss $672\Delta/s<1$ retains every group.
+
+\prooflead{The mobile list} Now both outer rows have the same length $n'$ as the common row. Use the same notation for these two B arms. On the common row the occupied sets have sizes $n'-\ell+a-b$ and $n'-\ell'+a'-b'$. At most $a+a'$ sites of their intersection touch bends, since each inward bend has an exclusive neighbor. Taking all straight columns thus omits at most
+\[
+ f_0\le\ell+\ell'+b+b'\le4(\ell+\ell')\le4\Delta
+\]
+ranks per row, using $a\le2\ell'$, $b\le\ell+a$ and the reversed inequalities.
+
+Set $g'=3$. Between consecutive straight columns a row traversing $h$ spacers skips $h-1$ ranks. For each group on one inner row take the range of intervals from the first numbered spacer of the preceding block through the last of the following block, inclusive. Require fewer than $g'$ skips \emph{on each} of the inner, corresponding outer and central rows over that range.
+
+The endpoint spacers differ by $36g'$ and the starts are $33g'$ apart. An interval meeting $k\ge3$ ranges skips at least $(33(k-1)-36)g'\ge kg'$ ranks on the inner row. Remove all incident groups for at most $f_0/g'$ rejections. Other intervals count at most twice, so violations cost at most another $6f_0/g'$ on this side. Both sides together lose at most $14f_0/g'$ groups.
+
+To see that the test suffices, consider the four inner numbers of either bounding block. They fall in distinct intervals, since two in one interval would require $g'$ skips. Their range has at most $3g'+1$ intervals, hence spacer-index span strictly less than $4g'$ on every row under consideration. Each interval has at most one mark per row. In units of $g'$ the movements and outer activations are at offsets $0,19,21,23,29,31$ modulo 33 from a block start, with end links at least ten units from the nearest block movement. Thus this span has at most one central movement and two nonnumbered outer exceptions, counting links. One inner number therefore forces both boundary numbers by the perimeter argument of \apxref{sq}{.3}. Their $8g'$ clearance excludes exceptions throughout this span. All four numbers match and the signed width equations give the same block on all three rows.
+
+Measure from the first synchronized number. For each later mark on its row the spacer-index difference equals the interval-ordinal difference plus between zero and $g'-1$ skips. Count the unused spacers after the starting number, the skips in intervening intervals and the spacers before the mark in its own interval. Distinct multiples of $g'$ thus cannot meet or reverse across the three rows. The activation perimeter test in \apxref{sq}{.3} applies on both sides, with the same central numbered spacers. The area and trimming conclusions follow. Including the end discards, at most $(56/3)\Delta+10^6$ pieces are lost.
+
+Let $d_F,d_T,d_C$ count the deleted frames, tokens and covers, and $x,y$ the free tokens and covers of \apxref{sq}{.1}. At most $q-d_F+d_C+y$ surviving frames lack covers, with at least $3q-d_T-x$ tokens in them. Counting frames with three tokens bounds the matching deficit by
+\[
+ a\le d_T+2d_C-2d_F+x+2y .
+\]
+Only lost frames increase the bound on total width outside the trimmed frame intervals, at most $4001+689d_F$. Shrink each free square by $\rho$ in radius. The interiors are disjoint, in height at most 101. The five token radii exceed $12.999,10.999,11.999,10.999,12.999$ respectively, and cover radii exceed $8.499$. Thus $2800x+8400y\le101(4001+689d_F)$, giving $x+2y\le145+25d_F$. It follows that
+\[
+ a\le23((56/3)\Delta+10^6)+145<s/81 ,
+\]
+a contradiction.
+
+\section{Transit times in the triangular lattice reduction}\label{num:tritime}
+A longer admissible delay interval in \apxref{tri}{.7} lets us use a single advancing column between consecutive literals. In its notation, assume $0\le h-l\le0.88$ and retain \eqref{local:B.7.1}. The same high point of the small disk has relative first coordinate in $[-0.987,-0.013]$. Its relative second coordinate is strictly above $-1+\epsilon$ and at most
+\[
+ -1+4\epsilon+0.88+4c<-0.11 .
+\]
+Both coordinates and their difference have absolute value less than $1-\epsilon$. Thus the high point lies in the open large ball, giving the same delay implication.
+
+For $k=2,3$ use phases $p_j=1.32(j-1)$ and budget $B=p_k$. In increasing variable order use offsets $p_j-0.25$ for positive and $p_j+0.25$ for negative literals. At a false literal take $[l,h]=p_j+[-0.22,0.22]$. Indeed $\gamma\le1/2$ for a false positive literal and $\gamma>1/2$ for a false negative one. The two expressions in \eqref{local:B.7.1} lie in $[-0.971,-0.029]$. In each gap put a private advancing column with offset $p_j+1.15$ on this row. Use the unchanged short row with offset $-0.01$ to force $\gamma>0.98$. On $p_j+[0.22,1.10]$ the expressions now lie in $[-0.951,-0.05]$. The right endpoint is $p_{j+1}-0.22$. Keep both auxiliaries around every tested column. Starting with delay at least $-4\epsilon$, an all-false row would finish with delay above $B+0.22$, impossible.
+
+For a satisfying assignment take $p$ to be the phase of any true literal in the row. Its test has clearance $0.25$ from its nominal obstruction. For all other literals the separation $1.32$ gives at least $0.07$ clearance. At an advancing column $1.15+p_j-p$ misses $[0,1]$ by at least $0.15$. The short row retains clearance $0.01$. Thus the forward layout attains $U$. All offsets lie on the $M/100$ grid. In \apxref{tri}{.8} both approach additions $pM+200p b_i$ and $(B-p)M+200(B-p)b_i$ are even and below $5M$. The cancellation with the change in cell index $-100p$ is exact, so the word is independent of the choices. To spell it one may simply use the fixed times evaluated at $p=0$.
+
+There are $f+s$ advancing columns, $N=3(v+f+s)\le4f$ columns in total and $q=2f+s$ ordinary rows before adding a dummy row if necessary. Hence $q\ge47$ and $J_0<10^5(q+1)$ as required for the timing estimates. Take $k=8\lceil f/8000\rceil$ triples per guard bank and $b_0=\lceil f/1000\rceil$ anchors at each floor end. Thus $22k\le0.044f$ and $2(N+q+2b_0)\le13f$, with $q$ now including the possible dummy.
+
+\prooflead{Synchronization} We give a variant of \apxref{tri}{.2}. Call a word good if adjacent nonempty intervals of combined length $l$ have longest common subsequence strictly shorter than $l/3$. Over $Q=96$ letters the number $G_n$ of good words satisfies $G_0=1$ and $G_n\ge(7/8)QG_{n-1}$.
+
+Indeed a bad extension has $b\ge1$ matched pairs across a split, spanning $s'\le3b$ letters and ending at the new letter. Trim to the first and last matched letters. Choosing the $2b$ positions determines the pairs in order. This gives at most $\binom{s'-2}{2b-2}G_{n-s'}Q^{s'-b}$ extensions. Sum over $s'$ and divide by $QG_{n-1}$. By induction the excluded fraction is at most
+\[
+ \sum_{b\ge1}\binom{3b-1}{2b-1}Q^{-b}(8/7)^{3b}
+ \le \frac23\frac{\alpha}{1-\alpha}<1/8,\qquad
+ \alpha=\frac{27}{4Q}(8/7)^3 .
+\]
+Here $\binom{3b}{2b}\le(27/4)^b$ follows by expanding $(1+2)^{3b}$.
+
+For length $n\ge1$ put $b=3\lceil\log_2(2n)\rceil$ and $h=3b$. Greedily choose good blocks of length $h$ with pairwise longest common subsequence shorter than $b$. A chosen block excludes at most $\binom hb^2 Q^{h-b}$ candidates. As a fraction of $G_h$ this is at most $((27/4)^2(8/7)^3/Q)^b<2^{-b/3}$. Even $n$ choices are possible by enumeration in polynomial time. Concatenate, tagging each letter with its block index modulo six, and truncate.
+
+Only the split block can contribute within-block pairs. Its portions satisfy the required bound by goodness. If there is a cross-block match then $l\ge5h$. In order of matching, each change of block pair consumes at least two block boundaries in total since the two indices agree modulo six and neither decreases. There are at most $l/h+1$ boundaries, so at most $l/(2h)+3/2$ distinct cross-block pairs. Including the split block the match has size strictly below
+\[
+ h/3+(l/(2h)+3/2)h/3\le l/3 .
+\]
+
+For an increasing partial self-matching with $L$ omissions per side, at most $3L$ indices fail to match correctly. In a gap of $l$ indices between fixed points, including end gaps, split matched pairs into runs by the sign of the index difference. Opposite successive runs have disjoint spans by monotonicity in both lists. In one run put the smaller index first. Starting at $(i,j)$ take all successive pairs whose first index is below $j$, then repeat. This group's pairs cross the split just before $j$. Its span ends at its last second index. The next group starts at or beyond $j$ and its first second index exceeds the preceding span. Thus spans two groups apart are disjoint. Total span is at most $2l$ and the number matched in a nonempty gap is less than $2l/3$. Summing gives the claim.
+\section{Protecting disks on the triangular lattice}\label{num:triwall}
+For a given fold set $\Delta=U-S$. We sharpen the last count in \apxref{tri}{.9} by using the positions of the surviving wall contacts to limit unintended disk pairings.
+
+\prooflead{Omissions} In \apxref{tri}{.2} let $E$ be the number of split gaps. A component of positive loss $D$ contains at most $14D$ pieces. A component with $D=0$ has at most two nonsingleton pieces, even if touched by a split. Indeed equality still forces six pieces, a triangulated polygon and occupation of every exterior neighbor by a P covalently joined to the component. A split P bonds to just one H here. The six-site triangle has only singletons. In the two-row shape the private exterior sites force the corners to be singletons within the component, and consecutive noncorners on either row must share their exterior P. This proves the assertion for pieces.
+
+Count at most $E$ original markers that split. At most $2E$ discarded zero-loss components can each lose two further intact markers. If $L$ markers on the wall side and $J$ local disk markers are omitted, the disjoint lists therefore satisfy
+\[
+ L+J\le14\sum D+5E\le14\Delta .
+\]
+Assume $44000\Delta<f$. Then $\Delta<k/44$, so the frame closes. Apply the synchronization bound to the two wall lists as in \apxref{tri}{.5}. If $a_X$ counts bad column anchors and $a_T$ bad turn anchors, then
+\[
+ a_X+a_T\le3L\le42\Delta<b_0 .
+\]
+Both floor groups therefore retain a correctly indexed link. As in \apxref{tri}{.9} use the specific anchor adjacent to an ordinary row when checking that row.
+
+\prooflead{Small disks} Use disjoint quartets of labels for each test position in a row (at most five) and each row parity. Put aside a row $i$ if one of the turns $i-2,i-1,i,i+1$ has a bad anchor, ignoring nonexistent turns. This puts aside at most $4a_T$ rows and includes all rows with a failed endpoint. A marker on a remaining row can link outside the row only to one at least two rows away. Such a link interleaves the two intervening turn links nearest this row, since both have their other endpoints outside the insert. One turn is on the right and the other on the left. Their links are on opposite pages by the interleavings with the two frame edges in \apxref{tri}{.5}. Thus neither page allows the link. Within a row only the intended partners have equal labels.
+
+\prooflead{Large disks} Assign separate quartets by column index modulo six. Charge the six markers preceding $G$ in \apxref{tri}{.6} to the column's own anchor and the two following $G$ to the next column's anchor, using turn 0 after the final column. Call a marker pinned when that anchor is good.
+
+In registered units put $x_j=100j+1$. Use the horizontal interval from $x_j$ to $x_{j+1}$ on the roof, ending instead at $x_N+229$ for the last column. Every pinned marker is within 240 of this interval. Indeed the first six are reached from the first endpoint's anchor by the short approach and short joins. For the other two walk backwards from the far endpoint's anchor. The horizontal run costs at most 100, or 229 to turn 0 since $Z/M=100(N+2)$. The remaining boundary walk costs at most six plus the short legs. By \apxref{tri}{.6} and \ref{route:tri.8} the registration error, socket shifts, vertical leads and short parts together cost less than one, using $100T_0<M$ and $10^6(E+E_*+1)<T_0$. The bound $229+6+1<240$ only uses the walk from the contacted anchor and holds even for a damaged disk. The intervals for distinct columns of equal residue are separated by at least $500>2\cdot240+1$. Thus pinned markers cannot link between columns.
+
+At most $2a_X+a_T$ columns contain an unpinned marker, with at most $8a_X+2a_T$ such markers altogether. In any fully pinned column retaining all eight markers, a wrong link requires at least two external links by parity, since each internal pair is prescribed. Both need unpinned partners. Thus at most another $4a_X+a_T$ columns fail. The first count also covers every failed column anchor.
+
+\prooflead{Decoding and ceiling} Each failed variable column or its auxiliary costs at most four false clauses by choosing the bit satisfying its more frequent literal. A private column or a row costs at most one. Allow four more per omitted disk marker. Applying \apxref{tri}{.9} to the remaining objects gives
+\[
+ u\le4(6a_X+2a_T)+4a_T+4J\le24(a_X+a_T)+4J\le1008\Delta .
+\]
+Allocate labels to guards, then disks, then walls. The largest disk label is $88+40+24=152$, the largest wall label $152+2\cdot6\cdot96=1304$. Use this upper bound in the metric scales. There are $4f+3s$ small tests and $N$ large disks, at most $8.25f$ disks in all. With $c(i)=4i+6$ we have
+\[
+ U/f\le0.044c(88)+66c(152)+13c(1304)<120000 .
+\]
+If $\Delta\le10^{-11}U$, then $44000\Delta<f$ as required and $u<f/500$, impossible.
+\section{A short final expansion for the spatial code}\label{num:code}
+For either spatial lattice take $g\ge10^{3000}$. In Lemma~\ref{lem:local} take $r=64$ and the least sufficient depth $H\ge2$. Keep the expansions at levels $i\ge2$. At level one the inputs have $u_1=64^8=2^{48}$ bits. Give each input $d=2^{96}$ ordered outputs of $w=736$ bits each. We require that for every set of $a\le2^{582}$ distinct inputs, at most $\epsilon ad$ outputs repeat an earlier output in the list of all $ad$ positions, where $\epsilon=2^{-46}$. This includes repetitions between ports of the same input.
+
+To prove existence draw all entries independently and uniformly. For a fixed nonempty set expose the positions in order. The conditional probability of a repeat is at most $ad/2^w$. By choosing the repeat positions, the probability of at least $\epsilon ad$ repeats is bounded by
+\[
+ \binom{ad}{\epsilon ad}(ad/2^w)^{\epsilon ad}
+ \le \big(4ad/(\epsilon 2^w)\big)^{\epsilon ad}
+ \le 2^{-10\epsilon ad}.
+\]
+There are at most $2^{2^{48}a}$ such sets of size $a$. Since $10\epsilon d-2^{48}>1$, the sum of the resulting bounds over all positive $a$ is less than one. Enumerate tables and test all required subsets until one passes. This deterministic finite search is independent of $g$. Its cost makes the construction impractical, but it is a constant in the polynomial time bound. No computation of the table is needed for the proof.
+
+Take $S_1=2^{192}$, so a parent list has size at most $54S_1^3\le2^{582}$. Both locality parameters ($2000K$ or $2F$ below) are at most $2^{84}$. For $i\ge2$ put $s=r_i\ge4096$. We have $20s^9\le2^s$ and $2s(20s+1)\le s^4$, as holds already at 64 with $2^s/s^9$ increasing thereafter. Also $54\cdot2^{15s}\le2^{20s}$, $S_{i-1}\le2^{2s}$ and $L_i\le2^{3s}$ even with the new fanout at level one. Thus
+\[
+ 4S_0+2Bd\le2^{192},\qquad
+ 4S_{i-1}+2BL_i\le2^{5s}\quad(i\ge2).
+\]
+Here $B$ denotes the locality parameter. The packet count satisfies $P\ge2^{8192+96}>10^{2400}$.
+
+In a list at level one at most twice as many positions as repeats belong to collisions. After flagging, equal nearby leaves have the same parent symbol and port, so no additional port bits are needed. Counting the 27 lists, at most 36 copies and $6gP$ endpoint packets as in Lemma~\ref{lem:local}, the total number flagged divided by $gP$ is at most
+\[
+ 324\cdot36\epsilon+648\cdot36\cdot2^{-4096}<\zeta=2\cdot10^{-10}.
+\]
+For the decision gap it suffices to count surviving groups in the proof, even when their locations are unknown to the algorithm.
+
+\section{Checking slabs on the simple cubic lattice}\label{num:cubic}
+Keep \apxref{cu}{.1} with $K=4+6w=4420$, $m=KP$ and $\lambda=2\cdot10^{-22}$. An idle strand has $KP+1$ triples and $(12w+2)P$ dimers, and each data strand adds $4wP$ dimers to these counts. Supply has $3(KP+1)$ triples. For its dimers, triple the nonevent sum $(4w+2)P$, use $8wP$ at events and add two per interval, $2(4wP+1)$. Thus
+\[
+ h/g=28+(336w+128)P\le56KP.
+\]
+Also $h\ge gm$. With perfect packing \apxref{cu}{.3} gives $(U-\OPT)/h\le 10^7(g^{-1/2}+1/m)/2<\lambda$. Suppose $\Delta=U-S\le2\lambda h$. Put $b=2\Delta+36g$, bounding the seeds. Then $b/(gP)\le8\cdot56K\cdot10^{-22}+36/P$.
+
+\prooflead{Locality} About each triple middle use the union of three boxes, one for each possible normal axis, of axial radius 8192 and transverse radii 96. A seed spoils at most
+\[
+ V=3(2\cdot8192+1)(2\cdot96+1)^2
+\]
+such sites. We justify these dimensions for the coverage and persistence arguments of \apxref{cu}{.4}--\ref{route:cu.5}, also on a neighboring lane.
+
+A clean radius-20 box determines the initial normal. Apply the slab rule afresh at each successive run. The three P sites cross normally by the straight-join argument, so each new slab has the same normal, even before the gate width is known. A dimer shifts transversely by at most one, a triple by zero. These are bounds for exploring a passage in either direction. Comparing two neighboring lanes only uses the common local faces, renewed at every step. For a gate the first passage uses at most four dimers and 26 steps between triple middles. Reversing this inspection from an inner dimer reaches both bounding word triples within the same limits.
+
+Number the six slots from zero. On supply the last event is at 4 or 5, the first at 0 or 1. Even with the four header gates the distance is at most seven. Within a bit it is smaller. The extreme intervals also fit in eight levels. On either data strand twelve levels suffice to reach the next event or an end, since the two slots are in $\{0,1\},\{2,3\}$ or in $\{2,3\},\{4,5\}$.
+
+Here are the branches of the inspection, keeping track of displacement along any one search path.
+\begin{itemize}
+\item A one requires its entire supply interval, including both exterior twos. The three traversals and bounding gates use fewer than $300\cdot8$ steps. Within this window all zeros and twos are straight by parity and the two ones each shift by at most one. This proves the paired-reflection implication and supplies a width witness on the neighboring lane even if the original passage reflects. If both ones cross, the neighboring lane at the first crossing must itself use a one. Inspect just its own interval with the same bounds. This is the second and last window in the width-one contradiction. Meeting an extreme interval in either search reveals an end seed.
+\item A four crossing at width four would require a straight four on the adjacent lane, contradicting parity. At width two the four gives the stated pivot. To check persistence from an outer lateral pair, go to the inner site and trace its dimer to its word triples. It is confined by the already located triple slabs. Hence it is on a four, and following it across the gate finds the second inner pair and the far outer pair. Checking either outer one uses the preceding two-window test. The argument also works starting at a pivot.
+\item To check coverage, follow a forward supply pass to its reflection or follow data to its first event. Before that gate all passages are straight. Propagate the neighboring white return back along the same levels. These checks at successive levels are separate inspections based within one lane of the path. Their transverse excursions do not accumulate.
+\end{itemize}
+For clarity, beyond the two windows, allow twelve level steps out and twelve back, each at most 30, and eight more for the inspected gate and its neighbors. At the gate one needs the incident passage, a comparison on the adjacent lane, the inner-dimer trace and the outer-pair checks on either side. These use fewer than eight passages, each crossing at most five slab gaps. Even allowing 1000 additional axial steps for moving across local faces and taking radius-20 boxes gives $2\cdot300\cdot8+32\cdot30+1000<8192$. Transversely the eight passages cost at most $8\cdot4$, the windows at most four, and a further 32 covers the initial neighboring leaf, comparisons on adjacent lanes, end sites and local face offsets. Including the slab margin gives $32+4+32+20<96$. These bounds apply to each prefix, so each invocation of the slab rule is justified before proceeding.
+
+\prooflead{Which returns to mark} In the incidence graph of \apxref{cu}{.5} let $Z$ count uncovered black triples and $X$ sum the excesses of positive degrees over one. There are four black triples per center in total, so $\sum_{\rm centers}(4-\deg)=Z-X$. At most $Z-X$ centers lack four leaves and at most $2X$ touch a multiply covered leaf, since $k\le2(k-1)$ for $k\ge2$. Mark these centers, at most $2Z\le2Vb$, and every return whose union of three boxes contains a seed, at most $Vb$ more. Positions are the middle H sites.
+
+For a supply packet require unmarked returns in every interval meeting its closed range of levels. This suffices for \apxref{cu}{.6}. The same three boxes centered at the return suffice for the checks on its neighboring lanes, since the transverse allowance already includes the initial step. In particular we can follow any forward supply pass on a leaf to its own reflection, even before knowing its strand. Both forward passes of the given interval neighbor its return throughout, by the two reflections and the straight gates between them. Across an interval boundary the shared forward lane crosses straight. Persistence of the white center across the gate was proved \emph{before} uniqueness in \apxref{cu}{.5}. At the new level this center is adjacent to the shared leaf, which belongs uniquely to the new return. This identifies the two centers across the gate.
+
+No other supply pass can occupy a remaining leaf, since its own return would have to be the same triple. Each data pivot is an adjacent center, hence this one, and persists on the far side. The inner dimers at a pivot force outer reflections on both sides by \apxref{cu}{.5}. They use this return on each side and so are the given supply turns. Conversely those turns force a pivot, and two pivots cannot use the same site. Thus the two data paths have exactly the required event partition. The full $K$-gate phase test and injectivity by ownership of the first data leaf apply unchanged.
+
+A return belongs to just one interval. Since it has at most eight levels and $8<K$, it meets at most three packets even counting shared endpoints. Allowing also four end packets per strand, coding flags and averaging give
+\[
+ \theta\le\zeta+4/P+9V(8\cdot56K\cdot10^{-22}+36/P)<6\cdot10^{-6}.
+\]
+This contradicts the graph gap. Since $B=U-\lambda h\le2h$, $\lambda h\ge10^{-22}B$.
+
+
+\section{A short clock for the FCC reduction}\label{num:fcc}\label{sec:packetclock}
+Use $q=216w=158976$, $M=10144$, $N=qP$ and $F=10^8qM<2\cdot10^{17}$. In \apxref{fcc}{.6} keep the entire sequence of visits and excursions but use just 37 different widths. For $0\le i<q$ set
+\[
+ w_i=5000+(i\bmod 36)+36\,{\bf 1}_{i=0}
+\]
+and repeat cyclically. The width 5036 distinguishes the start of a packet. Consecutive widths are distinct even at the wrap, and $10^4\le2w_i\le M$. The forward construction in \apxref{fcc}{.4} permits arbitrary spacings of at least three. The same widths occur in every slab and the lane switches are unchanged. Thus \apxref{fcc}{.7} gives
+\[
+ gNM\le h\le50gNM,\qquad \#\{\text{seeds}\}\le100gM .
+\]
+For the lower bound use the $7g$ idle strands with $N/2$ visits of at least $M/2$ H letters each. For the upper bounds use $10g$ strands with at most $3N/2$ visits, each of at most $2M+1$ letters. Seeding the two extreme visits per strand suffices.
+
+For a perfect packing, put $D=\lceil\sqrt g\rceil$. Of the $D$ by $7D$ lane pairs, at most $74D$ are within the side margins of \apxref{fcc}{.7} (five in $u$, two in $v$). Each of at most $2D$ omitted tiles affects at most $7\cdot11\cdot5$ pairs. The ends affect at most eight visits per lane pair. Thus $1000DN+56D^2$ visits suffice to cover all H sites that can contribute, directly or through a neighbor. Charge at most $13\cdot15$ per H since $d_v\le15$ in~\eqref{eq:inc}. With $D\le2\sqrt g$ we obtain
+\[
+ 4(U-\OPT)\le 10^8(\sqrt g\,N M+gM).
+\]
+In particular $(U-\OPT)/h<\lambda=6\cdot10^{-87}$.
+
+
+\prooflead{Recovering the phase} We prove the needed variant of \apxref{fcc}{.5}--\ref{route:fcc.6} in a patch where the axes agree and every relevant visit has the two minimum traversals of \apxref{fcc}{.3}. The next two sections bound losses to those conditions.
+
+First read the width minus 5000 modulo 36. The two incident residues in physical order are $i-1,i$ or $i,i-1$ modulo 36. Thus every axial position on the row has the same type modulo 36 and orientation. Consecutive markers share an interval residue. A normal join uses two different residues, while a reversal repeats the same arm. The designation rule depends only on the type modulo six. Accordingly parts 1 and 2 of \apxref{fcc}{.5} apply to residues. In particular the two candidate destinations $i+2,i-2$ at an orientation change are neither equal nor consecutive modulo 36, and the undesignated-neighbor argument still excludes such a change. Every other marker has odd type and crosses normally. The neighboring compulsory crossing gives equal slab orientations and hence a reversal must turn in its own row.
+
+It remains to check the \emph{actual} widths across that pair of slabs. Take the PP rows of successive compulsory odd-type crossings on the lower slab. They are two marker spacings apart. Their upper partners are also two spacings apart since the distance changes by at most two and each spacing lies in $[5000,5500]$. At the first PP the two marker types agree modulo 36, by the normal join and the one-marker shift on each side. The two intervening interval residues therefore agree in order. At most one can be zero. A discrepancy in the special width would change the sum by 36, impossible. Both widths agree exactly and both endpoint offsets are equal. These pairs of spacings cover every intervening marker, even with no through bonds there. This proves the displacement and height correspondence of part 3 of \apxref{fcc}{.5}.
+
+A test occupies 36 label positions. Thus the same physical section identifies the unit \emph{within} a test, which suffices for the order argument of \apxref{fcc}{.6}. In units 0 through 3 the only long excursion spans those four units and in units 4 and 5 it spans those two. All other traversals are single or one-unit triples. The collapse proof and persistence of neighboring blocks use only these possibilities and the throughs, independently of which test in the packet is being read.
+
+Take the section at the very first even type of the center packet. This is equivalent to the section at the second type of that unit since no turns occur within a unit. Every block on that section has width 5036 on its plus arm, since the geometric widths are common along the row. Thus each such occurrence is at type zero of its own packet. This includes all three passes if an excursion starts here. No excursion straddles a test boundary. At the boundary the outgoing through of the old block goes to the incoming through of the new block, even for two abutting excursions. Following the ordered blocks from this section for $6w$ tests therefore reads one entire packet on each neighboring strand, in the same relative phase. The donation count and injectivity of part 5 now apply, and the code supplies the absolute packet indices. This uses the original locality margin $F$. The offset comparison above needs only two spacings at a time and the packet start is already in the inspected channel.
+
+\section{Excluding long flat FCC interfaces}\label{num:flat}
+Suppose $\Delta=U-S\le2\lambda h$. Counting the bad sites in~\eqref{eq:inc} and the seeds gives
+\[
+ d=4\Delta+\#\{\text{seeds}\}\le (48\cdot10^{-87}+100/(qP))h<50\cdot10^{-87}h .
+\]
+Use four-coordinate balls $B_r$ as in \apxref{fcc}{.2}. The key point is that a long constant slope would require too many alternating pieces to fit on its two planes.
+
+\prooflead{Flat patch lemma} In a ball $B_{100M}$ free of exceptions there cannot be a full flat front through its center. Translate, permute and if needed negate the four coordinates so the center is black, the plane $q_i=0$ black and $q_i=1$ white. Inside the ball with a few steps of margin, $q_i=-1$ is black and $q_i=2$ white, by exclusion of antipodal opposite neighbors at the front. Thus all mixed edges incident with the front stay on its two planes.
+
+The central site has a mark. Follow its piece to the H end and then the adjacent HHH middle $x$, within $M$ steps. Being interior, $x$ must be on $q_i=-1$. A site of this layer has at most three white neighbors, all on layer $-2$. By \apxref{fcc}{.1} it has zero, one or three. In $B_{5M}(x)$ all sites having just one white neighbor use the \emph{same} direction $e_j-e_i$. Indeed that pair propagates along the row with $q_i,q_j$ fixed by the first propagation step of \apxref{fcc}{.1}. Two choices of $j$ would give rows meeting within $B_{10M}(x)$, since three coordinates prescribe the fourth. The segments to the intersection stay inside that ball, forcing incompatible unique neighbors. If there is no such site choose any $j\ne i$.
+
+Write $k,l$ for the other indices. From an interior site $y$ on layer $-1$ take the step to $y'=y+e_k-e_j$ within this patch. The neighbor $y+e_k-e_i$ is black by interiority of $y$. This excludes three whites at $y'$ and also excludes one, since it lies in precisely the direction $e_j-e_i$ from $y'$. The same works with $l$. Induction gives a square of interior HHH middles
+\[
+ x+a(e_k-e_j)+b(e_l-e_j),\qquad 0\le a,b<M .
+\]
+The $(M-2)^2$ inner middles have only middles as neighbors in that layer. Their $2(M-2)^2$ covalent H ends are distinct. At most $M^2$ are on layer $-2$, by the relative $k,l$ coordinates in $[0,M-1]$. Thus more than $M^2/2$ lie on layer 0. Their disjoint pieces stay on the front in $B_{4M}(x)$. They require over $10^4M^2/2$ sites, exceeding the two planes' capacity $2(8M+1)^2$. This argument uses only the propagation of individual bend rows, before any alignment.
+
+\prooflead{Alignment} Put $A=10^6M$, $T=10^4MA$, $C=6\cdot10^6$. In the interior of an extended chart of \apxref{fcc}{.2}, a run of $1000M$ identical increments contains a forbidden flat patch. When testing $[-T,T]$, center on a black site of the middle row with one free coordinate equal to zero. This is within $B_T$ of the bend. In $B_{100M}$ about that site the parameter $n=q_i+q_j$ changes by at most $200M$. One of $q_i,q_j$ stays fixed along the black sheet and the translated white sheet fills the adjacent plane. Hence every $T$ successive increments in the test region contain at least $4A$ of each kind.
+
+\prooflead{Counting whole packets} Use all H sites of a center packet as witnesses. Each visit has at least $M/2$ H letters since $w_{i-1}+w_i+1\ge 10001$, and there are at least $q/2$ visits. The witnesses of different packets are disjoint and all lie within Cartesian distance $5qM$ of their first middle, the reference. If the witnesses of every packet lost to a given cause lie in the union of $x$ boxes of at most $V$ sites each, the fraction of center packets lost is therefore at most
+\[
+ 4xV/(qMgP)\le200Vx/h .
+\]
+Different visits in the same packet may use different boxes.
+
+\prooflead{Local alignment} Discard references within four-coordinate distance $2CT$ of an exception. Including the witnesses costs a box of side at most $2(2CT+10qM)+1\le5CT$ per exception, since three coordinates determine the fourth. In total this loses at most
+\[
+ D_*=200(5CT)^3\,50\cdot10^{-87}
+\]
+of the center packets. We use the deterministic chart arguments of \apxref{fcc}{.2}--\ref{route:fcc.3} directly, with the following margins in place of their global exceptional-set estimates.
+
+Test every HHH middle within Cartesian distance $2F$ of a remaining reference. It lies within four-coordinate distance $4F$. By the near-bend proof of \apxref{fcc}{.3} choose a bend within $10^5M$. For every boundary point in $B_A$ around that bend we have a chart of radius $101T$, since
+\[
+ 4F+10^5M+A+10^5(101T)+2<2CT .
+\]
+The chart of the bend is rich by flat exclusion. As $T\ge100A$, the intersection argument of \apxref{fcc}{.2} with $R=A$ aligns all these charts.
+
+In the resulting signed coordinates centered at this middle use the local slab argument of \apxref{fcc}{.3} on $|z|,|t|\le A/200=5000M$. The heights start within constant distance and change by one per row, so this slab with its neighboring sites lies in the aligned region. The capacity tests there need $10M$ axial positions and at most $M$ steps for pieces. Every face site leads to a middle within $M$ steps, so neighboring markers are at most $2M+1$ rows apart. In the required strips and neighboring rows the height difference is two, or four on an isolated marker row.
+
+\prooflead{Agreement between inspections} Two tested middles within Cartesian distance $10^4M$ have the same unordered axis pair. Indeed the first bend lies in both aligned regions since $2\cdot10^5M+2\cdot10^4M<A$, and its central edge determines the pair. Consequently one signed coordinate system works on each connected component obtained by joining such middles. Fix it once on the component. The black runs on each $s$ line are fixed by the colors. A continued run on the next row is unique since each height moves by one and distinct runs are separated by at least two whites. Thus restrictions to the same slab agree wherever continued from a common run.
+
+Here is why this local agreement suffices once the length tests below pass. The individual comparisons in \apxref{fcc}{.5} use a $1000M$ neighborhood, covered by the local slab margins. Every programmed site there has a middle within $M+2$ steps. Consecutive visits, inspections of neighboring strips, and steps along a section all stay in one component. In particular the section argument of \apxref{fcc}{.6} starts on the center packet and locates an excursion's passes by following at most $36(2M+1)$ letters. For a cut comparison one follows the two arms to the cut, inspects the intervening axial sites in order and follows their throughs or excursions, each within the stated $500M$ margin. Even a long axial interval is traversed by steps of two. Transport across successive cuts repeats these operations. They therefore never require comparing axes in disconnected components. The sign choice making the common slope positive is preserved along a slab and across the compulsory crossings by \apxref{fcc}{.5}, which also propagates the clock orientation. The initial simultaneous reversal of $s,z$ in \apxref{fcc}{.6} can be made once. All these operations stay within $F$ by the per-unit bound there, leaving the margin to $2F$ for the tested middles. This explains why the alignment radius need not grow with packet length.
+
+\section{Counting failures along FCC coordinate lines}\label{num:axial}
+We count middles failing the two minimum traversals required in Section~\ref{sec:packetclock}. The key saving is to charge a whole interval to the first exception at its end. The number of failures allowed on an interval is independent of its length.
+
+Use absolute signed Cartesian coordinates with $s=x+y,t=x-y,z$. Group tested middles by one of 48 signed permutations and by their fixed $(s_0,z_0)$. Reverse $z$ if necessary to have positive common slope as in \apxref{fcc}{.3}. For this line block an integer $t$ when an exception at that coordinate satisfies
+\[
+ |s-s_0|\le100M,\qquad |z-z_0|\le100M .
+\]
+Use the maximal consecutive intervals of unblocked integers, including both parities. Each tested middle lies deeper than $100M$ from any blocked coordinate, by the initial discard and $4F+1000M<2CT$.
+
+\prooflead{Continuation} Start at one tested middle in an interval. At this marker both faces bend, the top at a maximum and the bottom at a minimum. Propagate the two bend rows along $t$ in both directions by \apxref{fcc}{.1}, keeping a margin of $2M$ at finite ends. An infinite end would give infinitely many black sites, impossible. Apply the next-row construction on each face for $10M$ rows in either direction, losing one unit of axial margin per step. Each intermediate line has a common color fixed by overlap with the starting patch. Both profiles persist within $|s-s_0|\le10M+10$. The neighboring sites used in the induction also fit in the unblocked tube.
+
+At height difference two there is no intervening site. At difference four the midway site must be black, since otherwise a boundary H would have antipodal white neighbors. Its neighbors in the same row are black by this argument and the boundary colors. In the adjacent rows the heights change inward by one, so both possible neighboring heights are black too. The midway row consists entirely of HHH middles. Thus no new interface enters the strips. Every tested middle on this line in the interval sees the very same black run and its unique continuation, even if its initial chart was obtained separately. In particular both continuations have to use the same two black endpoints at the central row. The height steps and separation of distinct runs then fix their endpoints on each successive row.
+
+Trim $30M$ integer coordinates at each end. This retains all tested middles. On both adjacent markers, the mandatory-end proof of \apxref{fcc}{.3} applies throughout the trimmed segment and its enlargement by $M+2$ positions on either side. Indeed the axial induction used only $12M$ of the margin, and the enlargement, neighboring positions and complete alternating pieces use less than $5M$ more. Transversely the bounding markers are within $2M+1$ rows, with $10M$ rows available on either side. The bend test excluding a four-site piece and the two mandatory rows therefore hold throughout these enlargements.
+
+\prooflead{One charge per interval} Take all $J$ axial positions of the middle row in the trimmed segment, spaced by two. For $J<10M$ count them all. Otherwise apply the strip count in part 5 of \apxref{fcc}{.3} to each incident strip. At most two middle incidences on each enlarged bounding marker segment are nonmandatory, since the $J'-1$ intermediate positions on each of its two mandatory rows need an incident middle among its $J'$ positions. Hence at most four paths from the P ends fail to span on each face. The total excess above minimum length on that face is at most $2(j-i)(M+6)\le M(M+6)$ for bounding markers $i<j$, since one spanning path already gives $2(j-i)\le M$. At most $2(M+2)$ additional H ends fall outside the segment. Allowing two edge positions per face and two nonmandatory incidences gives at most
+\[
+ 2\big(4+M(M+6)+2(M+2)+2\big)+2<4M^2
+\]
+failures. Two minimum pieces on the same face have equal lengths and cannot belong to one visit.
+
+Allow $10M^2$ failures per interval in either case. Charge the interval once to an exception blocking the next coordinate at its right end. Each exception has at most $(200M+1)^2$ choices of line per orientation and just one immediately preceding interval per line. Thus the number of failing middles, counting even separate orientations, satisfies
+\[
+ E\le48(200M+1)^2\,10M^2 d .
+\]
+
+\prooflead{Conclusion} Discard references within Cartesian distance $2F$ of any failure. Including their witnesses costs a box of side $2(2F+5qM)+1\le5F$. The fraction lost is at most
+\[
+ L_*=200(5F)^3\,48(200M+1)^2\,10M^2\,50\cdot10^{-87}.
+\]
+The two loss estimates give $D_*<2.95\cdot10^{-7}$ and $L_*<1.07\cdot10^{-6}$. The surviving packets admit the modified clock argument of Section~\ref{sec:packetclock} throughout the inspections just described. Even allowing three additional losses per rejection as in Section~\ref{sec:fcc},
+\[
+ \theta\le4(\zeta+D_*+L_*)<6\cdot10^{-6}.
+\]
+This contradicts the graph gap. Since $B=U-\lambda h\le6h$, $\lambda h\ge10^{-87}B$.
+
+The arithmetic checks clear fractional ceilings by doubling all triangular counts and scores and quadrupling the FCC ones. The inequalities are homogeneous in these inputs.
+
+Repetition counts, minimum code depths and palettes are fixed constants. The reductions are polynomial despite the enormous minimum sizes in space.
+
+\prooflead{Using the gaps} For each lattice a yes instance has $\OPT\ge B$, so a guarantee of $(1-\eta)\OPT$ yields a score at least $(1-\eta)B$. In a no instance every fold scores strictly less. Comparing integers after clearing the fixed denominators decides the promise problem in polynomial time. This proves Corollary~\ref{cor:numbers}. \hfill$\square$

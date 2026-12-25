@@ -1,0 +1,59 @@
+% The first three pages are an index to the proof, in reading order.
+% Use the same chapter, section and appendix targets as the main text.
+\makeatletter
+% An incremental build can encounter a contents file from the first edition.
+\providecommand{\toccontinued}[1]{\clearpage\tocpage{#1}}
+\newcommand{\tocpage}[1]{%
+  \thispagestyle{plain}%
+  {\fontsize{22}{25}\selectfont\sffamily\bfseries\color{ink}#1\par}%
+  \vspace{4pt}{\color{accent}\hrule height .8pt}\vspace{5pt}}
+\newcommand{\tocgroup}[1]{%
+  \par\vspace{8pt}{\fontsize{16}{18}\selectfont\sffamily\bfseries\color{ink}#1\par}%
+  \vspace{3pt}{\color{accent}\hrule height .55pt}}
+\newcommand{\tocnext}[2]{%
+  \clearpage\fontsize{10.8pt}{#2}\selectfont\tocpage{#1}}
+\newcommand{\tocchap}[2]{%
+  \par\addvspace{5pt}%
+  \begingroup\sffamily\bfseries\fontsize{11.7pt}{13.2pt}\selectfont
+    \leftskip=1.7em\rightskip=2em\parfillskip=-2em\relax
+    \setlength{\@tempdima}{1.7em}\noindent\hspace*{-1.7em}%
+    #1\nobreak\hfill\nobreak\hb@xt@2em{\hss#2}\par
+  \endgroup}
+\newcommand{\tocrow}[7]{%
+  #1 & \hyperref[#2]{#3\enspace (p.~\pageref*{#2})} &
+  \hyperref[#4]{\S\ref*{#4}\enspace (p.~\pageref*{#4})} &
+  \hyperref[#5]{App.~\ref*{#5}\enspace (p.~\pageref*{#5})} &
+  \if\relax\detokenize{#7}\relax
+    \hyperref[#6]{\S\ref*{#6}}%
+  \else
+    \hyperref[#6]{\S\S\ref*{#6}}--\hyperref[#7]{\ref*{#7}}%
+  \fi\tabularnewline}
+\newcommand{\proofcontents}{%
+  \begingroup
+  \setlength{\parskip}{0pt}%
+  \let\l@chapter\tocchap
+  \renewcommand*\l@section{\@dottedtocline{1}{1.8em}{2.9em}}%
+  \renewcommand*\l@subsection{\@dottedtocline{2}{3.5em}{3.2em}}%
+  % Keep the original unnumbered chapter target. Hyperref shares its
+  % counter with later caption destinations.
+  \chapter*{Contents}%
+  {\sffamily\fontsize{10.8pt}{12pt}\selectfont\renewcommand{\arraystretch}{1.36}%
+  \noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+   \textbf{Lattice}&\textbf{Approximation algorithm}&\multicolumn{2}{c}{\textbf{APX-completeness proofs}}&\textbf{Hardness gap}\\
+   \cmidrule(lr){3-4}
+   &Guarantee&Reduction&Geometry&Derivation\\\midrule
+   \tocrow{Square}{ch:sq}{69/200}{sec:square}{app:sq}{num:square}{}
+   \tocrow{Triangular}{ch:tr}{2/3}{sec:tri}{app:tri}{num:tritime}{num:triwall}
+   \tocrow{Simple cubic}{ch:cu}{199/500}{sec:cu}{app:cu}{num:cubic}{}
+   \tocrow{Face-centered cubic}{ch:fc}{3/4}{sec:fcc}{app:fcc}{num:fcc}{num:axial}
+   \bottomrule
+  \end{tabular*}\par}%
+  \vspace{6pt}%
+  {\sffamily\small\hyperref[sec:membership]{APX membership\enspace p.~\pageref*{sec:membership}}\hfill
+  \hyperref[ch:hard]{APX-completeness\enspace p.~\pageref*{ch:hard}}\hfill
+  \hyperref[sec:numbers]{Explicit thresholds\enspace p.~\pageref*{sec:numbers}}\hfill
+  \hyperref[sec:record]{Lean verification\enspace p.~\pageref*{sec:record}}\par}%
+  \fontsize{11pt}{13.55pt}\selectfont
+  \@starttoc{toc}\clearpage
+  \endgroup}
+\makeatother

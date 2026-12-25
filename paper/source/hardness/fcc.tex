@@ -1,0 +1,522 @@
+\clearpage
+\chapter{The FCC lattice reduction}\label{app:fcc}
+
+A path could turn away from its intended neighbor or follow the right neighbor at the wrong offset. Either error could make the decoder compare the wrong positions. We first locate the paths, then locate the bits on them.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Sections & Question & Object to follow\\ \midrule
+\ref{detail:D.1}--\ref{detail:D.2} & Which sides meet? & The pairing translation on an interface far from bad sites, and its relation to nearby interfaces.\\
+\ref{detail:D.3} & Where can a path turn? & The alternating stretch between consecutive bends.\\
+\ref{detail:D.4} & Can the pattern repeat? & An exact stack realizing the intended local geometry.\\
+\ref{detail:D.5}--\ref{detail:D.6} & Which positions meet? & A clock synchronizing slabs, then seven lanes implementing the three comparisons.\\
+\ref{detail:D.7} & How do the ends join? & The connections at the ends of a finite stack.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{The boundary and the contact deficit}\label{detail:D.1}\label{route:fcc.1}
+We derive the consequences of the two-mark rule of Section~\ref{sec:commonfcc} for arbitrary folds, including those with long alternating stretches.
+
+\proofstep{Statement}
+
+Take the even-sum sublattice of $\mathbb Z^3$ with squared-distance-two adjacency. Color the H sites black, every other site white, including unused sites. Mark every HP backbone edge, including at the ends. Write $m$ for the number of marks, $b$ for the number of sites with two marks, $h$ for the number of H sites and $r$ for the number of H runs. Write $S$ for the score and put
+\[
+U=5h+r-\tfrac32 m+\tfrac34 b.
+\]
+A boundary site has at least one neighbor of the opposite color. An interface in a region means a connected component of the graph on boundary sites using \textbf{only} opposite-color edges with both ends in the region. Include isolated boundary sites when their opposite neighbors are outside the region.
+
+Let $Q_R(o)$ denote the closed maximum-coordinate cube of radius $R$ about a lattice site, $R\ge1$ integral. There is an explicit set of at most $4(U-S)$ bad sites such that, if $Q_{100(R+1)}(o)$ has no bad site, the following hold.
+
+\begin{enumerate}
+\item Every interface in $Q_R(o)$ admits a fixed nearest-neighbor translation $d$ from black toward white. For every black site $v$ in the interface $v+d$ is white. For every white site $u$ in it $u-d$ is black. When both sites are in the box the assignment is a bijection between paired sites of that component. The directions may be different for different components.
+\item Decompose the word at every HH and PP bond into maximal alternating pieces. Discard pieces with one letter. Assign each remaining piece charge $+1$ for two H ends, $-1$ for two P ends, zero for unlike ends. In each interface sum the charges of the pieces entirely inside that interface. The \textbf{sum of the absolute values} of these totals over the interfaces in the box is at most $2((2R+1)^3-(2R-1)^3)$.
+\end{enumerate}
+In particular a substantial net charge cannot be hidden in the interior by leaving sites unused. This conclusion remains true when both colors have long runs, when a strand changes its direction of travel, and when the interface has straight folds.
+
+\proofstep{Loss and elementary geometry}
+
+Identify the directions in $O_v,M_v$ of Lemma~\ref{lem:crown} with their endpoints. The subset claimed by each mark consists of the opposite-colored neighbors in its crown. Use the loss $d_v$ from that lemma. Equality in the intersection bound for two crowns requires adjacent centers. Their three common elements are those centers and the remaining common neighbor in the link. A good site has $d_v=0$, so the marked subsets cover $O_v$. If it has two marks then the other endpoints are adjacent, and the fourth point of their tetrahedron with $v$ has the opposite color from $v$.
+
+Each edge belongs to two tetrahedra, meaning four-site cliques. Each triangle is in just one. For the edge $0,(1,1,0)$ the four common neighbors form the two pairs $(1,0,\pm1),(0,1,\pm1)$ with equal last signs in each pair. There are no other adjacencies among the four. By~\eqref{eq:lossall} the sum of the nonnegative integer losses is $4(U-S)$, with $r$ here in place of $a$. Use sites with $d_v>0$ as bad sites.
+
+\begin{center}
+\begin{minipage}{.42\linewidth}
+\centering
+\begin{tikzpicture}[x=1.1cm,y=.78cm,font=\small]
+\coordinate (o) at (-1.55,0);\coordinate (p) at (1.55,0);
+\foreach \s/\t/\colorname in {1/+/sea,-1/-/clay}{
+ \coordinate (a\s) at (0,2.1*\s);
+ \coordinate (b\s) at (0,.76*\s);
+ \draw[\colorname,thick] (o)--(a\s)--(p)--(b\s)--(o) (a\s)--(b\s);
+ \node[fill=white,inner sep=1.6pt,text=\colorname] at (a\s) {$a_{\t}$};
+ \node[fill=white,inner sep=1.6pt,text=\colorname] at (b\s) {$b_{\t}$};
+}
+\draw[ink,line width=1.4pt] (o)--(p);
+\node[fill=white] at (o) {$0$};\node[fill=white] at (p) {$p$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.55\linewidth}
+\captionsetup{type=figure,hypcap=false}
+\caption{The two tetrahedra through one FCC edge. This drawing records adjacency. Take $p=(1,1,0)$, $a_\pm=(1,0,\pm1)$ and $b_\pm=(0,1,\pm1)$. The edge $0p$ is shared. There is no edge from the upper pair to the lower pair.}\label{fig:twotetra}
+If a good site $0$ has marks to $p$ and $a_+$, then $b_+$ must also have the opposite color to $0$.
+\end{minipage}
+\end{center}
+
+\proofstep{No two-against-two tetrahedron}
+
+A balanced tetrahedron has two sites of each color. Its internal marks form a matching if all four vertices are good, since two marks at a vertex would force the other three sites to have a common color.
+
+First suppose there are two internal marks. Consider either unmarked mixed edge $xy$. In the other tetrahedron through it the two further vertices are adjacent to neither of the two internal mates. At $x$ an additional mark, if any, must point into the other tetrahedron of the \textbf{marked} edge at $x$, by the double-mark condition. Of the two further vertices of $xy$, at most one can be covered this way. For clarity take $x=0$, its internal mate $(1,0,1)$, $y=(0,1,1)$ and its internal mate $(1,1,0)$. The two further vertices are $(-1,1,0),(-1,0,1)$. The possible extra mates at $x$ are $(1,-1,0),(0,-1,1)$, neither adjacent to $(-1,1,0)$. Hence $(-1,1,0)$ has the color of $x$. Interchanging $x,y$ gives that $(-1,0,1)$ has the color of $y$ (the possible extra mates there are $(0,2,0),(1,2,1)$). Thus \textbf{both} $x,y$ need extra marks. Applying this to the other unmarked mixed edge gives two marks at every vertex. But both ends of a marked edge in a balanced tetrahedron cannot have a second mark. Each would require both remaining sites of the other tetrahedron of that marked edge to have its own opposite color. This proves impossibility using goodness just at the four vertices.
+
+With zero or one internal mark, choose opposite-colored vertices $x,y$ both lacking an internal mark. To cover $xy$, each must have a mark to a third vertex in the other tetrahedron of $xy$. The two chosen vertices are distinct by color. This gives a balanced tetrahedron with two internal marks, already impossible if its vertices are good. Therefore any balanced tetrahedron must have a bad site on it or at distance one from it.
+
+\proofstep{The three local types}
+
+Work henceforth inside the good region with a margin of at least three. For a boundary site with one mark the opposite neighbors consist of the mate and zero, one or two full pairs from the two tetrahedra on that mark, by the preceding exclusion.
+
+At a site with two marks the opposite triangle through the two mates is present. Each mark can contribute in addition one full pair in its outer tetrahedron. Both contributions cannot occur simultaneously. Normalize the site to $0$ and the two mates to $(1,0,1),(0,1,1)$. If both contribute then $(0,-1,1),(-1,0,1)$ are opposite. The fourth point $(-1,-1,0)$ of their tetrahedron with $0$ is covered by neither mate and has the color of $0$, giving a balanced tetrahedron.
+
+Consequently the opposite neighbors of a boundary site are exactly one of
+
+\begin{itemize}
+\item a single neighbor,
+\item a triangle of three neighbors,
+\item a central neighbor and both pairs of their common neighbors, five in total.
+\end{itemize}
+In the third case the central edge is marked, and the central neighbor can only see one opposite site. Indeed both tetrahedra of the central edge have their other two vertices of that neighbor's color, excluding a second mark there. Conversely a site with just one opposite neighbor is marked to it and it has five. Call either end of this edge a fold. We will also use the consequence that two adjacent opposite neighbors of any site always lie in an opposite triangle of neighbors, immediate in the three types.
+
+\proofstep{Propagation of a folded interface}
+
+Only local goodness is needed for propagation. In particular an unmarked interior H is allowed.
+
+By interchanging colors temporarily and using lattice symmetries put a five-neighbor site at $0$ with central edge $d=(1,1,0)$, directed from black to white. Put $w=(1,-1,0)$ and $s=x+y,\ t=x-y$. The site $w$ is black by the five-neighbor list and $w+d$ white by the one-neighbor list. The two whites $(1,0,\pm1)$ touch $w$ and are not adjacent to one another. Thus $w$ has type five. Its central neighbor must touch both whites. Their common neighbors are $0,d,w,w+d$ and $d$ is unavailable by its type one. This proves that the fold continues at $w$ with the same direction and colors. The other direction follows by symmetry. This gives a row at $z=0$ with black sites at $s=0$ and white sites at $s=2$.
+
+Suppose a row at $z$ has black sites at $s=f_z$ and white sites at $s=f_z+2$, paired by translation by $d$. No actual mark along $d$ is required at this step. The sites at $z+1,s=f_z+1$ are monochromatic along the row. Indeed each consecutive pair there completes a tetrahedron with one of the mixed translation edges. If white, each sees two adjacent black sites in the old row. The opposite-triangle property forces the fourth vertex, one step $-d$ away, black. If black, the symmetric argument forces the fourth vertex one step $+d$ away white. Thus $f_{z+1}=f_z\pm1$. Repeat in both directions.
+
+There is no escape from this front by an opposite-color edge. At a black front site the step $-d$ gives black, since opposite neighbors cannot be antipodal. At a white front site $+d$ gives white. These facts at adjacent rows account for the neighbors one row away that are behind the front. More explicitly from a black site at $s=f_z$ the possible $s$ at a neighboring row are $f_z-1,f_z+1$. If $f_{z+1}=f_z-1$ they are the black and white front values. If $f_{z+1}=f_z+1$ they are the black site behind the front and the black front value. The same argument applies downwards and with colors reversed. Neighbors in the row follow immediately from its two colors and the antipodal exclusion.
+
+All the propagation is local. For a fold in $Q_R(o)$ place the origin at that fold, or its mate if interchanging the choice of endpoint. Set $K=4(R+2)$. Construct the initial row out to $|t|\le 2K$, and for $|z|\le K$ keep $|t|\le 2K-|z|$, losing one unit at each induction step for the two neighbors used. Since $|f_z|\le |z|$, the construction including the constant margins lies inside $Q_{100(R+1)}(o)$. This front includes the needed coordinate range for the whole box and its neighbors, since there $|t|\le4R+4$ and $|z|\le2R+2$ in the new frame. Every site in the same mixed-edge component in the box is therefore on this front. The translation along $d$, or its reverse after a color exchange, gives the asserted pairing.
+
+For a component without a fold, every opposite triangle is the set of three outward steps of a triangular plane. The orientation is consistent across each mixed edge with both ends flat. For example if the black endpoint at $0$ has whites $(1,1,0),(1,0,1),(0,1,1)$, the white endpoint $(1,1,0)$ sees $0,(1,0,-1),(0,1,-1)$ black, by the black site's exact list. These are the three reverse steps. Propagate through the component and use any one of the three steps as the translation. The argument works also at isolated boundary vertices.
+
+\proofstep{From geometry to charge}
+
+Within each component, summing $+1$ per black site and $-1$ per white site cancels on the translation pairs that stay in the box. Every unpaired site is on the outer shell. This bounds the sum of absolute imbalances by the shell size. Every boundary site is incident to a mark by goodness, so the sites counted are exactly the vertices of nontrivial alternating pieces intersecting the box. Marks are mixed edges. A whole piece belongs to one component and contributes exactly its charge. Each maximal fragment cut off by the box contributes at most one in absolute value and has a shell site, with disjoint fragments using distinct sites. Removing all partial fragments costs at most the shell size again. The claimed bound follows.
+
+One can use this simultaneously on a regular partition into boxes. For example, side $2R+1$ boxes centered at arbitrary integer points may have centers off the lattice. Move the origin of the propagation proof by one lattice step in ambient coordinates if necessary, keeping the actual partition boxes unchanged and using the same generous margins with $R+1$ in place of $R$. Each bad site spoils only $O(1)$ boxes, costing $O(R^3(U-S))$ in total charges. A uniformly shifted partition has expected total shell occupation $O((m+1)/R)$ among sites of nontrivial alternating pieces. This follows by testing the three coordinates of at most $2m$ sites. Each whole-piece estimate used \textbf{occupied} shell sites only. One can enumerate all shifts and retain a minimizing one. A length bound on pieces is unnecessary for counting fragments.
+
+The theorem supplies a physical scalar balance with a boundary error and a loss term. It does not identify the names of the charges or establish that multiple comparisons are synchronized.
+
+\section{Alignment of nearby interfaces}\label{detail:D.2}\label{route:fcc.2}
+This is a finite-box theorem for unrestricted FCC folds. It uses Appendix~\ref{detail:D.1} with arbitrary singleton runs. It does not require stationarity, a prescribed slab pattern, or a matching covering the H sites.
+
+Use the four coordinates
+\[
+q=\tfrac12(x+y+z,\ x-y-z,\ -x+y-z,\ -x-y+z).
+\]
+They identify the FCC lattice with the integer points of $\sum_i q_i=0$. Steps are exactly $e_i-e_j$ for distinct indices. Write $B_r$ for a maximum-coordinate ball in these four coordinates. Distances here and in the original Cartesian maximum norm differ by at most a factor two.
+
+Call the black end of a mixed edge with local opposite counts one and five a bend site. We count only sites in good neighborhoods, so the central edge of such a pair is unique. Let $D$ be the number of bad sites from Appendix~\ref{detail:D.1}, at most $4(U-S)$. Fix integers $R\ge10$ and $T\ge100R$.
+
+\textbf{Alignment theorem.} Except for
+\[
+O\big(Rh/T+T^3 D\big)                             \tag{D.2.1}\label{local:D.2.1}
+\]
+bend sites, the following holds in $B_R$ about the bend. All black-white interfaces there have the same pair of axes $\{i,j\}$ in the sense defined below. The constants in the estimate are absolute. One may take the implied constant arbitrarily generously, for instance $10^{50}$.
+
+\proofstep{Charts of a single interface}
+
+Write a front as a black sheet with its adjacent white sheet. In a chart with ordered axes $i,j$ the black points are
+\[
+q_i=a_n,\qquad q_j=n-a_n,\qquad n=q_i+q_j,\qquad
+                     a_{n+1}-a_n\in\{0,1\}.                    \tag{D.2.2}\label{local:D.2.2}
+\]
+For each $n$ the two remaining coordinates are arbitrary subject to their sum. The adjacent white sheet is the translate by $e_i-e_j$. Interchanging $i,j$ lets us represent the other orientation. Changing between the two kinds of increments of $a$ corresponds exactly to a bend. At such a row the axis pair is uniquely recovered from the central mixed edge.
+
+Here and below a chart is used only well inside its domain. It contains all mixed neighbors of every point of its two sheets in that interior. Consecutive black sites in a row share a mixed neighbor if the front on that row has a black site with at least three white neighbors. Even on a row of black sites with only one white neighbor, a path \textbf{through the adjacent row} connects consecutive sites. To see this uniformly, between any two consecutive rows the mixed edges are the central translation pairs and the diagonals from one row's black sites to the other row's white sites. The diagonals alone form a zigzag with two incident edges on the participating side of each row. This permits moving along either row and between the rows, using translation pairs as necessary.
+
+For the coordinates $s=x+y,t=x-y,z$ of Appendix~\ref{detail:D.1}, take $i=0,j=3$. Then $n=z$, $s=q_0-q_3$ and $t=q_1-q_2$. The construction $s=f_z$ gives $a_n=(f_n+n)/2$. Signed coordinate changes in the original lattice permute the four coordinates or negate and permute them. This proves \eqref{local:D.2.2} for a bent front. A flat front has an equation $q_i=\text{constant}$ and can be expressed with any other axis as partner, using the appropriate order.
+
+For clarity, if $B_{10^5 L}$ around a black boundary point is good, such a chart extends through $B_L$ at that point, including the graph around it, for $L\ge10$. Indeed, if its mixed component meets a bend in $B_{10L}$ by a mixed-edge path inside that ball, launch the propagation in Appendix~\ref{detail:D.1} there far enough to cover $B_{20L}$ at the point. Its explicit margin of 100 in Cartesian coordinates suffices within the stated good ball. Closure under mixed edges puts the original point on that chart. Otherwise propagate the flat orientation through adjacent triangular-plane sites in $B_{10L}$. Two black sites one in-plane step apart share a white neighbor. The six planar steps in the coordinates with $q_i$ fixed are the differences of the other three basis vectors. Any target site on that plane in $B_{2L}$ can be reached by changing one deficient and one excessive coordinate at a time, with all intermediate black sites inside $B_{2L}$ and the intervening whites only one step farther. This gives the whole required plane patch. These arguments also justify restricting and comparing overlapping charts. In particular two charts sharing a black point cannot diverge along a path of mixed edges inside their common domain.
+
+\proofstep{Comparing the axes}
+
+Center coordinates at the bend. Discard those for which $B_{10^9 T}$ is not good, at a cost $O(T^3D)$. The volume here is cubic, since any three of the coordinates determine the fourth.
+
+Choose the bend's own chart, centered with $a_0=0$. Call the bend rich if on \textbf{each} of the two intervals $[-T,0]$ and $[0,T]$ each kind of increment occurs at least $4R$ times. Then the values of both $a_n$ and $n-a_n$ on $[-T,T]$ include every integer from $-4R$ to $4R$.
+
+Take any other black boundary point in $B_R$ with a chart extending across $B_{100T}$ about the bend. If its axes are disjoint from the first pair, the two black charts meet. Use the other point's two fixed coordinates in its own pair and solve \eqref{local:D.2.2} with the sum negating their sum. If just one axis is shared, take its coordinate value at the other point and find an $n\in[-T,T]$ realizing it in the first chart by richness. Keep the other point's value on its nonshared axis, and determine the last coordinate by the zero-sum condition. This too gives an intersection. For a flat chart choose the free second axis so that the pairs differ.
+
+The intersection lies in $B_{4T}$ and is connected to the initial bend in the first chart within $B_{20T}$. For example first change $n$ to zero by successive rows, changing either of the free coordinates by at most one per row, then move along the row to the bend. The zigzags above implement these operations with at most one row of extra margin. Thus the second chart must contain that bend with all its mixed neighbors. It cannot be flat, and its axis pair must be the bend's own pair, a contradiction. This proves alignment for rich bends. If the boundary point under consideration is white, its black neighbor is within one more step and the same argument applies, since $R+1<4R$.
+
+\proofstep{Counting the other bends}
+
+Fix the ordered axis pair and one of the two other coordinates $q_k$. From a nonrich bend charge one unit to the black point in each of the $2T+1$ rows of its test interval with $q_k$ held at its starting value. These points exist by the front chart. Each is within $B_T$ of the sender.
+
+At a recipient all such senders of the same ordered pair are on one chart, since they are within $2T$ of each other and their charts share the recipient. The propagation and the row paths just described identify the charts throughout the needed intervals. The common $q_k$ is fixed, hence there is at most one sender per row. For any given recipient their row numbers lie in an interval of length $2T$, which we divide into two intervals of length at most $T$. In each, consider senders short of a specified kind of increment to their right. From the first such sender to the last there are fewer than $4R$ increments of that kind. A binary sequence with so few occurrences of one letter changes at most $8R$ times internally, and we allow two extra endpoints. Thus there are at most $8R+2$ such senders per interval. The other kind and the left direction have the same estimate. Including the bounded number of axis choices, each black site receives only $O(R)$ units. Dividing by $2T+1$ gives the first term of \eqref{local:D.2.1}.
+
+This proof counts bends. To use \eqref{local:D.2.1} at a different kind of site one must first locate a bend nearby and account for how many such sites might use the same bend.
+
+\section{Alternating paths between bends}\label{detail:D.3}\label{route:fcc.3}
+Long alternating pieces have an H end belonging to an HHH run and a P end belonging to a PP run. The exact mixed-edge accounting is Appendix~\ref{detail:D.1}, and the axes align locally by Appendix~\ref{detail:D.2}. The result here concerns \textbf{all self-avoiding folds} of such inputs. It does not assume that the given fold follows a stack.
+
+\proofstep{1. Words and conclusion}
+
+Use isolated H and P letters between successive long runs, which alternate between HHH and PP. In detail, cutting at the HH and PP bonds gives nontrivial alternating pieces with one end at an outer H of HHH and the other at a P of PP. Each such piece has even length in $[L,M]$ including the two ends, where $10^4\le L\le M$. A middle H of HHH is a trivial piece. Word ends and exceptions can be set aside as follows. Mark all HP backbone edges as in Appendix~\ref{detail:D.1}. Put seeds at exceptional letters so that off the seeds
+
+\begin{itemize}
+\item a black site with no mark is the middle of HHH, a black site with one mark is an end of HHH, and a white site with one mark is an end of PP,
+\item each marked site belongs to one of the complete pieces just described.
+\end{itemize}
+Unmarked white sites have no further requirement. For a cut piece failing the description, seed its marked letters. In particular seams using arbitrarily long P strings need seeds only on exceptional pieces and their incident runs. Let
+\[
+d=4(U-S)+\#\{\text{seeds}\}.
+\]
+We count bad sites together with seeds as exceptions. Use arbitrary parameters $R\ge10^8M$ and $T\ge100R$.
+
+\textbf{Length theorem.} Apart from
+\[
+O\big(M^4 h/R+R^4 h/T+T^3 d\big)                 \tag{D.3.1}\label{local:D.3.1}
+\]
+middle H sites, the following description holds at a middle H and its two incident alternating pieces.
+
+In suitable signed and translated coordinates $s=x+y,t=x-y,z$, its H component locally has two boundary rows at each $z$, with a third H row inserted at isolated values $z_i$ (the markers). Rows run along $t$. Locally the middle sites of HHH fill the inserted row. For a middle at $z_i$ with distinct incident piece lengths, those lengths are
+\[
+2(z_i-z_{i-1}),\qquad 2(z_{i+1}-z_i) .          \tag{D.3.2}\label{local:D.3.2}
+\]
+More precisely, one face carries the alternating pieces across the strip from $z_i+1$ through $z_{i+1}$ and the other carries them from $z_{i-1}$ through $z_i-1$. A piece in \eqref{local:D.3.2} uses exactly two boundary sites on each of those rows of its face. This two-sided assertion requires that the two pieces incident to the same HHH have \textbf{distinct lengths} in the word. Without that condition each length is one of the two displayed values, with repetitions allowed. The two lengths are unordered along the word. Reading direction and which face is used first may vary. The same geometric widths govern neighboring centers in the same row.
+
+The constants in \eqref{local:D.3.1} are absolute and intentionally loose. In particular one can take $R$ and then $T$ sufficiently large polynomials in $M$ to get an arbitrarily small inverse-polynomial fraction of intrinsic exceptions. The proof will count errors without ever requiring the fold to be periodic along a row.
+
+\proofstep{2. Getting two parallel faces}
+
+In the coordinates $s,t,z$ a step at fixed $z$ changes one of $s,t$ by two. When $z$ changes by one, both $s,t$ change by one in absolute value. At a good site, having no mark is equivalent to having no opposite-color neighbor. An HHH middle therefore lies inside the black region, one step from at least one black boundary site. The two neighboring H endpoints each start a distinct alternating piece. No two H ends belong to the same such piece.
+
+\textbf{A bend is near.} Suppose there is no bend within $10^5M$ of a given middle, using the four-coordinate maximum norm of Appendix~\ref{detail:D.2}, and that we are well away from exceptions. The neighboring black boundary site propagates a flat front. All boundary sites within $10M$ must have the same plane orientation up to sign. Indeed a flat front extends by steps in its plane, as in Appendix~\ref{detail:D.2}, and two nonparallel such black planes $q_i=a,q_j=b$ already have a common point within $30M$ of the middle. At that point their exact opposite triangles cannot both hold. The extension needed here stays in the bend-free ball by the planar path argument in Appendix~\ref{detail:D.2}.
+
+Normalize the nearby plane to $q_i=1$, with whites at $q_i=2$ and the middle at $q_i=0$. The middle cannot be on either of the first two planes. Throughout the central patch, the sites of $q_i=0$ are black by the opposite triangle at $q_i=1$. They are all interior, since any boundary point there would propagate a flat boundary containing the middle. Thus there are at least $M^2$ middles on a square in that plane obtained by choosing two free coordinates in $[0,M-1]$. Even just one H end per middle starts $L$ distinct sites on one of the nearby mixed planes. All these sites lie in a box of radius $4M$, and all their planes are within two levels of $q_i=0$ since the pieces stay on their own flat front. There are at most $5(8M+1)^2$ sites there on those levels. This contradicts $L\ge10^4$.
+
+Choose a nearby bend. Discard middles within $10^{10}T$ of an exception, which costs $O(T^3d)$. Discard also those whose chosen bend is not rich in the sense of Appendix~\ref{detail:D.2}. By the nonrich-bend count away from exceptions, times the number of nearby possible middles per bend, this costs $O(R^4h/T)$. The surviving neighborhood is aligned on the common axis pair. This argument also works if we discard middles near \textbf{any} nonrich bend. Each nearby front chart is available on the range used below by the ample exception margin.
+
+\textbf{Local slab.} Choose the coordinates for this common pair as in Appendix~\ref{detail:D.2}, and put the middle at the origin. Among boundary sites a fixed $s,z$ row is monochromatic and extends in $t$. A black boundary site sees a white neighbor at either $s+2$ or $s-2$ on its own $z,t$ line. This follows from the translation edge of its chart. Every black site is at most one step from a black boundary site, which by its chart gives a black boundary site on the same $z,t$ line at $s$ distance at most two. In fact a neighboring row of the chart changes height by one, and its $t$ coordinate is free subject to parity.
+
+Consequently a contiguous black run on an $s$ line has length at most four. Both colors have runs of length at least two there, since antipodal opposite neighbors are impossible in the three local types. Write the first and last black heights around the middle as $g_z,f_z$. These continue by steps of $\pm1$ on each face. They enclose the same contiguous black run on the next row. To see this, a run of length at least two and at most four can change length by at most one between these continued heights. A coincidence or one-site run is excluded by the two exterior whites. A split would require two black runs of length two and an intervening white run of length two, requiring at least six sites, whereas the continued interval has at most five. Along $t$ the same argument is immediate since the extreme heights are unchanged. This proves the local slab description, with exactly
+\[
+k_z=(f_z-g_z)/2-1\in\{0,1,2\}
+\]
+interior rows of HHH middles. We may work on $|z|,|t|\le R/100$ and the full slab there, since the heights start within a constant of zero and change by at most one. No other boundary can occur on an interior row by the translation edge property.
+
+\proofstep{3. A capacity bound on a short interval of rows}
+
+On the top interface the black and white rows have heights $f_z,f_z+2$. On the bottom they are $g_z,g_z-2$. On either interface any mixed edge between consecutive $z$ rows connects \textbf{one specified color} on the first to the other color on the second, according to the slope. Within a row the only mixed edge is the translation at fixed $t$. These statements follow by the step rule. An alternating piece stays on its own interface.
+
+Take an interval of $m\le L/100$ consecutive rows near the center of the patch. There are $q=\sum k_z$ rows of middles over that interval. Also count $b$ rows on the two faces there with a white site having exactly one black neighbor. Each such site is the P end of an alternating piece. For any segment $0\le t<2J$ with $J=10M$ there are exactly $J$ sites per row. The $qJ$ middles give $2qJ$ distinct H ends, possibly one row outside the interval. The $bJ$ white sites are distinct P ends.
+
+From each of the $(2q+b)J$ ends take the first $\ell=\lfloor L/2\rfloor$ sites along its piece. These prefixes are disjoint, including when two start at opposite ends of one piece. Count those that leave the interval enlarged by one row at each end. There are only four cuts, two per face. On each cut every prefix crossing uses a distinct site of a single specified color on the inside row. Their $t$ coordinates range over at most $J+M+2$ sites of the required parity. All remaining prefixes use $\ell$ sites each in the enlarged interval. Therefore
+\[
+(2q+b)J\le
+         4(J+M+2)+\frac{4(m+2)(J+M+2)}{\ell}<5J.                 \tag{D.3.3}\label{local:D.3.3}
+\]
+The same argument applies on either side of the origin, with the test segment inside the available patch. In particular $q\le2$.
+
+There cannot be two units of interior thickness within distance $\lfloor L/400\rfloor$ of one another in the central patch, even on the same row. Otherwise enlarge the interval containing the two units by one row at each end. It still satisfies the length condition, and both exterior rows have zero thickness by $q\le2$. Each consecutive positive island has an incoming slope $+1$ and outgoing slope $-1$ on the top and the reverse on the bottom. Thus it contains a top maximum and a bottom minimum. At each there is a white row with just one black neighbor per site, by the mixed-edge rule. This gives $2q+b\ge6$, contradicting \eqref{local:D.3.3}. The isolated unit rows are the markers.
+
+\proofstep{4. Alternating paths cannot cross a bend}
+
+At a bend the site with one opposite neighbor must be marked to that neighbor. Its mate, with five opposite neighbors, already uses this mark. A marked path cannot go through that row from one side to the other, since continuing to both sides would require a third mark. Also the five-neighbor site must use one more mark, since a two-letter piece is too short. Thus the one-neighbor site is the end of a piece going to exactly one side of the bend.
+
+Between markers, where $k_z=0$, the two height functions have identical slopes. A simultaneous bend farther than one from a marker is impossible. One of the two black sites would have only one white neighbor, so would have to be an HHH end without a possible middle within one step.
+
+At a marker $i$ the top has a local maximum, the bottom a local minimum. At row $i-1$ exactly one of the faces has a black one-neighbor row. Indeed the common slope before entering the marker region is either $+1$ or $-1$, whereas the two slopes into $i$ are $+1,-1$. The changed slope gives this black row. The same holds at $i+1$. The black one-neighbor rows on the two sides must lie on \textbf{different} faces. Otherwise the white end at row $i$ on that face must proceed to one or the other adjacent bend, and then end there after just four sites, contradicting the length condition. It follows that the common slope before and after each marker is the same. Reverse $z$ if needed to make it $+1$.
+
+With this convention the top white ends at $i$ send their pieces to the left, and the top black ends at $i+1$ send theirs to the right. Any use of the one-step interval between the bends would again end in four sites. At the bottom the black ends at $i-1$ send left and the white ends at $i$ send right. In particular the two required H ends for each axial position are on the bottom at $i-1$ and the top at $i+1$, up to the finite counting issue treated next.
+
+\proofstep{5. Counting the exceptions to the clock}
+
+On a whole interior row of middles take any $J$ successive positions in $t$, spaced by two. Their two mandatory neighboring rows of H ends, just identified, have at least $2(J-1)$ sites whose only possible middle belongs to this segment. Indeed the $J-1$ intermediate values of $t$ each have just the two adjacent choices, by the step rule and isolation. All those ends need a middle. Thus at most two incidences of the $J$ middles can go to nonmandatory ends. This argument works on any segment with a margin of one.
+
+Each marked site belongs to a piece with an H end within $M-1$ steps, and that end is next to a middle. Thus every row of a face in the patch is within $M$ rows of a marker. In particular the markers on each side of the central one exist, and successive markers are at distance at most $2M+1$.
+
+Take successive markers $i<j$ near the center. On top, the strip from $i+1$ to $j$ inclusive has a black end on the left bend and a white end on the right bend at every admissible $t$. On the bottom the strip goes from $i$ to $j-1$ with the opposite colors at the two bends. Treat the top first. Work on an interval of $J=\lfloor R/1000\rfloor$ successive axial positions, i.e. $2J$ consecutive integer values of $t$, with its middle near zero.
+
+Each of the $J$ white ends at the right starts a piece confined to this strip, since it cannot go through a bend and takes its first lateral step into the strip. It must end at a black end. The only mandatory black ends available are at the left bend. Any nonmandatory black end must be next to a middle on one of the two bounding markers. There are at most four such ends within reach by applying the previous segment count to the two middle rows, each on an interval enlarged by $M+2$ positions. All but four of the $J$ pieces therefore run between the two prescribed bends.
+
+Every such spanning piece has length at least $2(j-i)$. From the left it begins on black, and crosses from row $z$ to $z+1$ from white to black, since the slope is $+1$ throughout the strip. The first crossing of each successive cut requires both sites in the intervening row, one of each color. The final row has a black arrival and a white end. The disjoint pieces together use at most $2(j-i)(J+M+2)$ sites. Thus the sum of lengths above the minimum over the spanning pieces is at most
+\[
+2(j-i)(M+6)=O(M^2).
+\]
+For $R\ge10^8M$ this bound alone need not be smaller than $J$. However the \textbf{average} length of the spanning pieces is at most $M$, and existence of one spanning piece already implies $2(j-i)\le M$. The number of spanning pieces with any extra step is $O(M^2)$, which is sufficient for \eqref{local:D.3.1}. Equality in the minimum requires exactly one site of each color per row. The count applies in the other direction at the bottom.
+
+To account also for the H ends in the central segment, enlarge the preceding interval for the P ends by $M+2$ positions on each side. All but $O(M^2)$ of the H ends in the original interval are reached by minimum-length spanning pieces. For example the $J-O(M^2)$ minimum paths starting from the original P interval end within its $M+2$ enlargement, which contains only $O(M)$ additional H-end positions. Apart from at most two of the incidences of the middle segment, the corresponding HHH ends occur on the mandatory rows.
+
+There is a genuine turn ambiguity. A middle could use two mandatory ends on the \textbf{same} row, one on either side of it in $t$. The endpoint count alone does not rule that out. Minimum-length spanning pieces then have identical lengths, since they see the same strip. Requiring distinct incident lengths in the input eliminates this alternative. Without distinctness both incident pieces still have lengths from the displayed pair, because the middle has access only to those two mandatory rows outside the counted exceptions.
+
+Finally a failing, still-aligned middle sends one unit to each of the $J$ middle sites on its own centered segment. At a recipient with at least one sender the sender's chart works throughout a segment twice this size about the recipient. The preceding counts on that segment give $O(M^2)$ failed middles in this orientation. Indeed the heights are just the extremes of the observed black runs along $s$, so two charts with the same coordinates on this segment use the same markers and strip widths. A constant factor covers all signed coordinate choices. There are at most $h$ recipients. Dividing by $J$ gives $O(M^2h/R)$ errors, safely within \eqref{local:D.3.1}. All uses of the strip count are inside the available chart since $R\ge10^8 M$.
+
+\section{An exact stack of alternating paths}\label{detail:D.4}\label{route:fcc.4}
+Here is a defect-free infinite construction for Appendix~\ref{detail:D.3}. The notation $s=x+y,t=x-y,z$ has all three coordinates of the same parity. This is a realization of the local geometry. We give the end connections in Appendix~\ref{detail:D.7}.
+
+Let $(a_i)_{i\in\mathbb Z}$ be strictly increasing integer marker positions with $w_i=a_{i+1}-a_i\ge3$, taking $a_0=0$. If the long-piece condition of Appendix~\ref{detail:D.3} is desired take $2w_i\in[L,M]$. Put
+\[
+f(z)=z-2(i+1)\quad(a_i<z\le a_{i+1}),\qquad
+ g(z)=f(z)-2-2[z\text{ is a marker}] .
+\]
+For each integer $m$ take all black sites at $10m+g(z)\le s\le10m+f(z)$. There are two layers in the $s$ direction at an ordinary row and three at a marker. The outer P layers of successive slabs are adjacent at markers, with an unused middle white layer at ordinary rows.
+
+For any even integer $e$, keep $t=z+e$. The following passage begins at the middle H of marker $i$ in slab $m$ and finishes just before the middle H of marker $i+2$ in slab $m+1$.
+
+\begin{enumerate}
+\item At $a_i$ use $s=10m+f(a_i)-2$.
+\item In increasing order on $a_i<z\le a_{i+1}$ use $s=10m+f(z)$ and $s=10m+f(z)+2$, reading HP in each row.
+\item In increasing order on $a_{i+1}\le z<a_{i+2}$ use $s=10(m+1)+g(z)-2$ and $s=10(m+1)+g(z)$, reading PH in each row.
+\end{enumerate}
+Continue at $(m+1,i+2,e)$, with the inverse rule in the other direction. The initial step of part 2 changes $s,t,z$ by $(1,1,1)$. In either run of ordinary pairs, a within-row step changes $s$ by two and the next-row step has increments $(-1,1,1)$. At the intervening PP the two sites differ by two in $s$. The step to the next middle has increments $(1,1,1)$. These are all allowed. Thus the H at the end of part 3 belongs to a triple with the next middle and the H following it. The lengths between the triple and PP are $2w_i$ and $2w_{i+1}$.
+
+In the union over all triples $(m,i,e)$ a middle is used just once, and the top and bottom intervals each partition their respective rows with each admissible $t$ taken once. The passages form disjoint bi-infinite self-avoiding strands. All H are covered and every white site touching an H is used. The third white layer in the ordinary gap, where present, touches no H, by the adjacent-row heights or the two-step rule. At a bend the one-neighbor vertex is marked to the central opposite and the five-neighbor vertex has this mark and a second one in an opposite triangle. At the flat sites the two marks point into the opposite triangle. The interiors see no opposite vertices. These are precisely zero-loss cases in Appendix~\ref{detail:D.1}.
+
+\diagram{stripe}{A straight passage between two HHH middles in the sheared coordinates $(z,s-z)$. Filled sites are H. The boxed PP bond joins the slabs. Equal widths of six illustrate the local geometry at reduced scale.}
+
+\proofstep{A reversible PP operation}
+
+Consider the PP between $m$ and $m+1$ at $z=a_i$. Each through bond normally joins equal $t$ values. Select two neighboring such bonds with $t$ differing by two. Replace the two through bonds by one bond on each side, joining the two sites of that side in $t$. The degrees and HP marks are unchanged. Each replacement is an allowed lattice step, and the two passages now reverse their travel direction. Any collection on disjoint pairs of positions is possible at the level of bonds. The finite realization in Appendix~\ref{detail:D.6} traces the resulting path components to exclude unwanted cycles.
+
+In this fixed placement the inverse is precise. A traversing PP has its other end at the same $t$. At a turn the sites on the other side with those same two $t$ values cannot traverse. In a finite interval bounded by through bonds, the remaining turn positions on the two sides coincide. Each side pairs consecutive positions within each maximal run in the unique perfect matching of that finite path. On an infinite all-turn row the two matchings could differ by a shift. This statement uses aligned layers of the displayed construction. Extending it to an arbitrary fold requires proving the location of the opposite PP endpoints.
+
+\section{Synchronizing adjacent slabs}\label{detail:D.5}\label{route:fcc.5}
+This lemma controls a failure mode of Appendix~\ref{detail:D.3}. Without it an intended reversal could be a passage into a differently labeled neighboring slab. The proof allows skew between adjacent slabs and does not assume that the ordering of the letters along the word agrees with geometric order.
+
+\proofstep{Program convention}
+
+Choose a cycle of $q\ge16$ labels, $q$ even. Label $j$ means an alternating piece of length $2w_j$, where all the $w_j$ are distinct integers in $[b,1.1b]$ with $b\ge5000$. Indices in the label alphabet are modulo $q$. Physical indices down a slab are ordinary ordered integers and need not agree a priori with label indices.
+
+An HHH has \textbf{type} $i$ if its two incident pieces have labels $i-1,i$ in either order. Its plus arm has label $i$, its minus arm label $i-1$. An occurrence consists of this HHH and its two legs out to the adjacent PP runs. A program joins occurrences at their PP ends according to these rules.
+
+\begin{itemize}
+\item A normal join pairs arm $\sigma\in\{+1,-1\}$ of type $i$ to arm $-\sigma$ of type $i+2\sigma$.
+\item A reversal joins two copies of the same arm of the same type. Permit reversals only on designated arms. All odd types are free of designations. At most one arm per even type is designated. If $(i,-\sigma)$ is designated then \textbf{neither} arm of $i+2\sigma$ is designated.
+\end{itemize}
+For example designate the facing arms of a collection of disjoint pairs $i,i+2$ of even types and leave at least one undesignated even type between pairs. Reversals are instructions in a binary word. They are determined by the two types and arms appearing consecutively on the chain. The claim below identifies their physical location.
+
+\proofstep{Local statement}
+
+Work in a clean patch of the length theorem. Every HHH there uses both mandatory rows, and both pieces are minimum-length traversals of the corresponding strips. All marked sites there belong to the programmed pieces. The participating slabs are aligned as in Appendix~\ref{detail:D.2}. Keep a margin of $100M$ in all coordinates for neighboring markers, the other ends of strips and the local arguments below. Exceptional neighborhoods can be discarded in polynomial volume as explained in part 5 of this section.
+
+Then the following hold in the interior.
+
+\begin{enumerate}
+\item Along any slab the successive marker types form consecutive labels, all in one direction. The same arm ordering holds for all HHH on any one marker row.
+\item Every normal PP joins adjacent slabs. Every reversal PP pairs two axial neighbors on the \textbf{same} marker row. The reversal has an opposite-side reversal within bounded distance. A one-to-one correspondence with bounded distance holds locally except for the choice of an alternating pairing on a row of turns extending out of the patch.
+\item At a normal join the two adjacent slabs have the same clock orientation. Their corresponding PP rows can be offset by one in $z$. The left-to-right correspondence of the marker rows is maintained also at the turn positions.
+\end{enumerate}
+\proofstep{1. The physical order of two adjacent slabs}
+
+Use the $z$ direction in which the long slopes of the lower slab are positive. Index its markers by $r$, at positions $a_r$. Call the interval from $a_r$ to $a_{r+1}$ interval $r$. The HHH at marker $r$ has its bottom arm in interval $r-1$ and top arm in interval $r$. The PP on the top is at marker $r+1$, the bottom PP at marker $r-1$. All PP endpoints are now at the white one-neighbor rows, because the pieces span their strips exactly. In particular a PP starting on the top at $z=a$ has its first site at $s=f(a)+2$.
+
+Its other site is either on that same row, displaced by two in $t$, or on a bottom PP row of the next higher slab. Indeed other markers are far apart, the other face of this slab is too far away, and any intervening black slab would require at least two black positions and separating white layers. More explicitly, at $a$ the nearest possible next black height above $f(a)$ is $f(a)+6$, by the two white positions required between black runs. At $a\pm1$ the corresponding bound is $f(a)+5$ since $f(a\pm1)=f(a)-1$. To reach the next bottom PP by a step, the bottom height $g'(a')$ must therefore satisfy precisely
+\[
+\begin{array}{c|c|c}
+ a'-a&g'(a')-f(a)&t'-t\\\hline
+ 0&6&0\\
+ \pm1&5&\pm1 .
+ \end{array}                                                     \tag{D.5.1}\label{local:D.5.1}
+\]
+There is at most one possible marker $a'$. We call a PP joining slabs a crossing.
+
+Whenever two slabs are this close their long slopes agree. If the upper had negative long slope, moving ten rows in increasing $z$ would reduce $g'-f$ by at least 16, since each face has at most one exceptional step in that range. The starting gap at $a$ is at most six. This contradicts the separation. The faces continue throughout the argument by the common charts. The adjacent slabs remain consecutive over the interval. A new black run cannot start between them, since any black run there has continued upper and lower faces extending back to the contact. Nor can those two faces cross a pre-existing face, since their boundary sites have an exact opposite-neighbor list with just one outward direction along $s$.
+
+Two consecutive crossing rows from a slab go to consecutive rows in the next slab, in order. Their spacings are in $[b,1.1b]$ on both sides, and each correspondence changes $z$ by at most one. In particular it is impossible to skip a row. The same conclusion holds with the upper slab as the starting one. This assertion concerns \textbf{consecutive physical markers both having crossings}.
+
+\proofstep{2. Ruling out a change of clock direction}
+
+Let $x_{r-1},x_r$ be the labels of the two intervals incident to marker $r$. All axial positions see the same pair because the labels have distinct widths. Define its orientation $\epsilon_r$ by
+\[
+x_r=x_{r-1}+\epsilon_r,\qquad \epsilon_r=\pm1.
+\]
+If its type is $i$, the top arm has sign $\epsilon_r$. For consecutive markers the possibilities are
+\[
+\begin{array}{c|c}
+ \text{next orientation}&\text{next type}\\\hline
+ \epsilon_r&i+\epsilon_r\\
+ -\epsilon_r&i .
+ \end{array}                                                     \tag{D.5.2}\label{local:D.5.2}
+\]
+Both statements follow directly from the shared interval label. A normal join uses different labels, so it cannot be a same-row PP. If the top of a type $i$ marker with orientation $\sigma$ has a normal join, it therefore reaches the bottom arm of type $i+2\sigma$ in the next slab. Since that bottom arm has sign $-\sigma$, the reached marker also has orientation $\sigma$. This marker is one marker \textbf{after} the upper PP landing point.
+
+Two consecutive lower markers with opposite orientations cannot both have normal joins at their tops. By \eqref{local:D.5.2} their types would be equal, say $i$. Their upper destinations would have types $i+2$ and $i-2$. But those upper destinations are consecutive by part 1 of this section, contradicting \eqref{local:D.5.2}.
+
+Suppose now that two consecutive lower markers change orientation. Their common type $i$ cannot be wholly undesignated by the previous paragraph. Precisely one of their top arms is undesignated, say of sign $\sigma$. It has a normal crossing. Its destination $i+2\sigma$ is wholly undesignated by the program convention, since the other lower arm $-\sigma$ is designated.
+
+Look at the next upper marker on the side corresponding to the other lower marker, i.e. to the right if the normal source was first, and to the left otherwise. This upper neighbor cannot have the same type as the destination. Otherwise it and the destination would be consecutive markers of the same wholly undesignated type and opposite orientations, already ruled out by applying the preceding two-normal argument to their \textbf{tops}. Hence it differs by one in type, and its type is odd. Its bottom arm therefore also has a normal crossing.
+
+This forces a normal join on the other lower top, a contradiction. Indeed the two bottom PP rows just used in the upper slab are consecutive, so their lower destinations are consecutive in the same order. One is the original crossing row. The other belongs to the other lower marker's top. This argument needs no assumption that a designated arm actually turns, and allows an entire row of would-be reversals as a possibility until the contradiction is obtained.
+
+Thus \eqref{local:D.5.2} always takes its first alternative in the clean interior. Orientations are constant down each slab. In particular every other marker has odd type and must cross normally at both its ends.
+
+\proofstep{3. Identifying reversals}
+
+A crossing from a lower slab to the next higher one has a neighboring compulsory crossing between those same slabs, since odd types occur every other marker. That normal crossing fixes their orientations to be equal. A repeated arm of the same type would require opposite orientations to cross, since the same sign would have to appear on a top and a bottom. Thus a reversal is necessarily a same-row PP. The converse already follows from the different lengths at a normal join.
+
+The neighboring normal crossing also pins the label phase. Its two HHH types differ by $2\sigma$ along the crossing, and each slab advances by $\sigma$ per marker. Taking the PP row as reference, the two marker rows at that PP have \textbf{equal types}. Indeed the lower source is one marker behind the PP, and the upper destination one ahead. Hence the interval widths on both sides of that marker agree across layers, by the labels. Propagating to consecutive markers keeps the $z$ displacement in \eqref{local:D.5.1} fixed, including at all-turn rows. The height gap in \eqref{local:D.5.1} also persists, because the two slopes change by the same total over corresponding marker intervals. Thus every lower top PP row has a uniquely corresponding upper bottom PP row in the interior, and vice versa.
+
+\proofstep{4. Reversals on opposite sides}
+
+With displacement zero in \eqref{local:D.5.1}, the crossing sites have the same $t$ on the two rows. The remaining positions on each side pair nearest neighbors within that row. Between two crossing positions they have exactly the same pairing on both sides. A run extending out of the patch may have pairings shifted by one. Each turn then still has a nearby opposite turn and the turns can be matched locally in order, ignoring at most one at either cut endpoint.
+
+For nonzero displacement the $t$ parities on the two sides differ. If a lower turn joins $t$ and $t+2$, the upper site at $t+1$ has lost \textbf{both} possible crossing neighbors. It must turn and its turn uses $t+1$ and $t-1$ or $t+3$. The midpoint of that upper turn is an endpoint of the lower turn. Applying the same rule from the upper side therefore gives back the same lower turn. This is a local bijection. In particular the shift does not allow long-range transport of an unmatched turn as in the strip construction.
+
+\proofstep{5. Clean patches and scope}
+
+Use $R$ larger than $10^{10}M$ in Appendix~\ref{detail:D.3}. Discard a neighborhood of radius $1000M$ of each exceptional middle in that theorem and each original exception. This costs at most $O(M^3)$ sites per discard. Every alternating piece, HHH or PP under consideration is within $M+2$ of a middle. All the nearby slabs in use are aligned by the rich bend of any such middle. If different charts are used at different middles, their axis pairs coincide within the patch by uniqueness at a bend. Along one slab the black runs and marker heights are determined by the colors, independently of which chart supplied the length statement. The argument above uses at most a bounded number of adjacent strips and layers. For example fewer than twenty widths and twenty alternating pieces of length at most $M$ suffice, within the stated margins.
+
+This proves the comparison of individual turns. Appendix~\ref{detail:D.6} controls the other strand compared at successive gates. The realization and gap analysis are given in Appendix~\ref{detail:D.7} and Section~\ref{sec:fcc}.
+
+\section{Seven lanes for the three comparisons}\label{detail:D.6}\label{route:fcc.6}
+Use a simple tripartite graph with $g$ edges of each of types $AB,BC,AC$. Use a stream of $P$ packets of $w$ bits for each vertex. Names and packet numbers will be handled by Section~\ref{sec:code}. The construction here is a binary word scheme. The names of strands, times and moves are instructions to its writer.
+
+\proofstep{1. Program}
+
+Use the alphabet and arm conventions of Appendix~\ref{detail:D.5}. One packet has $6w$ tests, each of six units, each unit of three consecutive even types. Thus $q=216w$ is the number of labels with odd types included. Take $b=5000+10q$, $w_i=b+i$ for $0\le i<q$, and $M=2(b+q)$. Designate the plus arm of types $6j-2$ and the minus arm of types $6j$. These are exactly the boundaries between units. Type $6j+2$ is left with neither arm designated, as required.
+
+A visit to type $i$ in the forward direction reads
+\[
+(PH)^{w_{i-1}}\,H\,(HP)^{w_i}.
+\]
+For a backward visit reverse this string. In both cases the lone displayed H is the middle of HHH. Concatenate visits without inserting letters. Thus a join makes a PP at the successive ends. Take each chronological unit to consist of types $6j,6j+2,6j+4$ with $j$ starting at zero and with all types reduced modulo $q$. An excursion over an interval of whole units visits the entire interval forward, backward, forward, reading all three types of each unit in the order of travel. All other units are visited once forward. Excursions may abut. Intervals $[u,v)$ refer to units $u,\ldots,v-1$. The turn at $v$ joins passes 1 and 2, the turn at $u$ joins passes 2 and 3. There is one through join from a preceding interval to the next one, even at a cut used for turns. The program determines which joins are reversals by the arms, even in the absence of any particular geometry.
+
+For each edge make one strand running through all the packets, in order. Call $AB,BC$ outer strands and $AC$ centers. For each bit use six tests in order $A_0,A_1,B_0,B_1,C_0,C_1$. Activate the following tests, writing $a,b',c$ for the local bits at the incident vertices of classes $A,B,C$, respectively. The symbols are read afresh on each strand.
+
+\begin{itemize}
+\item $AB$ donates at $A_a,B_{b'}$.
+\item $BC$ donates at $B_{1-b'},C_c$.
+\item $AC$ borrows at $A_a,B_0,B_1,C_c$.
+\end{itemize}
+The excursions of each test are as follows, with local unit numbers 0 through 5.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ll}\toprule
+strand in this test & excursion intervals\\
+\midrule
+donor & $[0,1),[3,4),[4,5),[5,6)$\\
+other outer & $[0,4),[4,6)$\\
+borrower & $[1,2),[2,3)$\\
+other center & none\\
+\bottomrule\end{tabular}\end{center}
+Include $7g$ idle strands that simply traverse the odd types in increasing order, starting at 1, for the same $P$ cycles. All caps and connections between distinct strands are treated separately. No bit of the word requires a choice of triangle.
+
+\proofstep{2. An exact construction in seven lanes}
+
+The lanes are in a line in the $t$ direction of Appendix~\ref{detail:D.4}. For a triple traverse using lanes in order $1,2,3$ write $+$ if the first forward pass is on the left, the second (backward) in the middle and the third on the right. Write $-$ for the opposite convention. The opening PP turn is on passes 2 and 3, the closing turn on 1 and 2. A single pass is denoted by 0.
+
+For a triangle use the order $AB,AC,BC$. In each test one outer strand donates exactly if the center borrows, in which case the donor is unique. Here is the complete assignment for the six successive units. A sign in a long excursion stays on the same three lanes throughout that excursion. Three entries in a column use seven lanes in all.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lllllll}\toprule
+donor & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+none & $-0+$ & $-0+$ & $-0+$ & $-0+$ & $+0-$ & $+0-$\\
+left & $-0+$ & $0-+$ & $0++$ & $+0+$ & $-0-$ & $+0-$\\
+right & $-0+$ & $-+0$ & $--0$ & $-0-$ & $+0+$ & $+0-$\\
+\bottomrule\end{tabular}\end{center}
+For example, the left donor uses lanes 1 through 3. At cut 1 its closing pair is 2,3 and the throughs in 1 and 4 belong to the donor and center. The opening center pair is 2,3. At cut 2 its closing pair is 3,4, which opens its second excursion. At cut 3 the pair is again 2,3 and reopens the donor. A triple ending and restarting in place changes its sign, so its closing and opening pairs agree. This verifies the rest of the table, including cut 6 to cut 0 of any next test. The right case follows by reflection. By Appendix~\ref{detail:D.4} the paired bonds at each such cut are actual PP steps, with the other through bonds unchanged. Tracking the first, second and third passes traces the prescribed intervals in word order, without a closed component.
+
+\diagram{turns}{The six units of a test with the left donor. Arrows record order along each strand. The first turn makes positions 2 and 3 available to the center. Its two short excursions return these positions with the required orientation.}
+
+\proofstep{3. A clean channel in an arbitrary fold}
+
+Suppose the length theorem and Appendix~\ref{detail:D.5} hold in a sufficiently large neighborhood of an even-type packet, free of exceptional letters. Here and below it suffices to use a radius $F=10^8 q M$ in the Cartesian maximum norm about its first middle. One can choose $R\ge 10^{12} F$ in Appendix~\ref{detail:D.3}. Equation~\eqref{eq:decodeFCC} accounts for the removed neighborhoods.
+
+Choose coordinates so that increasing physical height of the slabs and increasing marker index advance the labels. Indeed in Appendix~\ref{detail:D.5} a common negative orientation is turned into positive by reversing both $s$ and $z$, interchanging the faces. At a type $i$ marker the physical row of its plus PP is at the next marker, facing a minus PP of type $i+2$ in the next slab. This pairing of rows continues even if the two sites in question are turning. The phases advance by two along these successive rows of middles. The inverse pairing goes back one slab. Thus there is a sequence of rows, one for each successive even type, in both directions over the required packet. Refer to this sequence as a channel. Odd strands do not use it.
+
+The axial sites on each such row have a linear order given by $t$. From a middle to either PP end the correspondence preserves order and uses all sites locally. In fact each full strip uses two sites in each row, one of each color, with fixed $t$ within that row. On changing $z$ by one the increment in $t$ is $\pm1$, including the step from the middle. Two consecutive axial positions differ by two, so injectivity rules out any inversion. Each such row map is also onto in the interior, since every site is on its prescribed minimum strip traversal and each middle uses exactly one arm of each kind. For the rows of HHH middles, this uses the distinct incident widths. Across a PP cut the unturned bonds likewise preserve order, by \eqref{local:D.5.1} of Appendix~\ref{detail:D.5}. The two positions of a turn are consecutive.
+
+Take a section through a unit, for example the middle row of its second type. No turn is possible within the unit. In order on each side of a unit cut, delete all positions paired by turns on that side. The remaining two lists correspond in order by the through bonds. Moreover \textbf{the number of deleted pairs in any gap between consecutive throughs is the same on both sides}. At the physical PP rows the bounding values of $t$ each change by at most one, so the two numbers of intervening sites differ by at most one. Both are even. The order bijections along the arms transfer this statement to the sections. This proof includes skew PP rows.
+
+The use of a list is local. A section at a given phase can contain occurrences with different absolute packet numbers. They all see the same test and unit numbers modulo the cycle. Indeed the types on the physical row agree, and the plus and minus arms of each occurrence are distinguished by length. A forward program step at a normal join follows the indicated channel, a backward step retraces its row sequence, and a turn reverses on the same side. In particular all three passes over an excursion occupy those same chronological rows. There is no choice of a new lift of time at a turn. Where a single long chain reappears in this description its different packet occurrences are kept distinct.
+
+\proofstep{4. Order of the three passes}
+
+At a section an excursion of length one occupies \textbf{three consecutive positions}. At its beginning the second and third are adjacent, at its end the first and second are adjacent. No turns intervene. The two neighbors of the second are therefore exactly the first and third. Collapse these three positions to one symbol for the strand. The order after collapse is the same whether retaining its first pass or its third.
+
+Consider first the sections of units 0 through 3 of one test. The only longer excursions are those of the nondonating outer strands, which persist throughout these four sections. Collapse all one-unit excursions at each section. The resulting ordered list persists through all three internal cuts. Each collapsed triple leaves exactly one through, as does a single in that role. Each long triple retains all three throughs separately. Thus for a long triple the second and third are consecutive in this reduced list at the beginning, and the first and second at the end. They are consecutive as a triple in the reduced list everywhere. Expanding the short triples cannot separate them because the expansion replaces a symbol elsewhere by three consecutive symbols. This proves actual contiguity. On units 4 and 5 the same argument applies with the long interval $[4,6)$.
+
+Consequently at every section each participating packet strand occupies one block of length one or three. \textbf{The order of these blocks persists.} At an interval boundary at which all triples are closing or opening, each block has a single through. The throughs preserve order. At an internal cut a continuing triple retains all its positions. This proves the same assertion throughout, including across test boundaries. It did not require any prior assumption about the distribution of the different kinds of strands among lanes.
+
+\textbf{Locality of the order argument.} We explain why the comparisons need no complete finite cross section with a prescribed boundary. Fix a center packet and follow its visits, starting from its reference middle. The reference of an occurrence always means an actual position in the word. A whole packet has at most $3q/2$ visits, each of length at most $2M+1$. A section used by this packet therefore has a point within $5qM$ of the reference. A neighboring block at a given section is found within six axial positions once contiguity holds.
+
+To verify contiguity at a particular site, first inspect its excursion if present. All the other passes are near it even before proving contiguity, since the full excursion uses at most $36(2M+1)$ letters. In the proof with the reduced list, transport two consecutive positions across at most three cuts, using the forward correspondence for passes 2 and 3 and the reverse correspondence for passes 1 and 2. At a given cut, to verify that adjacency is preserved, inspect the intervening throughs in the two section orders. A section-to-cut map and its inverse use at most a unit traversal each. The sites at the two ends move by at most $20(M+1)$ in $t$ on the way to a cut. Each intermediate site can be inspected by following its own excursion and its adjacent throughs, within a further $500M$ in all coordinates. The order proof uses the bijection of the remaining positions after the adjacent short pairs are deleted. No dependence on remote deletions arises, since a through between two image positions would have a through preimage between the corresponding positions. Transport in the opposite direction has the identical bound. A margin of $10^4 M$ per unit more than covers these operations.
+
+In particular one may first use these bounded checks to establish block contiguity throughout a neighborhood of the center packet and then transport the adjacent blocks through the packet. Every adjacent block continues by at least one through per cut. There are fewer than $q$ units in a packet. Including the margins of Appendix~\ref{detail:D.5}, adjacent tests and all checked excursions stays within $F$ of the reference. No inference follows an unbounded run of caps. In this interior the curves inspected belong to programmed pieces, since every such piece has a middle within $M+1$ steps and the exceptional end runs have been excluded.
+
+\proofstep{5. Recovering three comparisons}
+
+At cut 1 the \textbf{only} closing pairs come from donors, and the \textbf{only} opening pairs from borrowers. In a gap between throughs a closing pair belongs to one of the two bounding blocks, by contiguity. That block has a through and is a donor. Likewise an opening pair requires a bounding borrower. Since the two roles are disjoint, the equality of gap counts implies exactly one pair on each side of any nonempty gap and the donor and borrower are neighbors. Neither a donor nor a borrower can be used twice at that cut. Each pair has bounding throughs nearby, since every block has length at most three and contains at least one through. This is why the potential shift along an unbounded all-turn row in Appendix~\ref{detail:D.5} is harmless.
+
+Take a center packet. At each bit it borrows at one $A$ test and one $C$ test. It must therefore have an $AB$ and a $BC$ neighbor. By persistent order these are its same two neighbors for the entire packet. Every center has this property in the clean interior. A donor could a priori have centers on \textbf{both} sides. The following count addresses that issue.
+
+In one bit the center requires four donations. The two neighboring packets have just four donations between them. All four must go to this center. Hence the $A$ and $C$ bits agree with the center's, and the two $B$ tests require complementary donations, giving equal $B$ bits. Moreover two such center packets cannot share either neighboring outer packet, since each would require all its donations. The assignment is injective on all three kinds of packet occurrences. The identifications use actual throughs and turns of the fold, so inspecting overlapping patches in different coordinate frames cannot change the partner at a cut. One may read off the paired donor at a borrowing turn from the two throughs bounding that turn.
+
+We have proved a packet comparison with three coincident $w$-bit values at the correct phases. To make the vertices and absolute packet numbers coincide, the distance between the reference middles of compared packets is at most $2F$ by the same margins. The local code and the score analysis are used only after this geometric argument.
+
+\proofstep{Why two short excursions are used}
+
+Take $AB$ with bits $(1,0)$, $BC$ with $(0,1)$ and $AC$ with $(1,1)$. The same six slots as in the cubic decoder of Section~\ref{detail:C.6} now describe physical donations. Here $AB$ is on the left.
+\[
+\begin{array}{c|cccccc}
+\text{test}& A_0&A_1&B_0&B_1&C_0&C_1\\\hline
+\text{donor}& -&AB&AB&BC&-&BC
+\end{array}
+\]
+The two successive left donations illustrate the role of the last two units of each test. After the borrower's second excursion the donor receives the pair back. The remaining turns reset both outer orientations for the next test. Changing just the $B$ bit of $BC$ to 1 would leave $B_1$ without a donor, even though the total number of donations is unchanged.
+
+There is also a geometric obstruction to a shorter replacement. In an isolated ordered block let the left strand occupy positions 1 through 3 and a single receiver occupy position 4. Suppose the left strand donates a pair to the receiver and gets it back immediately after \textbf{one} unit excursion by that receiver. At the first cut the closing and opening pairs have to be 2,3, between the throughs in 1 and 4. During the excursion the returning pass lies between the two forward passes, so its closing pair is 3,4. But the left strand is now the through in position 1. For it to take back two positions while the receiver remains on its right, the pair must again be 2,3. A single excursion cannot do this. With the two excursions the middle turn is 3,4 and the final turn returns to 2,3 as required. This argument only rules out that specific one-excursion substitution.
+
+\section{Finite realization and end connections}\label{detail:D.7}\label{route:fcc.7}
+Use Appendix~\ref{detail:D.6}, with $N=qP$ labels counted with repetition across all $P$ packets. There are $10g$ strands counting the $7g$ idle ones. Fix their order before any packing is known. The first and last letters of each are P. From the final P of one to the initial P of the next require
+\[
+L=10^5(g+NM+100)
+\]
+steps, inserting $L-1$ additional P letters. Leave the extreme ends free. This is the complete binary input. Each strand has at most $3N/2$ visits, each of length at most $2M+1$. Thus $h=O(gNM)$, where $h$ counts H letters, and the total length including spacers is polynomial in $g,N,M$. Mark the first and last visits per strand as exceptional, with $O(gM)$ seeds in all. Off these letters a P of a long spacer has no mark, consistent with the hypotheses of Appendix~\ref{detail:D.3}. Additional complete visits may be marked at each end at the same cost.
+
+\textbf{Realization bound.} If $g-j$ edge-disjoint triangles can be packed, the word admits a fold of score $S$ satisfying
+\[
+4(U-S)\le C \big((j+\sqrt g) NM + g M\big) .           \tag{D.7.1}\label{local:D.7.1}
+\]
+Here $U$ is the word-dependent upper bound in Appendix~\ref{detail:D.1} and $C$ is absolute. The construction is deterministic given a packing.
+
+\proofstep{Finite part of the stack}
+
+Let $D=\lceil\sqrt g\rceil$. Take the rectangular grid of pairs $(u,v)$ with $0\le u<D$, $0\le v<7D$. Each run of seven consecutive $v$ at fixed $u$, starting at a multiple of seven, is one tile. Use $g$ of the $D^2$ tiles. In the template of Appendix~\ref{detail:D.4} with all widths repeated cyclically and $a_0=0$, at marker index $i$ use
+\[
+m=u+\lfloor i/2\rfloor,\qquad t=z+2v .
+\]
+This is the slab and lane of the HHH middle. A straight passage reaches $(m+1,i+2)$ as required. A visit includes the incoming half from the bottom PP through the middle and the outgoing half through the top PP. By Appendix~\ref{detail:D.4} the union over all $(u,v)$, even and odd marker indices in the infinite extension, is disjoint and covers exactly the needed sites.
+
+For the finite word take $i=0,\ldots,N-1$. Put seven forward idle strands at the odd indices in each used tile. At the even indices use one matched triangle in each of $g-j$ tiles, with the turns of Appendix~\ref{detail:D.6}. The lane index of the first, return and third passes within a triple is given by its sign. At a test boundary the exiting third pass connects to the entering first pass on the same lane. The same holds for the singleton throughs inside tests. At the first and last cuts take just the needed same-row turns and leave the single ends of the three strands free. Every even section of a filled tile uses each of the seven lanes once. No turn affects which sites are H or which edges are HP marks. In each of the other $j$ tiles leave the even visits empty. The $3j$ remaining graph strands will be folded separately.
+
+\proofstep{Exiting the two ends}
+
+Use integer coordinates
+\[
+X=z,\qquad Y=(s-z)/2,\qquad Z=(t-z)/2 .
+\]
+The unit directions are $(1,0,1),(1,1,0),(1,-1,0)$ in Cartesian coordinates. These are FCC steps and the difference of the first two is also a step.
+
+At a free start or finish in the stack, continue outward along the corresponding unused part of the infinite straight lane, now reading only P. These continuations follow unused visits with $i<0$ or $i\ge N$ respectively. There is only one exposed end per through lane at a given end. The unused straight visits are disjoint from all the finite visits regardless of their switches. Stop on the incoming side at $X=a_{-2}-1$ and on the outgoing side at $X=a_N+1$, including both sites of the corresponding ordinary row in the continuation. These planes lie strictly beyond all initial finite visits since the earliest incoming PP is at $a_{-1}$ and the latest outgoing PP at $a_N$. In the straight template $X$ is nondecreasing along the lane. The tips on either plane therefore have distinct $(Y,Z)$ and can continue by straight $X$ rays. The planes were chosen at ordinary rows so the two sites per traversal are exactly those in Appendix~\ref{detail:D.4}, with no PP switch there.
+
+Put $B=g+NM+100$. Throughout the stack and these short continuations $|X|,|Y|,|Z|<10B$. For example $|m|\le D+N+3$, $|f(z)-z|\le 2(N+4)$ and $Z=v$. Fold each unmatched strand straight in increasing $X$ from 0 on its own new line with $Y=20B+\ell$, $1\le\ell\le 3j$, $Z=0$. They have length below $5NM$. Extend their ends with P rays as well. Continue all rays to planes $X=\pm 30B$, omitting continuations at the two global free ends. These operations use fewer than $100B$ extra steps per tip, since a straight template traversal uses at most two sites per ordinary row and at most a constant number at a marker, and the first continuations travel at most four widths. The main and auxiliary lines are disjoint.
+
+\proofstep{Routing exactly the specified lengths}
+
+Rank the continuing tips separately on the two planes in decreasing $Y$, breaking ties arbitrarily, starting with rank 1. For each join go outward at each end by the rank in $X$ and then up in $Y$ to $40B$. At that level move in $Z$ to a new value $40B+\ell$ private to this join, with $1\le\ell<10g$. Go up again by an equal positive integer $d$ on both ends and connect the resulting tips by a straight segment parallel to $X$.
+
+At a rank plane the first rise cannot meet another outward ray of the same $Z$ continuing that far. Such a ray would have smaller $Y$. Other rises and the $Z$ segments are at distinct rank planes. The second rises are at private $Z$ and the long crossing segments are above $40B$ at their respective private $Z$. This proves disjointness also when the physical order of the strands has nothing to do with their prescribed order along the word.
+
+With $d=1$ fewer than $1000B$ total steps suffice for each join, including the extensions. Increasing $d$ adds two steps at a time. For the opposite parity use one more step than prescribed before shortening by one. At the outgoing corner of the right end replace the final $+Y$ and the initial $-X$ by their diagonal. It is an FCC step and only deletes a vertex. Thus the prescribed $L$ is attained in both parities.
+
+\proofstep{Counting the losses}
+
+The incidence losses of Appendix~\ref{detail:D.1} depend only on colors and HP marks in a one-step neighborhood. They are bounded by an absolute constant per site and vanish at all sites of the complete infinite stack. A site with positive loss must be an H or touch an H. Extra P's from exterior routing have the same color as vacant sites and introduce no marks.
+
+Here are details of the boundary estimate. In the infinite stack assign a visited site to its visit $(i,u,v)$. Its $z$ lies between $a_{i-1}$ and $a_{i+1}$ inclusive, $s$ differs from $10m+f(z)$ by at most six, and $Z=v$. Two visited sites within two steps have $|i-i'|\le3$ by the width lower bound, $|v-v'|\le2$, and $|m-m'|\le 3$ by the slope bound. Hence $|u-u'|\le5$. If an H is farther than these margins from every missing visit, its own neighborhood and the neighborhoods of its adjacent whites agree with the template in color and marks. In fact each HP mark is entirely inside a single visit. The auxiliary straight strands are far from the stack.
+
+The number of potentially affected lane pairs is $O(D+j)$ over the full length, counting the rectangular boundary, the $D^2-g\le 2D$ unused tiles, the $j$ missing triangles and bounded neighborhoods of all these. Near the two ends only $O(g)$ additional visits matter. Each visit uses $O(M)$ sites. Add the $O(jNM)$ letters on the auxiliary lines. Counting the H sites just listed and all their neighbors proves \eqref{local:D.7.1}. The estimate is independent of the length of the all-P joins.

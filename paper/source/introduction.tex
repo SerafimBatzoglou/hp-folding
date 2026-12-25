@@ -1,0 +1,82 @@
+How many contacts can five hydrophobic residues make in a chain of seven? In the word $\mathtt{HHPHPHH}$, two of the ten pairs are already neighbors along the chain. Of the other eight, five can meet on the triangular lattice and only three on the simple cubic lattice. Both lattices have six neighbors per site. What distinguishes them here is parity. Every cubic step changes checkerboard color, whereas three triangular steps can close a cycle.
+
+\section{The HP model and the main theorems}
+In the HP model~\cite{dill} a word $w=w_1\cdots w_n$ over $\{\HH,\PP\}$ specifies hydrophobic and polar residues. A \emph{fold} in a lattice graph $L$ is an injection $x:\{1,\ldots,n\}\to V(L)$ with $x_i\sim x_{i+1}$ for $1\le i<n$. Its \emph{contacts} are the pairs counted by
+\[
+ S_w(x)=\#\{(i,j):1\le i<j\le n,\ j-i>1,\ w_i=w_j=\HH,\ x_i\sim x_j\}.
+\]
+Write $\OPT_L(w)=\max_x S_w(x)$, suppressing $L$ when clear. The input is a single explicitly written word. Both ends are free. There are no prescribed contacts, obstacles or pins. Translating the first site to the origin leaves finitely many step lists, each of $O(n)$ bits. Distinctness and the score can be checked in polynomial time. The empty word has score zero.
+\input{lattices}
+
+\begin{theorem}[Approximation]\label{thm:positive}
+For each lattice a single deterministic polynomial-time algorithm returns a fold of score $S\ge\rho\OPT$ for every finite word. In the order of Table~\ref{tab:lattices} the guarantees are
+\[
+ \rho=\frac{69}{200},\qquad\frac23,\qquad\frac{199}{500},\qquad\frac34 .
+\]
+The same triangular algorithm also gives $7S\ge5\OPT-39$.
+\end{theorem}
+Theorems~\ref{sq:thm:main}, \ref{tr:thm:main}, \ref{cu:thm:main} and~\ref{fc:thm:main} prove the four assertions. The second triangular bound is stronger for $\OPT>117$ before rounding. All scores are integers, so lower bounds round up.
+
+A polynomial-time approximation scheme (PTAS) would guarantee $(1-\epsilon)\OPT$ in polynomial time for each fixed $0<\epsilon<1$. The class APX consists of NP optimization problems admitting a constant-factor polynomial-time approximation.
+
+\input{hardness/statements}
+
+\begin{table}[!htb]
+\centering\small\renewcommand{\arraystretch}{1.24}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccc@{}}
+\toprule
+Lattice & Earlier benchmark & Guaranteed $\rho$ & Excluded $1-\eta$ & Proofs\\\midrule
+Square & $1/3$ \cite{newman} & $69/200$ & $1-2\cdot10^{-12}$ & \ref{ch:sq}, \ref{sec:square}, \ref{app:sq}\\
+Triangular & $6/11$ \cite{conference} & $2/3$ & $1-10^{-11}$ & \ref{ch:tr}, \ref{sec:tri}, \ref{app:tri}\\
+Simple cubic & $0.37501$ \cite{NR} & $199/500$ & $1-10^{-22}$ & \ref{ch:cu}, \ref{sec:cu}, \ref{app:cu}\\
+FCC & $3/5$ \cite{conference} & $3/4$ & $1-10^{-87}$ & \ref{ch:fc}, \ref{sec:fcc}, \ref{app:fcc}\\
+\bottomrule
+\end{tabular*}
+\caption{Our guarantees hold for every word. The bounds in~\cite{conference} require sufficiently many H letters. The cubic bound in~\cite{NR} allows a constant additive loss. Exclusion assumes $\mathrm P\ne\mathrm{NP}$. The links give the algorithm, reduction and geometric proof. Chapter~\ref{sec:numbers} derives the gaps.}\label{tab:main}
+\end{table}
+
+\section{One word on four lattices}
+\begin{proposition}\label{prop:seven}
+For $\HH\HH\PP\HH\PP\HH\HH$ the four optima are $2,5,3,6$ in the order of Table~\ref{tab:lattices}.
+\end{proposition}
+\begin{proof}
+Here are coordinates for the drawings. Read each row from left to right, using $\bar 1=-1$ and $\bar 2=-2$.
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}
+\toprule
+ & $\HH_1$ & $\HH_2$ & $\PP_3$ & $\HH_4$ & $\PP_5$ & $\HH_6$ & $\HH_7$\\\midrule
+Square & $(0,0)$ & $(1,0)$ & $(2,0)$ & $(2,1)$ & $(2,2)$ & $(1,2)$ & $(1,1)$\\
+Triangular & $(0,0)$ & $(\bar1,\bar1)$ & $(\bar2,\bar2)$ & $(\bar2,\bar1)$ & $(\bar2,0)$ & $(\bar1,0)$ & $(0,1)$\\
+Cubic & $(0,0,0)$ & $(1,0,0)$ & $(1,1,0)$ & $(0,1,0)$ & $(0,1,1)$ & $(0,0,1)$ & $(1,0,1)$\\
+FCC & $(0,0,0)$ & $(\bar1,\bar1,0)$ & $(\bar1,\bar2,\bar1)$ & $(0,\bar2,0)$ & $(1,\bar2,1)$ & $(0,\bar1,1)$ & $(1,\bar1,0)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Direct subtraction gives the indicated contacts. On either bipartite grid all six possible H adjacencies join $\{1,7\}$ to $\{2,4,6\}$. Two are backbone bonds. Sites 1 and 7 have at most two common neighbors, so at most three contacts can score.
+
+Three contacts require five of the six adjacencies, so two of $2,4,6$ must neighbor both ends. On the square grid the ends would be opposite corners of a unit square and the two common neighbors its other corners. These neighbors cannot be $2,4$ or $4,6$, since the intervening P would need a third common neighbor of those corners. Thus they are $2,6$. By reversal assume 4 touches 1. Of the two neighbors of 1 still free for 4, each is opposite either 2 or 6 across 1. The P between that site and 4 would have to occupy 1, a contradiction.
+
+On the triangular lattice sort the numbers of distinct values of $x,y,x-y$ as $a\le b\le c$. Any two projections determine a site, so $ab\ge5$ and $a+b+c\ge8$. Along each direction a line with $s>0$ sites supplies at most $s-1$ edges. The five sites therefore span at most $15-8=7$ edges. In FCC at least nine edges would give a triangle with two common neighbors. Indeed, take the three vertices outside the missing pair, choosing any pair if none is missing. But each triangle lies in just one tetrahedron. Normalize one edge to $0,(1,1,0)$. Its four common neighbors $(1,0,\pm1),(0,1,\pm1)$ form two disjoint edges, pairing equal signs. Choosing the third vertex forces the fourth. Thus there are at most eight edges. Subtract the two backbone bonds in each case.
+\end{proof}
+
+\paragraph{The effect of changing the order.}
+On the cubic grid rearrange the letters to $\mathtt{HPHHHPH}$. There are still three H runs and two HH bonds. Now 4 is the only even H index. It can score only with 1 and 7 since 3 and 5 are its chain neighbors. Both contacts occur in a coordinate plane,
+\[
+ (1,0),\ (1,1),\ (0,1),\ (0,0),\ (0,-1),\ (-1,-1),\ (-1,0).
+\]
+The same number of nonconsecutive H pairs now gives an optimum of two instead of three.
+
+\section{Approximation algorithms and APX-hardness reductions}
+An algorithm needs one good fold. A reduction must interpret every sufficiently good fold, even one of an unforeseen shape. Both tasks begin by asking which contacts the backbone makes impossible. A useful bound records \emph{where} contacts are lost. For example, a P forced to touch two H sites occupies space on their boundary. Counting these sites limits the score. Near the limit, few sites can deviate from the local pattern. The remaining sites carry information.
+
+\paragraph{Building a fold.}
+Chapter~\ref{ch:common} develops the counting, routing and averaging arguments. Chapters~\ref{ch:sq}--\ref{ch:fc} can then be read independently. On the square lattice we match intervals of two arms and exploit the order of the unused letters. On the triangular lattice we keep a finite record of the occupied sites that can affect the next choice. In the cubic case two constructions exploit complementary spacings between hydrophobic letters. On FCC we price runs of polar gaps, compare several layered folds, and turn the comparison into one uniform algorithm. The accompanying offline viewers show the walks of Figures~\ref{cu:fig:folds} and~\ref{fc:fig:walks} from any angle. The polynomial running times are worst-case existence bounds. Some of the fixed constants are very large.
+
+\paragraph{Reading a fold.}
+Chapter~\ref{ch:hard} begins with the common reduction from an arbitrary problem in APX. It explains why a gap in optimum values alone would be insufficient for the solution map. Sections~\ref{sec:planar}--\ref{sec:fcc} give the four geometric arguments, with complete constructions and loss estimates in Appendices~\ref{app:sq}--\ref{app:fcc}. Chapter~\ref{sec:numbers} derives a concrete gap for each lattice. Appendix~\ref{sec:record} separates the mathematical arguments, finite calculations and formal theorems.
+
+\paragraph{Earlier results.}
+Hart and Istrail~\cite{hart} established constant guarantees on the square and cubic lattices. Agarwala et al.~\cite{conference,agarwala} introduced local rules on triangular lattices in two and three dimensions. See also the survey of Istrail and Lam~\cite{survey}. The threshold problem is NP-complete on the cubic and square grids~\cite{berger,crescenzi}. A companion paper proves the corresponding triangular and FCC results~\cite{hexagon}. Those reductions recognize special shapes at equality. Here a positive fraction of the contacts can be lost.
+
+Nayak, Sinclair and Zwick~\cite{nsz} proved approximation hardness by randomized reductions for related folding problems over a larger fixed alphabet. Their spatial codes address the possibility that the embedding is chosen after the codewords are known. In HP folding every profitable pair has the same type. In space we use geometry to compare binary messages, recovering even the locations of the symbols from the fold.

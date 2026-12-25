@@ -1,0 +1,195 @@
+\section{Reading both ends of a gap list}\label{fc:sec:profile}
+
+A rate always counts per hydrophobic residue, even for a statistic
+defined on entire runs. A bound $B$ furnished by a construction means
+$Q\ge B$. We may take a maximum over these bounds, or a convex combination,
+because the same optimum $V_s$ dominates every constructed bridge.
+
+\subsection{Matching long gaps to zeros}
+Replace each gap by $0,1,2$ according as its length is zero, one or
+at least two. An adjacent $02$ or $20$ is eligible for matching.
+On each maximal alternating path of zeros and twos match the first
+two positions, the next two, and so on. Make this scan from both
+directions in the ambient word. Each scan is maximum on each path.
+A matched zero will supply a place for a long polar detour. The word
+$202$ illustrates the importance of retaining both scans. The unused
+long is on the right in one scan and on the left in the other.
+A count of unused positions alone loses the information about its
+neighbors.
+
+For each position record both arrows toward its partners, measured
+in the original order, using $-$ for no partner. For either kind
+$0,2$, the ordered pair of arrows belongs to
+\[
+  (\leftarrow,\leftarrow),\ (\leftarrow,\rightarrow),\
+  (-,\leftarrow),\ (-,-),\
+  (\rightarrow,\leftarrow),\ (\rightarrow,-),\ (\rightarrow,\rightarrow).
+\]
+Indeed, a forward arrow pointing left implies that the position
+was also matched in the backward scan, possibly to its right.
+The reflected assertion holds for the other scan. Number these symbols
+$0$ through $6$ for a zero and $8$ through $14$ for a two, with symbol
+$7$ for an unpaired one. Consecutive symbols obey three rules.
+\begin{enumerate}
+\item In each scan a right arrow at the first site is equivalent
+to a left arrow at the second.
+\item Every such pair uses an eligible edge.
+\item On every eligible edge the left site is used in the forward
+scan and the right site in the backward scan.
+\end{enumerate}
+These give 43 transitions. On each transition $i\to j$ one checks
+\[
+ \ind{i\text{ a forward matched long}}-
+ \ind{i\text{ a backward matched long}}=\phi(j)-\phi(i),
+ \qquad \phi=\mathbf 1_{\{1,10,12\}} .
+\]
+Thus on any interval the two counts differ by at most one.
+Write $v$ for their common limiting rate and $x=L-v$ for the rate
+of unmatched longs. Matched zeros have rate $v$ too, by charging each
+matched edge to its endpoints and ignoring at most two cut edges.
+In a single scan let $M$ denote the event that a gap is positive or
+a matched zero. Its rate is $\mu=G+v$. We use the constraints
+\begin{equation}\label{fc:eq:range}
+ x,v\ge0,\quad x+v\le G,\quad x+R\le G,\quad G+R\le1,\quad
+ v\le2R,\quad G+v\le1.
+\end{equation}
+Indeed a forward unmatched long cannot be followed by zero. There
+are $R$ positive ends per H. Each zero run uses at least one zero
+and can furnish at most two matches, one at either end.
+
+\subsection{The common circulation}
+In the binary word of \emph{positive} gaps introduce the following
+rates, counting overlapping occurrences. All displayed binary patterns
+use this convention unless specified otherwise.
+\[
+\begin{array}{c|ccccccccc}
+ \text{rate}&G&R&T&W&Y&D&d& Z&K\\ \hline
+ \text{pattern}&1&01&111&1111&101&1001&0001&11011&11110
+\end{array}
+\]
+Here $Y,D,d$ count completed zero runs of lengths one, two and at least
+three, so $Y+D+d=R$. In the sequence of nonempty zero runs let $F$
+count transitions from length at least two to length one. Then
+$F\le\min(Y,R-Y)$. Put
+\[
+       a=2R+T-G,\quad b=G-R-2T+W,\quad c=T-W .
+\]
+These count positive runs of lengths one, two and at least three.
+For instance a positive run of length $j$ contributes $(j-2)_+$
+triples and $(j-3)_+$ quadruples. Truncating the two boundary runs
+changes the identities by only $O(1)$.
+
+Use each allowed seven-symbol string as an arc from its six-symbol
+prefix to its six-symbol suffix. Attach one bit of memory to the
+vertex, indicating whether the most recent completed zero run was
+longer than one. On reading a positive start, set the bit according
+to whether the last two preceding gaps were both zero. Otherwise
+keep the bit. Read $F$ at a singleton completion with incoming bit
+one. The limiting arc frequencies $p_e$ satisfy
+\begin{equation}\label{fc:eq:flow}
+       p_e\ge0,\qquad \sum_e p_e=1,\qquad
+       \sum_e p_e\big(f(\mathrm{head}\ e)-f(\mathrm{tail}\ e)\big)=0
+\end{equation}
+for every vertex function $f$. The last sum telescopes before taking
+limits. Each of the rates above is linear in this \emph{same}
+circulation. Reversing a window reverses its symbols, exchanges the
+scans and interchanges left and right arrows.
+
+\subsection{The inequalities to be proved}\label{fc:sec:list}
+Table~\ref{fc:tab:short} gives the first group of bounds, retaining the
+indices of the formal data. For the other group use
+\begin{equation}\label{fc:eq:returnline}
+  B(p,\alpha,\rho,\nu,\beta,\eta)=
+  \frac{p-\alpha(G+R)+\rho R-\nu(R-Y)+\beta F-\eta d}{100000}.
+\end{equation}
+The rows of Table~\ref{fc:tab:long} specify its coefficients. Denote
+the bounds by $A_i$ and use $\star$ for the last row. The auxiliary
+expression
+\begin{equation}\label{fc:eq:32}
+ A_{32}=\tfrac34\big(5-G/2-3(R+L)/4\big)+\tfrac{14}{5}(.051-x)
+\end{equation}
+will only split the final comparison into cases. We never require
+$Q\ge A_{32}$.
+
+\begin{table}[ht]
+\centering
+\caption{Fourteen lower bounds on $Q$. Each row gives a numerator
+and its divisor.}\label{fc:tab:short}
+\begin{tabular}{r l r l}
+\toprule
+$i$&Numerator&Divisor&Construction\\\midrule
+1&$744-138G-145R$&200&strip\\
+2&$720-75G-112R$&200&strip\\
+3&$742-1570G+1340R+1530T$&200&strip\\
+4&$543(1-G-R)+828R-15(R-Y)-208F$&128&skew rows\\
+5&$720-75G-300(R-c)$&200&strip\\
+6&$714-72G-112R+10T+75Z$&200&strip\\
+7&$720-45G-280a-320b-405c$&200&strip\\
+19&$720-45G-238R-167K$&200&strip\\
+20&$720-75G-515a-72b-16c$&200&strip\\
+33&$35+12G-9x$&12&layers\\
+34&$149+50G-60x$&50&layers\\
+35&$205+9G-157R$&60&strip\\
+36&$49+6G-37R+28Y+19D$&15&strip\\
+37&$311+41G-216R+161Y+106D$&96&strip\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{The remaining 23 lower bounds on $Q$, in the units
+of~\eqref{fc:eq:returnline}.}\label{fc:tab:long}
+\begin{tabular}{r rrrrrr}
+\toprule $i$&$p$&$\alpha$&$\rho$&$\nu$&$\beta$&$\eta$\\\midrule
+$8$ & $443850$ & $413500$ & $200000$ & $0$ & $0$ & $0$\\
+$9$ & $454319$ & $408300$ & $-32500$ & $0$ & $0$ & $0$\\
+$10$ & $453677$ & $408500$ & $-18750$ & $0$ & $0$ & $0$\\
+$11$ & $445770$ & $413500$ & $162000$ & $0$ & $0$ & $0$\\
+$12$ & $464303$ & $410460$ & $-7150$ & $800000$ & $11590$ & $0$\\
+$13$ & $461291$ & $409840$ & $-13230$ & $540000$ & $29180$ & $0$\\
+$14$ & $456404$ & $410470$ & $-27970$ & $94190$ & $72230$ & $0$\\
+$15$ & $455045$ & $409010$ & $-33520$ & $28480$ & $84910$ & $0$\\
+$16$ & $454289$ & $407880$ & $-34470$ & $0$ & $83750$ & $0$\\
+$17$ & $454279$ & $407820$ & $-34570$ & $0$ & $83940$ & $0$\\
+$18$ & $456718$ & $410680$ & $-25580$ & $118960$ & $69930$ & $0$\\
+$21$ & $463553$ & $404480$ & $-8280$ & $336590$ & $13220$ & $534320$\\
+$22$ & $460402$ & $408210$ & $-16330$ & $226420$ & $34410$ & $274020$\\
+$23$ & $464283$ & $398890$ & $-6040$ & $363120$ & $6300$ & $729270$\\
+$24$ & $466081$ & $384940$ & $-4650$ & $375510$ & $0$ & $1406860$\\
+$25$ & $465820$ & $375000$ & $-5210$ & $364440$ & $0$ & $1800000$\\
+$26$ & $453687$ & $412310$ & $-34230$ & $-19900$ & $81770$ & $-141300$\\
+$27$ & $453019$ & $412260$ & $-29360$ & $-18220$ & $62910$ & $-188070$\\
+$28$ & $464126$ & $404190$ & $-6830$ & $354680$ & $10350$ & $578720$\\
+$29$ & $465356$ & $399990$ & $-3750$ & $392390$ & $0$ & $779200$\\
+$30$ & $456380$ & $403110$ & $79360$ & $225990$ & $0$ & $508020$\\
+$31$ & $443712$ & $413130$ & $158750$ & $-72620$ & $0$ & $-76830$\\
+$\star$ & $443707$ & $414674$ & $207191$ & $0$ & $0$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In addition we obtain a nonlinear bound $\mathcal S(p)$ by counting
+contacts in a two-sided sheet. The following two propositions assemble
+the rest of the proof.
+
+\begin{prop}[Constructions]\label{fc:prop:physical}
+For the limit of Section~\ref{fc:sec:limit},
+\[
+ Q\ \ge\ \max\big\{\, A_i\ (i\in\mathcal I),\
+          \tfrac72+G-9x(G+v),\ \mathcal S(p)\,\big\},
+ \qquad \mathcal I=(\{1,\ldots,37\}\setminus\{32\})\cup\{\star\}.
+\]
+\end{prop}
+\pagebreak
+\begin{prop}[Comparison]\label{fc:prop:comparison}
+On the circulation of such a limit, if every $A_i$, $i\in\mathcal I$,
+and $\tfrac72+G-9x(G+v)$ are strictly below $A$, then
+$\mathcal S(p)\ge A$.
+\end{prop}
+Together they contradict~\eqref{fc:eq:strict}. The two propositions
+separate a question about placing residues in space from a question
+about functions of a finite circulation.
+
+\guide{\src{Coupled}, \src{ScanPrices}, \src{History}, \src{GroupCounts},
+\src{CoreBand}, \src{LowMatch}, \src{CompactGoal}.}

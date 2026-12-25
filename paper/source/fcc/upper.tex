@@ -1,0 +1,190 @@
+\section{The price of a polar gap}\label{fc:sec:upper}
+
+Delete the terminal polar tails of a competing fold. No contact is lost.
+Color the sites occupied by $\HH$ black and all other sites white,
+including unoccupied sites. Write $\delta$ for the number of
+black--white edges of the lattice. The black sites span $6h-\delta/2$
+edges, of which $h-1-g$ are covalent. Thus
+\begin{equation}\label{fc:eq:boundary}
+              \sco=5h+1+g-\delta/2.
+\end{equation}
+An upper bound on contacts amounts to a lower bound on the boundary.
+
+\subsection{Six incidences and a local loss}
+
+Use the crowns and site losses of Lemma~\ref{lem:crown}, marking the two backbone edges at the ends of each nonempty gap. In the trimmed word the $2g$ marks give $g-r$ doubly marked black sites and $g-\ell$ doubly marked white sites. With $D_*$ denoting total loss, equations~\eqref{eq:lossall} and~\eqref{eq:commonprice} give
+\begin{equation}\label{fc:eq:loss}
+ D_*=\sum_x d_x=2\delta-6g-3(r+\ell),\qquad
+ \sco=5h+1-\tfrac12g-\tfrac34(r+\ell)-\tfrac14D_* .
+\end{equation}
+Ignoring $D_*$ already costs more for a long gap than for a single
+polar residue. The following small further improvement is needed in
+the final comparison.
+
+\begin{lemma}\label{fc:lem:signed}
+For every core fold, $57\ell\le1469D_*+69r+12g$.
+\end{lemma}
+
+We prove the lemma in two steps. We first convert a count along
+lattice lines to a sum of local functions, then verify an inequality
+for those functions.
+
+\subsection{Following an ordered triangle}
+
+Use Cartesian coordinates in this section. Order the three directions
+of a triangle of the link as $\tau=(p,q,r')$. There are $48$ orders,
+obtained by permuting
+\[
+   (\epsilon_1,\epsilon_2,0),\quad(\epsilon_1,0,\epsilon_3),\quad
+   (0,\epsilon_2,\epsilon_3),\qquad \epsilon_i\in\{-1,1\}.
+\]
+A flag $(x,\tau)$ is \emph{kept} if $x$ is black and $O_x$ is one of
+$\{p,q,r'\},C(p),C(q),C(r')$. Call it a start for $C(p)$ and a finish
+for $C(q)$, meaning that a start has $O_x=C(p)$ and a finish has
+$O_x=C(q)$. The forward direction is $d=q-p$. A start has a white
+predecessor and a finish has a white successor. In each of the other
+three cases for a kept flag the successor is black. These facts follow
+by substituting the three displayed vectors. Interchanging $p,q$ gives a bijection
+between starts and finishes when all orders are counted.
+
+Here are the two local tests we need. For a proposed preceding
+opposite set $U$ and step $e$, let
+\[
+ I(O,e,U)\iff -e\notin O,\quad e\notin U,\quad
+       (u\in O\iff e+u\in U)\quad
+       \text{for every }u,e+u\in\dir .
+\]
+This tests the colors visible from both ends of a black--black step.
+At a black site count the following ordered triangles, separately.
+\begin{itemize}
+\item $K$ counts kept flags and $A$ counts starts.
+\item $N$ counts triangles which are not kept here but for which
+$I(O,d,U)$ holds for at least one of the four kept sets $U$.
+\item $J$ counts a triangle once if either
+\[
+  O\ne C(p),\ I(O,q-r',C(p))\quad\text{or}\quad
+  O\ne C(q),\ I(O,p-r',C(q)).
+\]
+We call this a stop record.
+\end{itemize}
+
+\begin{lemma}[Line count]\label{fc:lem:line}
+Summing over black sites gives
+\[
+                   11\sum A\le\sum(K+9N+45J).
+\]
+\end{lemma}
+\begin{proof}
+For each fixed triangle the kept flags split into finite intervals
+under translation by $d$. Each start is an initial point and each
+finish is an end. Over all orders let $b$ count the ends that are
+not finishes. The bijection between starts and finishes shows that
+there are also $b$ initial points that are not starts. The successor
+of each ordinary end is black and passes the $N$ test. Translation
+is injective on flags, so $b\le\sum N$.
+
+From each start retain up to eleven successive flags on its interval,
+including the start. Their total number is at most $\sum K-b$.
+Ending early at an ordinary end costs at most ten missing visits
+per end. Consider instead a start at $x$ and a finish at $y=x+i(q-p)$
+on the same interval, $1\le i<10$ (Figure~\ref{fc:fig:trails}). The trails from $x$ in direction
+$q-r'$ and from $y$ in direction $p-r'$ would meet after $i$ steps.
+Their starting crowns are distinct. Thus at least one trail first
+loses its crown at step $t+1$, for some $0\le t<i$. That site $w$
+is black since neither trail direction belongs to its corresponding
+crown. Its incoming colors pass the stop test.
+
+The pair consisting of $t$ and $(w,\tau)$ determines the flag at
+$w-(t+1)(q-r')$. This is either the start $x$ or the point
+$y-(t+1)(q-p)$ on the same interval. In particular it determines
+the interval, even if both stop tests held. Each such pair can pay
+only once, and it pays $10-i\le9-t$. The total per record is at
+most $\sum_{t=0}^9(9-t)=45$. Adding the three bounds gives the
+result.
+\end{proof}
+
+\input{fcc/trails}
+\subsection{A finite inequality on stars and tetrahedra}
+
+Put $m_x=\ind{M_x\ne\varnothing}$ and, at black sites, define
+\[
+      L_x=19|O_x|-63m_x-11A_x+K_x+9N_x+45J_x .
+\]
+Set $L_x=0$ at white sites. We give the complete small certificate
+for the next step in Section~\ref{fc:app:fees}. It illustrates the
+form of the larger computer-assisted arguments later in this chapter.
+
+\begin{checklem}[Corner prices]\label{fc:cert:star}
+For every marked configuration as above, $4\sum_x L_x\le2976D_*$.
+\end{checklem}
+
+\begin{proof}
+A site belongs to eight unit tetrahedra, one per triangle of its link.
+For a tetrahedron $T=\{x,y,a,b\}$ the companion along $xy$ is
+$\{x,y,x+y-a,x+y-b\}$. Its two new vertices are exactly the other
+two common neighbors of $x,y$. Give white and black the bits $0,1$
+respectively, and write $m_{xy}$ for the mark bit of an edge.
+Use three tables $B,C_0,E$ with unlisted entries zero. The following
+instructions specify all keys, sorting records lexicographically
+before concatenation.
+\begin{enumerate}
+\item At $x$ in $T$, the $C_0$ key consists of the color of $x$
+and three sorted pairs, one per other vertex $y$. The pair is the
+color of $y$ plus $2m_{xy}$, followed by the number of black vertices
+among the two new vertices of the companion along $xy$.
+\item A tetrahedron is balanced if it has two vertices of each color.
+On a balanced tetrahedron take the $B$ key at $x$ to be its color,
+the bit $\ind{d_x>0}$, then the two sorted triples for the incident
+mixed edges $xy$. A triple gives the number of new companion vertices
+of color opposite to $x$, the mark bit $m_{xy}$, and the number of
+marks from $x$ to those two vertices. Set $B=0$ off balanced cells.
+\item For an unmarked mixed edge with both cells balanced, at each
+end record $\ind{d_x>0}$ and the two mark bits of the other mixed
+edge there, first in the present cell and then in the companion.
+Read $E$ on the black record followed by the white one. Subtract
+the value with the two cells interchanged to give a transfer
+$e(T,xy)$. In all other cases the transfer is zero.
+\end{enumerate}
+The sign convention makes the transfers cancel in pairs. The two tetrahedra at an edge read the same two records in reverse order. A local deficit in one cell can therefore be paid for by a surplus in its companion without changing the total.
+
+Three finite tests on the table entries give
+\begin{align}
+ &\sum_{x\in T}C_0(T,x)\ge0,\qquad
+   \sum_{x\in T}B(T,x)\ge\sum_{xy\subset T}e(T,xy),\label{fc:eq:cells}\\
+ &4L_x+\sum_{T\ni x}\big(B(T,x)+C_0(T,x)\big)\le2976d_x.\label{fc:eq:stars}
+\end{align}
+For clarity, here are exhaustive loop bounds for reproducing the
+tests. In the first, vary the four colors, all subsets of mixed edges of degree at most two
+as marks and each of six companion black counts through $0,1,2$.
+In the second, fix the two black corners. Give the four mixed edges
+each a count at the black end and a mark bit. At the white end use
+the complementary count in two and the same bit. For each corner
+retain every possible ordered pair of incident triples with these
+data and its loss bit, from the star enumeration below. Take their
+Cartesian product. When the first count is one, the last field of a
+triple is exactly the other mark bit in the balanced companion.
+Thus all terms of~\eqref{fc:eq:cells} are specified.
+For~\eqref{fc:eq:stars}, vary the central color and all subsets
+$O\subseteq\dir$, $M\subseteq O$ with $|M|\le2$. Compute each
+companion using the two remaining common neighbors in this star.
+There are $4096+12\cdot2048+66\cdot1024=96256$ cases per color.
+The tests use only integer sums and comparisons.
+
+The transfers cancel in pairs across each edge. Monochromatic cells
+have zero corner sums by the tables, and only finitely many cells
+meet black. Summing~\eqref{fc:eq:cells} and~\eqref{fc:eq:stars} proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{fc:lem:signed} and Proposition~\ref{fc:prop:price}]
+A run of $j$ positive gaps touches $j+1$ black sites and distinct
+runs touch disjoint sets. Thus $\sum_{\rm black}m_x=g+r$.
+Lemma~\ref{fc:lem:line} and Certificate~\ref{fc:cert:star} imply
+$19\delta\le63(g+r)+744D_*$. Substitute $2\delta=D_*+6g+3(r+\ell)$
+to get $57\ell\le1469D_*+69r+12g$. Using this in~\eqref{fc:eq:loss}
+and multiplying by $4\cdot1469=5876$ gives~\eqref{fc:eq:price}.
+\end{proof}
+
+\guide{\src{Charged}, \src{Trio}, \src{Collision}, \src{UpperPrice},
+\src{CTest}, \src{BTest}, \src{Cancel}, \src{StarTest}, \src{Halo}.
+The compact table and equivalent packed kernel checks are described in
+\filelink{K11.md}{the certificate notes}.}

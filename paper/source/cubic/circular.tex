@@ -1,0 +1,162 @@
+\pagebreak
+\section{The circular fold}\label{cu:sec:circular}
+The first construction decided where to split the word by comparing
+marker counts. We now modify the two parity lists independently, even
+allowing different numbers of markers. Moving a window of just the
+right length then gives equal counts at \emph{every} cut. This makes
+a signed average possible.
+
+\subsection{The two interval words}
+In the original linear order take as centers the \(k\) retained
+times of one parity. The \(k-1\) intervals between consecutive
+centers form a row. One may also read the row in reverse, measuring
+time in that direction. An interval with no intervening retained
+letter is called empty and has code 0 for length two, 10 otherwise.
+In a nonempty interval all intervening retained letters have the
+opposite parity. Give the entry and exit bits value one if the
+first and last steps between successive retained times in the
+interval have length one. The code is
+\begin{equation}\label{cu:eq:code}
+\begin{array}{c|rrrr}
+ \text{number inside}\ \backslash\ \text{entry, exit}&00&01&10&11\\ \hline
+ 1&2&6&4&1\\
+ 2&3&7&5&8\\
+ \ge3&13&17&15&18
+\end{array}
+\end{equation}
+Codes 0 and 1 are precisely the intervals of length two. The others
+have even length at least four. Reversal exchanges the two bits.
+For example, for the word \(\HH\PP\PP\HH\HH\HH\) the even row consists of
+one interval of code 6. Its reverse has code 4. The elementary path
+\(\bar Z Y Z X\) earns a contact between times 0 and 3.
+
+\paragraph{Offers and edits.}
+The catalogue in \cref{cu:app:catalogue} gives four prices per pattern,
+one for each combination of a small or large table and a low or high
+sign. The names refer to the multiplier ranges in \cref{cu:sec:compare}.
+For each of the four choices in each direction, partition the row into
+blocks maximizing the total price. A block may be ordinary at price zero.
+For the suffix beginning at \(i\) compute
+\[
+ D(i)=\max_{j>i}\{D(j)+
+       \max(\{0\}\cup\{\text{price of a rule fitting }[i,j)\})\},
+                 \qquad D(k-1)=0.
+\]
+Store the maximizing partition by predecessor pointers. Each parity
+therefore has eight candidate rows. A test for a pattern extending
+up to the next short interval takes at most a linear scan.
+
+A block of \(w\) intervals owns the first \(w\) of its \(w+1\)
+markers. Keep its start, delete the listed internal markers, and
+assign the indicated contacts to the surviving anchors. If requested
+and the last interval is long, insert a dummy two steps after its
+start in reading time. There are at least two steps left. The final
+endpoint of the row survives with zero credit. Write \(r,u,B\) for
+deletions, insertions and total bonus contacts in a block. Define
+\[
+                \Delta=r-u,\qquad G=B-3(r+u)/2 .
+\]
+For instance, rule 100 deletes offset 1 and credits four contacts
+at offset 0. A long final interval requires one insertion.
+It gives \((G,\Delta)=(1,0)\) in that case and \((5/2,1)\) otherwise. \Cref{cu:fig:folds} shows rule 101 on a short word.
+We also use \(G,\Delta\) for sums over a row. Its size is
+\(p=k-\Delta>0\). A slot with bonus \(b\) and dummy bit \(e\) gets
+weight \(3/2+b-3e\). Thus the full row has weight
+\begin{equation}\label{cu:eq:gain}
+                \tfrac32 p+B-3u=\tfrac32 k+G .
+\end{equation}
+The deduction for an insertion is necessary because a dummy can
+invalidate one edge in each of the three matchings.
+
+\subsection{A cut with equal populations}
+Restore both directions to increasing original time and merge any
+two edited rows. Their times cannot tie because the parities differ.
+Let their sizes be \(p,q\), with the even row first. From a cyclic
+window of \(q\) consecutive slots take the even slots inside and the
+odd slots outside. If the window contains \(b\) odd slots, each
+selected count is \(a=q-b\).
+
+This is the cut of Lemma~\ref{lem:cuts}. In the square construction we needed each matched pair. Here the edits have already assigned signed weights to individual slots.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.82cm,y=.75cm,thick,>=Latex]
+\fill[sea!9,rounded corners=4pt] (1.52,-.48) rectangle (6.48,.59);
+\draw[ink!50] (0,0)--(11,0);
+\foreach \i in {0,2,3,5,7,8,10} \draw[sea,fill=white] (\i,0) circle(3.4pt);
+\foreach \i in {1,4,6,9,11} \draw[clay,fill=white] (\i-.14,-.14) rectangle (\i+.14,.14);
+\foreach \i in {2,3,5} \fill[sea] (\i,0) circle(3.4pt);
+\foreach \i in {1,9,11} \fill[clay] (\i-.14,-.14) rectangle (\i+.14,.14);
+\draw[decorate,decoration={brace,amplitude=4pt},sea] (1.55,.74)--(6.45,.74)
+node[midway,above=5pt,font=\small] {window of \(q=5\)};
+\draw[->,thin,clay] (9,-.7)--(11,-.7)--(11.55,-.7)
+   --(11.55,-1.25)--(-.6,-1.25)--(-.6,-.7)--(1,-.7);
+\node[font=\small,clay] at (5.5,-1.78) {complement in cyclic order};
+\end{tikzpicture}
+\caption{A cut with \(p=7\), \(q=5\). The selected markers are filled.
+The window contributes three even markers and its complement three odd
+ones. The equality holds regardless of order or individual weights.}
+\label{cu:fig:cut}
+\end{figure}
+\input{cubic/fold-plate}
+
+By Lemma~\ref{lem:cuts} and \eqref{cu:eq:gain} the average selected weight is
+\begin{equation}\label{cu:eq:average}
+          \frac32 k+\frac{qG_0+pG_1}{p+q}.
+\end{equation}
+This averaging identity holds even for negative individual weights.
+
+\begin{lemma}\label[lemma]{cu:lem:cut}
+The circular algorithm obtains score \(C\) such that for each of
+the 64 pairs of rows,
+\[
+            C+232\ \ge\ \frac32 k+\frac{qG_0+pG_1}{p+q}.
+\]
+\end{lemma}
+\begin{proof}
+Consider one cut. Its selected weight is \(3a+B-3D\), with selected
+bonus \(B\) and dummy count \(D\). If \(a<5\), this is at most
+\(21a\le84\) since every bonus is at most nine. Otherwise put
+\(n=\floor{(a-3)/2}\). On each selected arm take the first and
+last \(n\) slots in cyclic order for the two tracks. The gap between
+them is at least four ranks, giving a turn of length at least eight.
+One arm precedes the other, with positive odd connecting gaps.
+
+On each track retain bonuses only at indices \(1,\ldots,n-4\)
+in its pricing direction. Write \(B_*\) for their sum and \(D_*\)
+for the dummies among the \(4n\) drawn centers. We claim a score of
+at least
+\begin{equation}\label{cu:eq:draw}
+                         6n-4-3D_*+B_* .
+\end{equation}
+To see this, work first on an individual track in its pricing
+direction. Split the intervals at changes of owner, giving each
+block both endpoint centers. A block of \(w\) remaining intervals
+is drawn from \((0,0,0)\) to \((w,w,0)\), hitting all its centers
+on time, and paying at least the required sum on bonuses
+inside that block. Before the final endpoint require
+\begin{equation}\label{cu:eq:slab}
+              x\le y,\quad z\le0,\quad 0\le x+y<2w .
+\end{equation}
+At the track end allow equality \(x+y=2w\).
+The route proof, including the case of a cut through a block,
+is in \cref{cu:app:routes}. A zero-bonus block just uses basic intervals.
+
+Translate a block starting at rank \(i\) by \((i,i,0)\).
+The half-open sum ranges in \eqref{cu:eq:slab} are disjoint, so the
+concatenation is simple, pays distinct contacts and satisfies
+\eqref{cu:eq:bounds}. For a reversed row read the drawing backward
+with \((x,y,z)\mapsto(t-y,t-x,z)\). This preserves the conditions
+at the two ends by exchanging them. For the second layer apply
+\((x,y,z)\mapsto(t-y,t-x,1-z)\). Apply \(E\) as in \cref{cu:sec:frame}.
+The layers are disjoint by height. Assembly and the three matchings
+now prove \eqref{cu:eq:draw}.
+
+There are at most \(2a-4n+16\le24\) selected slots whose bonuses are
+not required. Thus \(B-B_*\le216\), \(3a-6n\le12\) and \(D_*\le D\).
+The loss from selected weight to \eqref{cu:eq:draw} is at most
+\(216+12+4=232\). For each pair choose a cut maximizing the
+nonnegative part of \eqref{cu:eq:draw}, using zero for short cuts,
+and draw it. The best actual score over all pairs dominates the
+average \eqref{cu:eq:average} minus 232, as required.
+\end{proof}

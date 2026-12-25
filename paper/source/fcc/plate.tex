@@ -1,0 +1,73 @@
+% Image coordinates below are fractions of the bounding box, measured
+% from the upper left. Labels are set by TeX so they remain sharp in print.
+\begin{figure}[p]
+\centering
+\definecolor{goldbead}{HTML}{F4A62F}
+\definecolor{contact}{HTML}{C83650}
+\newcommand{\beadlabel}[3]{\node[text=white,inner sep=0pt,
+  font=\sffamily\bfseries\small] at (#1,#2) {#3};}
+\newcommand{\foldview}[3]{\begin{tikzpicture}[baseline=(fold.center)]
+ \node[anchor=north west,inner sep=0pt,outer sep=0pt] (fold)
+    at (0,0) {\includegraphics[width=#2]{figures/fold-#1.png}};
+ \begin{scope}[x={(fold.north east)},y={(fold.south west)}]#3\end{scope}
+ \end{tikzpicture}}
+\newcommand{\foldtitle}[2]{\textcolor{sea}{\bfseries\sffamily #1}\enspace
+   {\color{ink}\bfseries #2}\par\smallskip}
+{\small\sffamily
+\tikz[baseline=-.45ex]\shade[ball color=sea] (0,0) circle (4.6pt);~Hydrophobic (H)
+\quad\tikz[baseline=-.45ex]\shade[ball color=goldbead] (0,0) circle (3.5pt);~Polar (P)
+\quad\tikz[baseline=-.45ex]\draw[ink,line width=2.7pt] (0,0)--(.55,0);~Backbone
+\quad\tikz[baseline=-.45ex]\draw[contact,dashed,line width=1.3pt] (0,0)--(.62,0);~Selected contact\par}
+\medskip
+\hbox to \linewidth{\hfil
+\foldview{A}{.395\linewidth}{%
+ \beadlabel{.32872}{.10633}{1}\beadlabel{.32352}{.51197}{3}
+ \beadlabel{.59030}{.31517}{6}\beadlabel{.41490}{.30313}{10}}
+\hfil
+\begin{minipage}[c]{.462\linewidth}
+\raggedright
+\foldtitle{A}{Six contacts, four H residues}
+$\mathsf{HPHPPHPPPH}$\par\smallskip
+The four H residues at positions $1,3,6,10$
+are pairwise neighbors. All six pairs score.
+This is optimal, since four H residues give
+only $\binom42=6$ possible pairs.
+\end{minipage}\hfil}
+\par\medskip
+{\color{sea!35}\hrule}\medskip
+\begin{minipage}{.975\linewidth}
+\foldtitle{B}{Ten polar residues in one loop}
+$(\mathsf{HHP})^3\,\mathsf{HH}\,\mathsf P^{10}\,(\mathsf{HHP})^4\,\mathsf{HH}$
+\hfill $18$ H,\quad $17$ P,\quad $44$ contacts
+\end{minipage}\par\smallskip
+\noindent\hbox to \linewidth{\hspace{.052\linewidth}%
+\foldview{B}{.890\linewidth}{%
+ \beadlabel{.03204}{.27262}{1}\beadlabel{.28535}{.37341}{35}
+ \beadlabel{.29450}{.54180}{11}\beadlabel{.36977}{.78177}{22}}\hfil}
+\par\medskip
+{\color{sea!35}\hrule}\medskip
+\hbox to \linewidth{\hspace{.0177\linewidth}%
+\foldview{C}{.4852\linewidth}{%
+ \beadlabel{.12958}{.22764}{1}\beadlabel{.59427}{.31181}{35}
+ \beadlabel{.61106}{.45241}{15}\beadlabel{.74913}{.65279}{17}}\hfil
+\begin{minipage}[c]{.462\linewidth}
+\raggedright
+\foldtitle{C}{Alternating H and P}
+$(\mathsf{HP})^{17}\mathsf H$\par
+$18$ H,\quad $17$ P,\quad $53$ contacts\par\medskip
+The chain visits the same H sites as in B,
+in the same order. Each of the three levels
+contains nine H--H edges. Each of the two
+interfaces adds thirteen more.\par\smallskip
+Of these $3\cdot9+2\cdot13=53$ edges, nine
+are backbone bonds in B. In C each of those
+pairs is separated by a P and now scores.
+The dashed lines show these nine gains.
+\end{minipage}\hfil}
+\caption{Three self-avoiding FCC walks from the accompanying
+\href{\projectbase/three_quarters.py}{Python solver}. Numbers are chain positions.
+B and C use the six-site levels of Section~\ref{fc:sec:layers} and are shown
+at the same scale and angle. The ten P residues in B run out on one
+ray and back on the next, as in Figure~\ref{fc:fig:ladder}.}
+\label{fc:fig:walks}
+\end{figure}

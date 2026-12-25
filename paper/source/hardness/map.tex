@@ -1,0 +1,16 @@
+The previous four chapters give membership in APX. We now reverse the direction of the argument. Given a fold, we want to recover information about an instance whose decisions have been encoded in the chain. A certificate that a particular layout works in the yes case will account for only half of the proof.
+
+Imagine being able to ask whether a candidate solution has value at least $v$. Several such questions at geometrically spaced values suffice to locate a good answer. Two difficulties arise. We are allowed to produce only one HP word, and we must return an actual solution of the original problem. The word will contain copies of all the questions at decreasing weights. An assignment tester applied to an encoding of the candidate protects the bits we will have to read back. The useful invariant is the number of local failures that a score deficit can buy.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.23}
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+Geometry & Information read from an arbitrary fold & Details\\\midrule
+Square & A nearly filled strip selects disjoint triples. & \apxref{sq}{} \quad p.~\pageref{app:sq}\\
+Triangular & Transit times under displaced disks test clauses. & \apxref{tri}{} \quad p.~\pageref{app:tri}\\
+Simple cubic & Four neighbors of a return path share a schedule. & \apxref{cu}{} \quad p.~\pageref{app:cu}\\
+FCC & Paired turns across two interfaces compare names. & \apxref{fcc}{} \quad p.~\pageref{app:fcc}\\
+\bottomrule
+\end{tabularx}
+\end{center}

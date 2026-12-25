@@ -1,0 +1,31 @@
+\section{Proofs of APX-completeness and the fixed gaps}\label{sec:finish}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each level of Section~\ref{sec:threshold} use Lemma~\ref{lem:source}. Disjoint names ensure that any decoded assignment, matching or edge packing restricts to the original copies. In particular triangles cannot mix components. The geometric construction acts on the entire union once. We never add scores of separately folded words.
+
+On the square lattice the total size is $N=q$, with $m=7q/2$. If a matching misses at most $yq$ triples, then by~\eqref{eq:square} the total decoded misses are at most
+\[
+ 40000\big(5400yq+2\cdot10^{10}m\beta\big)+2\cdot10^8 .
+\]
+Divide by $N$ and use $N\ge2^{2r}$. On the triangular lattice take $N=f$ and fix $p\ge24000D/\kappa$ before choosing $r$. By~\eqref{eq:tri},
+\[
+ u_i^{\rm dec}\le 200D(C_{\rm rel}y+C_U\beta)f+\kappa f_i/4 .
+\]
+Thus both planar estimates imply~\eqref{eq:modulus} since $x\le x^{1/16}$ for $0\le x\le1$. On the spatial lattices $N=g$ and the total missed fraction is bounded by~\eqref{eq:cuweighted} or~\eqref{eq:fccweighted}. One may charge all these misses to any one level. Lemma~\ref{lem:weights} proves hardness, and Proposition~\ref{prop:approx} proves membership.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+Use the gap of Lemma~\ref{lem:source} at one level. Disjoint repetition preserves the fraction $\xi$. On the square lattice repeat until $2\cdot10^8\le\xi q/2$. A yes instance attains $U$. In a no instance~\eqref{eq:square} gives $U-S\ge\xi q/80000$. Since $U=O(q)$ this is a fixed relative gap. On the triangular lattice take $p\ge12000D/\xi$. A yes instance again attains $U$, while~\eqref{eq:tri} implies $U-S\ge\xi f/(400D)$ in a no instance.
+
+For the spatial cases use a sufficiently large fixed power $r$ of two and repeat until $g\ge2^{2r}$. Put $U=2h$ in the cubic case and use the ceiling in~\eqref{eq:inc} in FCC. In both constructions $U$ is bounded above and below by positive constants times $h$. In FCC this follows from $m\le2h$ and $b\le m$. Also $h\ge gm$ in the cubic notation and $h\ge g n_0 M$ in FCC, since even the $7g$ idle strands each have $n_0/2$ visits of at least $M/2$ H letters.
+
+In a yes instance the realization estimates give $(U-\OPT)/h\le C 2^{-r}$. In any fold put $z=(U-S)/h$. Substituting $d=2hz$ into~\eqref{eq:cubic}, or $d=4hz+O(gM)$ into~\eqref{eq:decodeFCC} and balancing as before, gives the common bound
+\[
+ \theta\le C r^{60}(2^{-r}+z)^{1/16}
+\]
+for $2^{-r}+z\le1$. This estimate uses only the observed score. Take $\lambda=2^{-r/2}$. Choose $r$ so large that $C2^{-r}\le\lambda$ and $Cr^{60}(2^{-r}+2\lambda)^{1/16}<\xi$. Then $B=U-\lambda h$ is positive. In a yes instance $\OPT\ge B$. In a no instance every fold has $S<U-2\lambda h=B-\lambda h$. Since $B=O(h)$ this gives a constant relative gap. All thresholds are rational and may be compared by clearing denominators.
+\end{proof}
+
+\subsection{What distinguishes the four constructions}
+On the two planar lattices the key resource is the space available to a long polar subwalk. The square lattice permits a label to be read from two dimensions of a recess. On the triangular lattice a single displacement can be read many times through a timing constraint. The noncrossing order limits the damage from a wrong pairing. In space an analogous role is played by finite capacity. Four leaves per return, or four donations per bit, force a partner to stay through a comparison. The local code then limits the damage from changing partners between comparisons.
+
+A difference remains at the optimum itself. The planar yes constructions attain their stated ceilings. The spatial constructions pay for a finite boundary, whose contribution is negligible after repetition. A gap exactly at a comparably simple sharp ceiling in space would require additional control of this boundary.

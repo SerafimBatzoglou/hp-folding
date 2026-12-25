@@ -1,0 +1,108 @@
+\section{Verification and reproducibility}\label{fc:sec:verify}
+The public archive~\cite{formal} fixes the statement, the certificates and the checker proofs at one revision. In the PDF,
+names following \textsf{Formal proof} link directly to source
+files at that revision. The file \src{ThreeQuarters} gives the
+unconditional result in four forms. In particular
+\texttt{HP3D.three\_quarters\_optimum} compares the output with
+the attained maximum and \texttt{HP3D.three\_quarters\_machine}
+has the quantifier order of Theorem~\ref{fc:thm:main}. The equivalence
+in \src{Paper} includes the geometry, translation to the origin,
+the bit conventions and the finite control. The proof of the
+machine bound includes finding a winning candidate and writing
+its steps.
+
+\subsection{What is checked}
+Each certificate in this chapter is a finite mathematical assertion.
+Its data are part of the proof, with the largest lists supplied
+electronically. A search for good prices or good paths can be
+heuristic. For a local path the checker proves simplicity, length,
+sites and counts. For a potential it checks every arc, and for a
+polynomial it checks the coefficient identities and signs. A separate
+proof in each case lifts the finite check to the claimed infinite
+family. For example, no search bound on polar length enters the
+long-route induction, and no sampling of real circulation weights
+enters the sign argument.
+
+The following guide identifies the main inclusions in the proof.
+A reader interested in the algorithm can first read Sections
+\ref{fc:sec:algorithm}--\ref{fc:sec:limit}, then use the two propositions
+of Section~\ref{fc:sec:profile} to follow the remaining implications.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{.36\linewidth}X@{}}
+\toprule
+Claim&Entry points in the formal proof\\\midrule
+Machine and approximation ratio&
+\src{ThreeQuarters}, \src{Paper}, \src{Target},
+\filelink{FccHP/Optimum.lean}{\textsf{FccHP.Optimum}}\\
+Few H's and fixed searches&
+\src{Turns}, \src{SearchTime}, \src{Reduction}\\
+Upper price and uniform intervals&
+\src{Halo}, \src{Fixed}, \src{LimitingScore}\\
+Layer and sheet payments&
+\src{LayerOffers}, \src{SideRatesFull}, \src{ColumnPolynomial}\\
+Long-run payments&
+\src{RunLayouts}, \src{SixEarns}, \src{DepthEarns}\\
+Strip proofs&
+\src{RefinedGoal}, \src{StripBurstPaid}, \src{StripFlexAfter1}\\
+Comparison and final assembly&
+\src{CompactResidual}, \src{CompactScanThroughG},
+\src{StripFlexAfter1}\\
+Audit and exact file counts&
+\filelink{Audit.lean}{\textsf{Audit}},
+\filelink{VERIFIED.md}{verification record}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\clearpage
+\subsection{Replaying the proof}
+In the public repository~\cite{formal} run \texttt{python3 restore.py fcc} to unpack the large proof modules. With \texttt{elan} and Lean 4.36.0, run the following in \texttt{HP3D/Lean}.
+\begin{verbatim}
+export LEAN_NUM_THREADS=2
+lake exe cache get
+lake build
+lake env lean -j2 Audit.lean
+\end{verbatim}
+The cache supplies mathlib build products. The proof data are in the source tree. The command \texttt{lake build HP3D.Paper} suffices to inspect the statement and its equivalent forms. The numerical proof requires the full build, which can resume in the same directory.
+
+The audit covers 24,053 local modules and 541,661 local declarations. From the machine theorem it reaches all 113,974 strip links, the initial and restart proofs, the geometry and the time bound. The only axioms reported are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. No axiom asserts correctness of an external program. The proof establishes existence of the constants in Section~\ref{fc:sec:algorithm}. Finding small ones for practical folding remains open.
+
+\subsection{Inspecting the numerical data}
+Sections~\ref{fc:app:fees}--\ref{fc:app:directions} give the corner prices, the sheet polynomial up to scan exchange and the simultaneous pattern directions. In \texttt{windows.csv} the first seven fields give the symbol numbers of Section~\ref{fc:sec:profile}. The last lists the true sheet columns in both scan orientations. The extra history bit affects $F$ and does not enter these columns. Sum the weights of the rows containing $j$ to recover $z_j$ without constructing the quotient graph.
+
+For Example~\ref{fc:ex:period}, run \texttt{python3 example.py} in the FCC manuscript supplement. It reads \texttt{polynomial.tex}, expands both orientations and evaluates each degree in exact fractions. No formal development is needed for this example.
+
+From the full \texttt{HP3D} checkout the following independent calculations reproduce the data in the table.
+\begin{verbatim}
+export PYTHONPATH=.
+python3 Lean/tools/check_k11.py
+python3 Lean/tools/check_side.py
+python3 Lean/tools/check_depth.py
+python3 Lean/tools/check_strip_rows.py
+python3 Lean/tools/check_compact_scan.py
+\end{verbatim}
+The first program uses distances in the link to count flags. The manuscript's \texttt{check.py} evaluates the incoming tests of Section~\ref{fc:sec:upper} directly on all 4,096 opposite sets, before choosing marks.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Program in \texttt{Lean/tools}&Scope of the independent calculation\\\midrule
+\filelink{tools/check_k11.py}{\texttt{check\_k11}}&
+Stars and both types of tetrahedron sum in~\eqref{fc:eq:cells}.\\
+\filelink{tools/check_side.py}{\texttt{check\_side}}&
+The 346 sheet terms and their tests on all 10267 windows.\\
+\filelink{tools/check_depth.py}{\texttt{check\_depth}}&
+Run prices at finite lengths and the eventual increments used in 621 comparisons.\\
+\filelink{tools/check_strip_rows.py}{\texttt{check\_strip\_rows}}&
+The 52442 path witnesses and the payments at row joins.\\
+\filelink{tools/check_compact_scan.py}{\texttt{check\_compact\_scan}}&
+Projection of the 2621 arcs and the 1005 updates in Lemma~\ref{fc:lem:cone}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+These comparisons help detect transcription errors. The Lean proof
+can be built without any of these replays. In particular, checking a
+library of individual rows addresses the geometry of a move. Coverage
+of arbitrary words still requires the induction and all the links
+of Certificate~\ref{fc:cert:strip}.

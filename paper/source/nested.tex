@@ -1,0 +1,21 @@
+\section{APX membership by folding nested pairs}\label{sec:membership}
+The following elementary construction gives a quick proof of membership in APX. We include it because it isolates the space needed to route a polar interval, and gives a useful estimate when the optimum is small.
+
+\begin{proposition}\label{prop:approx}
+There is a deterministic polynomial-time algorithm returning a fold of score at least $\OPT/96$ on each lattice in Table~\ref{tab:lattices}.
+\end{proposition}
+\begin{proof}
+Use a plane with steps $\pm(1,0),\pm(0,1)$. On the triangular lattice the extra step $(1,1)$ is available. In FCC take the two basis vectors $(1,1,0),(-1,0,1)$, whose sum is also a step. Call these last two lattices the diagonal cases. In the other cases every contact joins indices of opposite parity.
+
+Suppose we have chosen $k$ nested pairs of H indices
+\[
+ i_k<\cdots<i_1<j_1<\cdots<j_k
+\]
+with each successive difference on either side even and at least four. Let $L=j_1-i_1\ge2$, required to be odd in the cases without a diagonal. Place the pair of rank $a$ at $(2a-2,0),(2a-2,1)$. For $L=2m+1$ go left $m$ steps, up one and right $m$. For $L=2m$ go left $m$, step by $(1,1)$ and go right $m-1$. The connecting path has no interior point in a positive column. To go outwards along either row by two columns in $2b$ steps, go $b-1$ steps away from the other row, one right, $b-1$ back and one right. The detours use disjoint pairs of columns. Continue both unused tails straight to the right. Reading the lower portion backwards gives one self-avoiding walk scoring at least $k$. Other H letters need no special treatment.
+
+\diagram{nested}{Realizing nested HH pairs on two rows. Dashed segments are the guaranteed contacts. The left turn uses three steps and the right turn uses a diagonal to spend two. Other letters, shown as open circles, may be H or P.}
+
+Let $M$ be the smaller of the two H parity counts in the bipartite cases, and the larger in the diagonal cases. In the former $\OPT\le 6M$ by counting contacts at the minority parity. In the latter the total H count is at most $2M$, hence $\OPT\le12M$.
+
+If $M\ge8$, split the word so that at least $\lfloor M/2\rfloor$ H letters of one parity are on the left and as many of the required parity are on the right. In a bipartite lattice cut at the first time either parity reaches that count and use the other on the right. In the diagonal cases use the larger class on both sides. Take the nearest $\lfloor M/2\rfloor$ eligible letters on each side, discard the nearest one on each side and select every other remaining letter starting with the first. Pair in order of distance from the cut. This gives $k=\lceil(\lfloor M/2\rfloor-1)/2\rceil\ge M/8$ with the required gaps. Thus $k\ge M/8\ge\OPT/96$. If $M<8$, look for a single nonconsecutive HH pair of admissible parity. The same construction realizes it, and one contact suffices since $\OPT\le12M\le84$. If none exists the optimum is zero and a straight line suffices.
+\end{proof}

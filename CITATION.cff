@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using these proofs or algorithms."
+title: "Approximability of HP Folding on Four Lattices: Improved Algorithms and APX-Completeness"
+type: software
+authors:
+  - family-names: Batzoglou
+    given-names: Serafim
+version: 1.0.0
+repository-code: "https://github.com/SerafimBatzoglou/hp-folding"
+url: "https://github.com/SerafimBatzoglou/hp-folding/releases/tag/v1.0.0"
+keywords:
+  - HP folding
+  - Approximation algorithms
+  - APX-completeness
+  - Lean

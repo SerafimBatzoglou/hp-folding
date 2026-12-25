@@ -1,0 +1,765 @@
+\section{Comparing the FCC constructions on a circulation}\label{fc:sec:compare}
+
+We now prove Proposition~\ref{fc:prop:comparison}. The inputs are
+a unit circulation, the affine shortfalls of Section~\ref{fc:sec:list}
+and the strict failure of~\eqref{fc:eq:simple} to reach $A$. The desired
+inequality is $\mathcal S(p)-A\ge0$. There is a genuine difficulty
+here. A linear inequality on a circulation can be checked on cycles.
+A product of rates on a mixture of cycles need not be a mixture
+of the corresponding products. All the nonlinear comparisons below
+are on real flows, including mixtures.
+
+\subsection{A smaller graph with the same observables}
+Use the history graph of Section~\ref{fc:sec:profile}. Each column
+is the mean of a function on its arcs. We can slide different
+tests by different fixed amounts, since adding a vertex difference
+does not change an arc mean. Here is the precise compression check.
+
+\begin{checklem}[Projection]\label{fc:cert:projection}
+The circulation has an image on a graph of $784$ vertices and
+$2621$ arcs with the same affine inputs and the same value of
+every variable in~\eqref{fc:eq:sheet}.
+\end{checklem}
+\begin{proof}
+Before adding the history bit use the list of $10267$ seven-symbol
+windows. Filter it by each possible successive symbol satisfying
+the transition rules. No legal terminal filter is empty. For each
+test and proposed shift $d$ check that keeping the first $7-d$
+symbols and completing by the prescribed function of the last
+one preserves the test. Now use the \emph{last} $7-d$ symbols
+with the same completion. The result is the original test $d$
+steps ahead, with the same mean. This check applies separately
+to the two orientations and to alternative names for the same test.
+
+For each window select one of $1872$ arcs. The table
+\src{ProjectionData} uses a common sequence of 41 copying and
+permutation stages. Evaluate it on the all-ones vector for the
+range check and on each output column for equality to the slid
+test. Check the concatenated list of prefixes and suffixes,
+$20534$ ends in all. For each possible six-symbol word all the
+associated ends must receive the same vertex number. Thus summing
+the old weights over the fibers of this map preserves balance.
+Reinsert both values of the history bit. The edge update of that
+bit and the indicator of a completed singleton after a longer
+zero run are checked with the common columns.
+
+On the resulting $3744$ arcs assign vertex ranks from zero
+through six. On each arc the rank increases strictly or stays
+equal with the compact encoding followed by decoding equal to
+the original arc. Its mean increase is zero by balance, so the
+strict arcs carry no mass. Push forward the rest. The same
+vertex test proves balance on the compact graph, and decoding
+preserves each mean. No converse lifting assertion is needed.
+\end{proof}
+
+Keep $p$ for the compact circulation and write $z_i$ for its
+column means, with $z_0=1$, $(z_1,z_2,z_3,z_4)=(x,G,R,v)$.
+A prime on a numbered scan column means the corresponding column
+of the other scan, adding 286 below the second block of
+\eqref{fc:eq:sheet} and 92 in the last block.
+
+\guide{\src{HistoryCover}, \src{SlideCover}, \src{ProjectionTests},
+\src{ProjectionBalance}, \src{ProjectionCommon}, \src{LiftedStats},
+\src{TrimCheck}, \src{CompactFlow}, \src{CompactGoal}.}
+
+\subsection{Three elementary certificate rules}\label{fc:sec:rules}
+We give the rules used below so that a check of a numerical table
+has a precise mathematical meaning. The tables are finite lists of
+integers after clearing positive denominators. All decimal endpoints
+in the comparison are exact.
+
+\begin{lemma}[Linear and cubic certificates]\label{fc:lem:cubic}
+The following operations give lower bounds on the stated domain.
+\begin{enumerate}
+\item To prove $L(z)\ge0$ for a linear form, write $z=\sum_e p_e z(e)$.
+Find a potential $f$ with
+\[
+             L(z(e))+f(\mathrm{tail}\ e)-f(\mathrm{head}\ e)\ge0
+                       \quad\text{on every arc}.
+\]
+One may first subtract nonnegative multiples of known nonnegative
+linear forms on the domain.
+\item If $q_i$ are nonnegative coordinates and
+$D_{ij}(z)\ge A_{ij}(q)$ for $i\le j$, then for
+$\Delta(q,D)=\sum_{i\le j}q_iq_jD_{ij}$ we have
+$\Delta(q,D)\ge\Delta(q,A)$.
+\item For a homogeneous cubic in nonnegative coordinates one
+may subtract nonnegative multiples of $L_1L_2L_3$ or $L_1 B^2$,
+where each $L_i$ is nonnegative on the domain and $B$ is arbitrary.
+If every remaining monomial coefficient is nonnegative, the
+original cubic is nonnegative.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Multiply the arc inequalities by $p_e$ and sum. The potential
+terms cancel by~\eqref{fc:eq:flow}. The remaining claims follow by
+multiplication by nonnegative factors and addition.
+\end{proof}
+
+Constants are homogenized by the unit mass or a known linear
+expression equal to one. To check a product of three linear forms
+on coordinates $q$, at each ordered triple of indices add the
+six permutations of the three factors, with multiplicities even
+for repeated indices. The sum against $q_iq_jq_k$ is six times
+the original cubic. Thus testing the resulting entries suffices.
+The signed digit test of Certificate~\ref{fc:cert:run} permits a
+whole row or tensor of such inequalities to be checked at once.
+For an identity test both signs. The magnitude estimate is checked
+before interpreting any packed integer as a list of coefficients.
+
+\notehead{How the tables use these rules}
+After bounding products of degree four and five, the common form is
+\begin{equation}\label{fc:eq:recipe}
+ \mathcal S-A\ \ge\ C(q)+\Delta(q,D(z))
+ \ \ge\ C(q)+\Delta(q,A(q))\ \ge\ 0 .
+\end{equation}
+Here $C$ is cubic, $D$ is linear in the original observations and
+each entry of $A(q)$ is linear in the chosen coordinates. The
+first step uses the sheet expansion, linear count inequalities
+and tangents $T(t,u)=2tu-t^2\le u^2$. The second uses one potential
+per unordered coordinate pair. The third is a coefficient test
+after the indicated subtractions. The exact check of the first
+step includes the signs of the factors multiplying tangents.
+In particular the lower tangent of a square need not be positive.
+
+\subsection{The first cut by the matched rate}\label{fc:sec:high}
+Write
+\[
+ B_0=\tfrac72+G-A,\quad \mu=G+v,\quad t=\mu-R,\quad
+ B=1-\mu,\quad e=B-R,\quad \mathfrak d=9x\mu-B_0 .
+\]
+We must recover the positive deficit $\mathfrak d$. In the two scans put
+\[
+        n=z_{29},\quad u=z_{61},\qquad
+        m=z_{315},\quad w=z_{347}.
+\]
+The first of each pair counts starts of unmatched-long runs.
+The second counts such runs followed by a matched long. In
+particular $0\le u\le n\le x$ and $0\le w\le m\le x$.
+The two scans need not give the same number of these runs.
+Count identities used below include
+\[
+ z_{26}=x-n,\quad z_{312}=x-m,\quad
+ z_{28}=x-n+u,\quad z_{314}=x-m+w .
+\]
+They follow by counting consecutive misses and the two possible
+successors at a run end. The four quadratic losses in
+\eqref{fc:eq:sheet} total
+\[
+ \tfrac72(z_{24}z_{311}+z_{25}z_{310})
+       +z_{28}z_{311}+z_{25}z_{314}
+             \le (9x-n+u-m+w)\mu .
+\]
+
+There are 30 other negative terms. Each can be grouped with a
+positive cubic and contains at least one further factor $n$ or
+$m$. Both are at most $1/2$ because two starts cannot be consecutive.
+For instance, with $M=z_{29}z_{33}z_{315}$ one group in eighths
+of contacts is
+\[
+      M(18-4z_{315}z_{25}-8z_{29}z_{311}-8z_{315})\ \ge\ 8M .
+\]
+The 14 groups use 14 positive terms once each. Sorting and comparing
+the lists as multisets leaves $312$ nonnegative contributions
+including the remainders. When $x\le.146$ use $.146$ in place
+of $1/2$ on the extra factors.
+
+\begin{checklem}[Large matched rate]\label{fc:cert:large}
+If $A_1,A_2<A$ and $v\ge.140$, then $\mathcal S\ge A$.
+\end{checklem}
+\begin{proof}
+Elimination with $A_2<A$ and~\eqref{fc:eq:range} gives
+$x+v<.271$, hence the stronger grouping applies.
+Define
+\[
+ F(n,u,m,w)=\tfrac94(x-n)(t+Bw)+\tfrac12t(nm+uw)
+                     +(em+Bw)(3.06n+u).
+\]
+The 24 terms selected in \src{CompactTwentyFour} give
+\begin{equation}\label{fc:eq:24}
+ \mathcal S-A\ge-\mathfrak d+\mu(n-u+m-w)+F(n,u,m,w)+F(m,w,n,u).
+\end{equation}
+For clarity, the first pair of terms uses
+$z'_{27}\ge t$, $z_{41}\ge B$, $z'_{64}+z'_{27}-t\ge w$,
+so $z'_{27}+z_{41}z'_{64}\ge t+Bw$.
+For the second use $z_{32}\ge t\ge0$, $z_{42}\ge u$ and its
+reverse. For the third first lower the multiplier by
+\[
+       (7540n+4708z_{30}+5000z_{60}+9000u)/4000
+                           \ge3.06n+u
+\]
+using $z_{30}+z_{60}+u\ge n$. Then use
+$z_{33}m+z_{41}z'_{39}\ge em+Bw$. All these linear comparisons
+are verified by the first rule of Lemma~\ref{fc:lem:cubic}.
+
+The right side of~\eqref{fc:eq:24} is affine separately on each
+triangle $0\le u\le n\le x$. For $x>0$ the barycentric weights
+at $(0,0),(x,0),(x,x)$ are $(x-n,n-u,u)/x$. Apply this twice.
+Numbering the vertices in this order, symmetry leaves six unordered
+pairs. Pairs $(1,1),(1,2)$ are bounded below by $(1,3)$ using $Bx\le t$ and $9Bx/4\le\mu$. The first
+follows from $x+R\le G$. The second follows from $G\ge x+v$,
+$v\ge.14$ and $x+v<.271$. For the four pairs $(2,2),(1,3),(2,3),(3,3)$,
+\src{CompactFourPrices} gives the coefficient identities using
+nonnegative products of at most three of
+\[
+ x,\ G-x-v,\ 2R-v,\ 1-G-R,\ G-R-x,\ 1-G-v,\
+ A-A_1,\ A-A_2,\ v-.14 .
+\]
+The inequality for the vertex pair $(1,3)$ also suffices for $x=0$.
+\end{proof}
+
+\guide{\src{CompactHalves}, \src{CompactReduction}, \src{CompactRunLoss},
+\src{CompactReprice}, \src{CompactClearance}, \src{CompactScanBound},
+\src{CompactCorners}, \src{CompactCubicGoal}, \src{WideSymmetric}.}
+
+\subsection{The case split and the intermediate comparisons}
+Assume henceforth $v<.140$. The following bounds specify the domain
+used in the certificates.
+\begin{align}
+ x+v&<.271,\qquad .000076+.777(x+v)<B_0<9x\mu,\notag\\
+ .157417+.1493(x+v)&<G,\qquad G+.46v<.612 .\label{fc:eq:domain}
+\end{align}
+For the first inequality use $A_2<A$. For the second use
+$A_\star<A$ and $G\le1$, and then the strict product shortfall.
+For the lower endpoint on $G$ eliminate $F,Y$ with
+$F\le Y,R-Y$ from the shortfalls of $A_4,A_\star$. For the
+upper endpoint eliminate $x,R$ from $A_{33},A_{36},A_{37}<A$.
+For reference the resulting stronger inequality is
+\[
+ 1087796875G+502200000v+365246875Y+242468750D<664680689.
+\]
+All these steps are rational linear combinations, given in
+\src{CoreBand}, \src{LowMatch} and \src{CompactResidual}.
+
+We split on~\eqref{fc:eq:32}. If $A_{32}<A$, then $x\ge.049$ by
+\eqref{fc:eq:range}. The shortfalls of $A_4,A_8,A_{32}$ imply
+\[
+   2793707483675000G>460858228065371+418829443200000v,
+\]
+so $.164<G<.612$. Call this the ordinary case. In the other
+case the bounds are
+\begin{equation}\label{fc:eq:exc}
+         .000085<x<.052,\qquad G+.11v+.61R<.244 .
+\end{equation}
+For the upper bound eliminate the long rate using $A_2<A\le A_{32}$.
+From~\eqref{fc:eq:domain} one has $9\mu>.777$. In the inequality
+$.000076+.777v<x(9\mu-.777)$ substitute the putative upper
+bound $.000085$ and use $B_0<9(.000085)\mu$ to exclude it.
+Substitution of $.052$ in the positive-coefficient term
+$x(9\mu-.57)$ in the product comparison gives the width
+bound. The argument is valid when $A_{32}=A$.
+
+\begin{checklem}[Intermediate regions]\label{fc:cert:regions}
+Under the hypotheses of Proposition~\ref{fc:prop:comparison},
+$\mathcal S\ge A$ in every row of the following table.
+The endpoints in the last column are successive cuts in $G$.
+\[
+\begin{array}{c|l|l}
+ v&\text{case}&\text{endpoints or restriction}\\\hline
+{[.125,.140]}&\text{both}&\text{all}\\
+{[.050,.125]}&A_{32}\ge A&\text{all}\\
+{[.100,.125]}&\text{ordinary}&.164,.270,.400,.612\\
+{[.075,.100]}&\text{ordinary}&.164,.270,.400,.612\\
+{[.050,.075]}&\text{ordinary}&.164,.270,.350,.400,.612\\
+{[0,.050]}&A_{32}\ge A&G\ge.204\\
+{[0,.050]}&A_{32}\ge A&.157,.173,.204\\
+{[0,.050]}&\text{ordinary}&.190,.195,.205,.230,.240,.250,\\
+&&.270,.300,.315,.325\\
+{[0,.050]}&\text{ordinary}&[.187,.190],\ [ .325,.335]
+\end{array}
+\]
+\end{checklem}
+
+\begin{proof}
+We detail how the listed finite comparisons are obtained. The
+linked files give the rational witnesses for the longer polynomial
+identities. Every interval includes both endpoints.
+
+\notehead{Merging positive groups}
+A matched zero can merge two positive groups. In each scan the
+loss in the number of group starts is
+$S=z_{27}+R-\mu$ or its reverse $S'$. Arc potentials give
+$0\le S,S'\le v$, $n\le2m$, $m\le2n$ and
+$J=\max(|n-m|,u+w-v)\le\min(S,S')$.
+For the first row order the scans so that $n\ge m$,
+keep 43 contributions from the regrouped sheet, and apply the
+lower estimate in \src{CompactMergeProducts} and
+\src{CompactMergeScan}. The additional products account for
+the clearance at group ends, singles and a common square.
+The change of variables in \src{CompactMergeCoords} starts with
+$1-G-R,R-v/2,G-x-v,v-1/8,x-n,n-m$ and splits the remaining
+run counts into nonnegative parts. The 25 products in the
+resulting cubic use twelve variables. The 240 deductions in
+\src{CompactMergeData} leave all $12^3$ ordered coefficients
+nonnegative. This is the third rule of Lemma~\ref{fc:lem:cubic}.
+
+For the second row use~\eqref{fc:eq:24}, valid since $x<.052$.
+The apparently bad corner $n=0,m=x$ violates $m\le2n$ unless
+$x=0$. Subtract $17/25$ times the nonnegative quantity
+$P=3x^2-4x(n+m)+6nm$ from the credit. Indeed
+\[
+    3P=(3x-2(n+m))^2+2(2n-m)(2m-n).
+\]
+This preserves separate affinity, so the same triangle interpolation
+applies. The corner certificates now include the slack $A_{32}-A$.
+They are checked in \src{CompactAdjustedGoal} and its imports.
+
+\notehead{Increasing the number of retained products}
+For the next three rows, the starting signed lists have
+$123,237,239$ terms, respectively. In each list the check against
+$\mathcal T$ discards only positive terms. The lists successively
+retain more side returns, paired-run payments and the payments
+for exact runs of four. The lower polynomials in
+\src{CompactSlotLower}, \src{CompactPairedLower} and
+\src{CompactFourLower} use the actual $\mu$ in positive terms,
+bound the corresponding negative products using the enclosing
+interval, and apply tangents to repeated nonnegative factors.
+For example a lower bound for a product of two free-position
+frequencies is first multiplied by a nonnegative lower bound
+on its other factors. Only then is the square replaced by a
+possibly negative tangent.
+
+For the first of these families the twelve coordinates require
+$78$ upper-triangular supports. Both assignments of the scans
+are checked in each interval, giving $468$ potential inequalities
+on the whole graph. The second family uses $18$ coordinates,
+hence $171$ supports per interval. The third uses $171$ on the
+first interval and $210$ on each of the other three, where the
+two actual start counts are kept. For each support test the
+linear residual on every arc, after removing a nonnegative
+combination of the available slacks. Multiply by the corresponding
+coordinate pair. After summing, the terms still involving the
+flow cancel identically, and the pure cubic passes the coefficient
+test in~\eqref{fc:eq:recipe}. The assemblies in
+\src{CompactSlotGoal}, \src{CompactPairedGoal} and
+\src{CompactFourGoal} identify these polynomials with the lower
+estimates on exactly the stated intervals.
+
+\notehead{Finishing the exceptional case}
+For $G\ge.204$ and $v\le.05$,~\eqref{fc:eq:exc} gives
+$1-\mu-R\ge2/3$ and $9(\mu-R)/4\ge\mu+2x$. Thus
+\[
+ F(n,u,m,w)\ge(\mu+2x)(x-n)+2mn+3xw/2 .
+\]
+Using $u,w\le v$, $3x/2\le\mu$ and
+\[
+ 2x(2x-n-m)+4nm-\tfrac{23}8x^2
+  =\tfrac89(n+m-\tfrac98x)^2+\tfrac49(2n-m)(2m-n)
+\]
+gives total credit at least $2\mu(x-v)+23x^2/8+3xv$ in
+\eqref{fc:eq:24}. To compare to $\mathfrak d$, in $(7x+2v)\mu-3xv$
+bound the portion multiplying $G-.204$ by $.464(G-.204)$
+and $(4x+2v)v$ by $.308v$. Use $x^2\ge T(.051,x)$.
+The remaining linear inequality uses $G\ge.204$, $v\le2R$
+and $A_9<A\le A_{32}$, as verified in \src{CompactClearMargin}.
+
+\notehead{Twenty coordinates}
+For the remaining exceptional intervals and the nine central
+intervals put $I=z_{42}$, $j=z_{52}$, $d_3=z_{71}$.
+Here $j,d_3$ count runs of misses reaching lengths two and
+three, and $I$ counts initial misses followed by a long.
+The coordinates, all nonnegative by the count tests, are
+\[
+ \begin{gathered}
+  1-G-R,\quad R-v/2,\quad G-x-v,\quad v,\\
+  n-I,\quad I-j,\quad u+j-I,\quad j-d_3,\quad d_3,\quad
+  x-n-j-d_3,\quad S,\\
+  \text{the seven corresponding entries in the reverse scan},
+                         \qquad z_{31},\quad z_{317}.
+ \end{gathered}
+\]
+In particular $I-j$ counts isolated misses followed by a matched
+long. The exceptional checks use $A-A_\star$, $A_{32}-A$ and
+$x\ge0$ in place of the ordinary shortfall and lower bound
+on $x$. In both cases \src{CompactClearGoal} and the lower
+estimate of its imports use all $132$ side products. There are
+$210$ supports on each interval. The two final intervals use
+the shorter version of the six-length bound derived below, with
+the same twenty-coordinate support calculation. Each residual
+has $20^3$ ordered cubic entries. The finite checks for these
+families are assembled in \src{CompactNarrowGoal},
+\src{CompactMiddleGoal} and \src{CompactSidesGoal}.
+\end{proof}
+
+\guide{\src{CompactMergeGoal}, \src{CompactSlotRows},
+\src{CompactPairedRows}, \src{CompactFourRows}, \src{CompactClearGoal},
+\src{CompactNarrowFrame}, \src{CompactMiddleFrame},
+\src{CompactSlabsACert}, \src{CompactSidesACert}.}
+
+\subsection{Keeping the two scans consistent}\label{fc:sec:patterns}
+
+It remains to handle $v<.050$ in the ordinary case, with $G$ in
+one of the following intervals. We use the archive's letters
+so the subscripts of the tables can be read directly.
+\[
+\begin{array}{c|cc|rrrrrr}
+ &l&b&\theta&\tau_0&t_0&s_0&y_0&\rho\\\hline
+ A&.164&.187&.725&.120&.125&.100&.130&.140\\
+ C&.325&.350&.540&.235&.200&.150&.185&.250\\
+ D&.350&.400&.540&.260&.200&.150&.210&.250\\
+ E&.400&.470&.380&.310&.200&.150&.260&.250\\
+ F&.470&.550&.380&.380&.200&.150&.330&.250\\
+ G&.550&.612&.380&.460&.200&.150&.410&.250
+\end{array}
+\]
+The overlap of C with the earlier central intervals is intentional.
+The six parameters after the endpoints select the tangents of
+\src{CompactSixPlans}.
+
+\notehead{Using six run lengths}
+Let $N_i$ count runs of unmatched longs reaching length $i$
+in one direction, per H. These are columns
+$29,52,71,187,199,203$ for $i=1,\ldots,6$. Use primes in the
+other direction. Put $e_i=N_i-N_{i+1}$ for $i<6$. The remaining
+excess is $x-\sum_{i=1}^6 N_i$. This last count retains even
+the mass of a constant cycle. Splitting the two counts for
+runs reaching length three and excess beyond three in the preceding
+twenty coordinates now gives 26 coordinates.
+
+The calculation in \src{CompactSixLower} uses $342$ terms of
+the sheet table, omitting four positive terms. It gives a lower
+bound of the form
+\begin{align}
+ \mathcal S-A\ \ge\ &
+ B_0-(9x-n+u-m+w)\mu \notag\\
+ &+(.38(\mu-R)-.0722)(n^2+nm+m^2)+P_++P_- .\label{fc:eq:outer}
+\end{align}
+Here $P_\pm$ are the two evaluations of the one-direction
+expression \texttt{Six.side} in that file with the indicated
+parameters. More precisely, for the plan $P$ of the given row,
+use arguments $(P,\mathrm{true},z,0,286,92)$ and
+$(P,\mathrm{true},z,286,0,0)$. The last three entries are offsets
+in the two numbering ranges of Certificate~\ref{fc:cert:sheet}. Each adds the basic run and end terms, a joint lower
+bound for side returns, the length-four payment, and the
+additional payments for even runs and shifted slots. For example,
+the length-four payment in the first direction is
+$5z_{44}z'_{69}/4$. The short version on the two boundary
+intervals of Certificate~\ref{fc:cert:regions} lowers the second
+factor to $z'_{73}$. The residual square in the common term
+comes from a tangent. All ingredients are of degree at most
+three after the indicated reductions.
+
+The reduction of the shifted terms illustrates a sign issue
+in~\eqref{fc:eq:outer}. For $r=2,3,4$ put $i=598+6(r-2)$,
+$(g_r,u_r)=(z_i,z_{i+1})$, $(a_r,b_r)=(z'_{i+2},z'_{i+3})$.
+Then $u_r=N_{r+1}$ and $g_r=e_r-\lambda_r$ counts exact
+$r$-runs ending before a single. The misses of this test end
+before a matched long. There are at most $u+j-I$ such runs
+of length at least two, so $\sum_r\lambda_r\le u+j-I$.
+Also $a_r\le a_2$ by containment of the required free intervals.
+The multiplier of each $g_ra_r+u_rb_r$ is
+\[
+      \tfrac32 z'_{i+4}+\tfrac12 z'_{i+5}
+            +\tfrac12 z'_{i+4}(z_{597}+z'_{596}).
+\]
+Use $z'_{i+4}=z'_{596}=1-x$, $z_{597}=1-x-n$ and
+$z'_{i+5}\ge1-2x-m$. The multiplier is bounded below by
+$W=3-9x/2-(n+m)/2+T(\rho,x)>0$ since $x\le.271$
+and $\rho\le.25$. Thus the retained payment is at least
+\[
+         W\left(\sum_{r=2}^4(e_r a_r+N_{r+1}b_r)-(u+j-I)a_2\right).
+\]
+Taking the common lower bound \emph{before} subtracting the
+missing occurrences is crucial. Afterwards the coefficient of
+$a_2$ can be negative.
+
+\notehead{The common variables and the differences}
+Let $m_i=(N_i+N'_i)/2$, $M=R-(S+S')/2$. The ten numbers
+\begin{equation}\label{fc:eq:mass}
+ \frac1b\left(
+ b-G,\ M,\ G-x-M-m_1,\
+ \big((i+1)(m_i-m_{i+1})\big)_{i=1}^5,\
+ 7m_6,\ x-\sum_{i=1}^6m_i
+ \right)
+\end{equation}
+are denoted by $p_0,\ldots,p_9$ locally, distinct from the arc
+weights $p_e$. They sum to one by cancellation. The third entry
+is nonnegative by the two directional inequalities counting
+space for a positive group and for each miss run. All remaining
+signs follow from the endpoints and the run counts.
+
+Take the following 15 deviations and seven available counts,
+in the indicated order.
+\begin{align*}
+ \delta={}&\big(v,S,S',u,w,I-j,I'-j',\,
+        \mu-z_{27}-z_{31},\,\mu-z'_{27}-z'_{31},\,
+                         (N_i-N'_i)_{i=1}^6\big),\\
+ J={}&2\left((m_i-m_{i+1})_{i=1}^5,\ m_6,\
+                         x-\sum_{i=1}^6m_i\right).
+\end{align*}
+Every one of the 26 counts is recovered linearly from these
+variables and~\eqref{fc:eq:mass}. For instance recover the two
+$N_i$ by adding and subtracting half the difference, and
+$R$ by adding $(S+S')/2$ to $M$. Treating the deviations as
+independent could allow more changes of a given run length than
+there are runs of that length.
+
+\begin{lemma}[Simultaneous decomposition]\label{fc:lem:cone}
+There are 67 fixed pairs $(r,J_r)$ of rational vectors, of
+dimensions 15 and 7, with $(r)_0=1$, $J_r\ge0$, such that
+every compact circulation has weights $\alpha_r\ge0$ with
+\[
+        \sum_r\alpha_r=v,\qquad \sum_r\alpha_r r=\delta,\qquad
+        \sum_r\alpha_r J_r\le J
+\]
+componentwise. The integer vectors defining the pairs are given
+in \src{CompactScanData} and tabulated in Section~\ref{fc:app:directions}.
+\end{lemma}
+\begin{proof}
+Use the 67 unnormalized integer vectors and seven more unit
+vectors in the last seven entries. Denote them by $R_j$. For an
+arc let $w_e$ be the 22 linear quantities defining $(\delta,J)$
+on that arc. The witness maps the graph to 32 states and 93
+edges preserving incidence and these quantities. At each state
+$u$ it gives a nonempty finite list $V(u)$ of integer vectors.
+For each edge $u\to t$ and $a\in V(u)$ check an update
+\[
+            a+w_e=b'+\sum_{j\in I}R_j,\qquad b'\in V(t),
+\]
+allowing repeated indices. There are 368 vectors, 1005 updates
+and 192 distinct sums. The checks in \src{CompactScanReplay}
+include the map of all $2621$ arcs.
+
+If a linear function $f$ is nonnegative on every $R_j$, give
+$u$ the potential $\min_{a\in V(u)}f(a)$. The update at a
+minimizer proves the arc inequality of Lemma~\ref{fc:lem:cubic}.
+Thus $f(d)\ge0$ for $d=(\delta,J)$. To see explicitly that one
+set of coefficients works for all entries, put
+$m(z)=z_0+\sum_{i=15}^{21}z_i$. Then $m(R_j)\ge1$ for each $j$.
+Set $L=|m(d)|+1$.
+The image of $[0,L]^{74}$ under linear combination with the
+$R_j$ is compact and convex. Were $d$ outside, strict separation
+would give $g(d)<u_0<g(y)$ throughout this image. Taking $y=0$
+gives $u_0<0$, and $y=LR_j$ shows that $f=Lg-u_0m$ is nonnegative
+on all generators. But $f(d)<u_0(L-m(d))<0$, a contradiction.
+Discard the seven slack directions, normalize each of the other
+vectors by its positive first entry, and multiply its coefficient
+by the same entry. This proves the three assertions, including
+when $v=0$.
+\end{proof}
+
+\guide{\src{CompactSixData}, \src{CompactSixRecovery},
+\src{CompactSixShift}, \src{CompactSixEven}, \src{CompactSixLower},
+\src{CompactSixPlans}, \src{CompactScanProject}, \src{CompactScanCone},
+\src{CompactScanMass}, \src{CompactScanSimplex}, \src{CompactScanRecover}.}
+
+\subsection{Reducing the last comparison to signed matrices}
+For each of the six intervals expand the right side of
+\eqref{fc:eq:outer} in the ten common coordinates and the deviations.
+Write $p$ for the ten-vector in~\eqref{fc:eq:mass} for the rest of
+this section. We obtain
+\begin{equation}\label{fc:eq:expand}
+       C+\Delta(p^+,D)+\sum_{i=0}^9p_i L_i\cdot\delta
+                                +\delta^{\mathsf T}H\delta .
+\end{equation}
+Here $C$ is a cubic in the common coordinates, $D,L,H$ have
+entries linear in the flow columns, and $p^+=p$ except in band A.
+There append $10(u+w)$ and transfer the common mean of columns
+3 and 4 of $L$ to this coordinate in $D$. This change leaves the
+expression unchanged.
+
+There is a convenient way to verify such large expansions without
+storing a $780^3$ array. After homogenizing by $z_0$, take the
+difference of the two expressions as a sum of products of three
+linear forms. In each product at least two forms are supported
+on a fixed set $S$ of 25 columns. For $i,j\in S$ sum the six
+permutations, taking the coefficients at $i,j$ in the first
+two factors and retaining the third as a linear form $R_{ij}$,
+with the signed weight of the product. Add over all products.
+With $y_i=z_i$ on $S$ and $3z_i$ off $S$,
+\[
+          \sum_{i,j\in S}z_i z_j R_{ij}(y)
+              =6\,(\text{difference of the two cubics}).
+\]
+A monomial supported inside occurs six times. One with a variable
+outside occurs twice, since that variable must be last, and is
+tripled. Thus equality follows from $625$ linear identities.
+For instance, the A table has 167 terms on the physical side and
+checks every packed difference at digit width 234. This test
+is done before imposing any further restriction on $v$.
+
+\begin{lemma}[Combining linear prices]\label{fc:lem:cap}
+Suppose that for one coordinate pair we have a linear form $c$
+and nonnegative prices $\gamma$ on the seven available counts,
+with
+\[
+  A_{ij}\le D'_{ij}+c\cdot\delta-\gamma\cdot J,\qquad
+  c\cdot r-\gamma\cdot J_r\le K_{r,ij}\quad\text{for each }r .
+\]
+Then $A_{ij}\le D'_{ij}+\sum_r\alpha_r K_{r,ij}$.
+\end{lemma}
+\begin{proof}
+Weight the second family with the $\alpha_r$ of Lemma~\ref{fc:lem:cone}.
+Its left side sums to at least $c\cdot\delta-\gamma\cdot J$.
+\end{proof}
+
+Our aim is to replace the variable part of~\eqref{fc:eq:expand}
+by $\Delta(q,A)$ for suitable nonnegative $q$ and a matrix $A$
+linear in $q$. By Lemma~\ref{fc:lem:cap} it suffices to pay
+$\Delta(q,D')+\sum_r\alpha_r\Delta(q,K_r)$ from that variable
+part. The first inequality of the lemma is checked by potentials
+and shortfalls. The second is a rational test per pattern.
+After this replacement, the polynomial $C+\Delta(q,A)$ is
+checked by Lemma~\ref{fc:lem:cubic}.
+
+\subsubsection*{Few matches, \texorpdfstring{$v\le1/200$}{v at most 1/200}}
+Here the size of $v$ itself controls the quadratic part.
+For the first 15 entries of the normalized vectors only, we
+have $2r_3=r_{39}+r_{45}$ in zero-based indexing. Replace the
+weight of vector 3 by half that weight on each of the other two.
+There are now 66 weights $\beta_r$ of sum $v$ representing $\delta$.
+This step will be used with $\gamma=0$ only. It need not preserve
+any of the seven available counts.
+
+Lift each direction separately to 21 nonnegative coordinates,
+splitting the last six differences into positive and negative
+parts. Let $J_0$ be the map restoring the signs. Find a matrix
+$B$ entrywise at most $J_0^{\mathsf T}(H+H^{\mathsf T})J_0/2$.
+For each lifted direction $\widehat r$ check $g_r\le0$ with
+$g_r\le\widehat r^{\mathsf T}B\widehat s$ for all $s$. Therefore,
+for $\eta=1/200$,
+\[
+       \delta^{\mathsf T}H\delta\ge
+       \sum_{r,s}\beta_r\beta_s g_r
+                   \ge\sum_r\beta_r\eta g_r .
+\]
+The second inequality uses the sign of $g_r$. For the linear
+part verify
+$\sum_{j=0}^9p_j b_{rij}\le L_i\cdot r$
+on each pattern by arc potentials. Multiply by $p_i\beta_r$ and
+sum. Since the ten entries of $p$ sum to one, the two bounds
+together supply the triangular table $K_r$ obtained by combining
+opposite off-diagonal entries of $b_{rij}+\eta g_r$, keeping
+diagonal entries once, and extending by zero on the optional
+eleventh coordinate. Apply Lemma~\ref{fc:lem:cap} with $q=p^+$,
+$D'=D$ and the 66 weights. This proves sufficiency of the tests
+for this range.
+
+\subsubsection*{More matches, \texorpdfstring{$1/200\le v\le1/20$}{v between 1/200 and 1/20}}
+Use all 67 directions, including the one dropped above. Put
+\[
+    U_0=(u+w)/2,\qquad B_1=(S+S')/2,\qquad
+    I_0=(I-j+I'-j')/2 .
+\]
+Here $0\le I_0\le U_0\le v$ and $0\le B_1\le v$.
+These are the mean followed count, the mean group loss and the
+isolated part of the followed count. Use a linear map $T$ on
+the deviations giving either
+\[
+ a=T\delta=(U_0,v-U_0,B_1)
+        \qquad\text{or}\qquad
+ a=T\delta=(U_0-I_0,v-U_0,B_1,I_0).
+\]
+The former is used in A and G, the latter in C through F.
+Give the corresponding extra coordinates the values
+$20(a_j-l_j)$, where $l_j$ is the lower endpoint if that axis
+is split, and zero otherwise. Append these to $p$ to give $q$.
+They are nonnegative. Recovering the constants $l_j$ by
+$\sum p_i=1$ makes this an exact linear change on the domain.
+
+For each pattern choose a vector $b_r$ such that for every
+unordered pair, including the diagonal,
+\[
+     (Ts)\cdot b_r+(Tr)\cdot b_s
+                   \le r^{\mathsf T}Hs+s^{\mathsf T}Hr .
+\]
+Multiply by $\alpha_r\alpha_s$, sum over both orders and divide
+by two. This gives $\sum_r\alpha_r a\cdot b_r\le
+\delta^{\mathsf T}H\delta$. For each axis use a fixed direction
+$d_j$ from \src{CompactPatternAverages}. Split
+$r=\sum_j(Tr)_j d_j+r^*$. Verify individual inequalities
+$e_{ri}\le L_i\cdot r^*$ for every pattern and every $i<10$.
+Then
+\[
+    \sum_{i<10}p_i L_i\cdot\delta\ \ge\
+    \sum_{i<10}p_i\left(\sum_j a_j L_i\cdot d_j+
+                                    \sum_r\alpha_r e_{ri}\right).
+\]
+In the shifted coordinates the tables are checked by two
+identities,
+\begin{align*}
+ \Delta(q,D')&=\Delta(p^+,D)+\sum_{i<10}p_i\sum_j a_j L_i\cdot d_j,\\
+ \Delta(q,K_r)&=\sum_{i<10}p_i(e_{ri}+a\cdot b_r).
+\end{align*}
+This supplies exactly the variable part needed for
+Lemma~\ref{fc:lem:cap}, now with all seven constraints.
+
+\guide{\src{CompactPolarSlice}, \src{CompactPolarTest},
+\src{CompactScanVertex}, \src{CompactScanQuadratic}, \src{CompactScanSmall},
+\src{CompactScanTrade}, \src{CompactPatternPair}, \src{CompactPatternResidual},
+\src{CompactPatternPrices}, \src{CompactPatternBound}.}
+
+\begin{checklem}[Outer intervals]\label{fc:cert:outer}
+On each of A, C, D, E, F, G in the ordinary case the tests
+above hold for $0\le v\le.05$.
+\end{checklem}
+\begin{proof}
+In each interval the comparison uses the coefficients linked by
+the corresponding \textsf{CompactVertex} and \textsf{CompactFull}
+assemblies below. We give the checks in their order of dependence.
+\begin{enumerate}
+\item Verify the two orientations of~\eqref{fc:eq:outer} using the
+plan parameters, the mask identities, and the arc inequalities
+for the slot and run bounds. Check the identity with
+\eqref{fc:eq:expand} by the linear rows above.
+\item For the smaller range test the signed matrix lower bounds,
+the $10\cdot66$ individual inequalities per interval and the
+upper-triangular supports. For the latter there are 66 pairs
+in A and 55 elsewhere. Each linear comparison subtracts a
+nonnegative multiple of a graph inequality and nonnegative
+multiples of the available slacks, checking that all coefficients
+left over on the original columns are nonnegative.
+The six residual cubics use $72,50,75,91,106,116$ deductions,
+respectively. Their $11^3+5\cdot10^3$ ordered entries are
+nonnegative.
+\item For the larger range use two closed subintervals for
+$U_0$ in A, meeting at $.015$, and for $B_1$ in D, meeting
+at $.015$. The other four intervals need no subdivision.
+For each of the six common parts check $67\cdot68/2=2278$
+pattern pairs and $670$ individual inequalities. For each of
+the eight final tables check Lemma~\ref{fc:lem:cap} for every pair
+of its 13 or 14 coordinates. There are 798 such pairs in total.
+Check the sign of every capacity multiplier separately. Thus
+the larger range requires
+\[
+ (6\cdot2948+798)\cdot2621=48451806
+\]
+arc inequalities, $798\cdot67=53466$ rational pattern tests
+and $798\cdot7=5586$ signs. Apply the coefficient test to the
+eight residual cubics. All these tests hold with positive
+integer scales. The checks of the identities include restoring
+the shift of the split axis, adding the transpose only off the
+diagonal, and clearing the match count of each pattern.
+\end{enumerate}
+The conclusions are non-strict inequalities on the closed intervals.
+Thus the shared endpoints require no limit argument.
+\end{proof}
+
+\guide{\src{CompactVertexAComplete}, \src{CompactVertexCComplete},
+\src{CompactVertexDComplete}, \src{CompactVertexEComplete},
+\src{CompactVertexFComplete}, \src{CompactVertexGComplete},
+\src{CompactScanBands}, \src{CompactScanGoal},
+\src{CompactFullAComplete}, \src{CompactFullCComplete},
+\src{CompactFullDComplete}, \src{CompactFullEComplete},
+\src{CompactFullFComplete}, \src{CompactFullGComplete},
+\src{CompactScanThroughG}.}
+
+\begin{proof}[Proof of Proposition~\ref{fc:prop:comparison}]
+Apply Certificate~\ref{fc:cert:projection}. Certificate~\ref{fc:cert:large}
+covers $v\ge.14$. Under~\eqref{fc:eq:domain},
+Certificate~\ref{fc:cert:regions} covers all $v\ge.05$ left over,
+all exceptional cases, and $.187\le G\le.335$ in the ordinary
+case. The remaining values of $G$ lie in the six intervals of
+Certificate~\ref{fc:cert:outer}. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Completion of the fixed-block argument]
+If Proposition~\ref{fc:prop:fixed} failed, Section~\ref{fc:sec:limit}
+would give a limit with $Q<A$. Proposition~\ref{fc:prop:physical}
+makes all the requisite construction prices strictly less than
+$A$. Proposition~\ref{fc:prop:comparison} now gives
+$A\le\mathcal S(p)\le Q$, a contradiction. Thus the constants
+$k,M$ in the algorithm of Section~\ref{fc:sec:algorithm} exist.
+The exact treatment of small H counts and the gain at block
+joins then prove Theorem~\ref{fc:thm:main} for every finite word.
+\end{proof}

@@ -1,0 +1,259 @@
+\section{Building an approximation algorithm from bridges}\label{fc:sec:algorithm}
+
+Two words with the same number of hydrophobic residues can present quite
+different folding problems. In $\HH^h$ we can fill the interior of a
+three-dimensional box, losing contacts mainly at its surface. In
+$(\HH\PP)^h$ each internal $\HH$ must leave room for two distinct polar
+neighbors. Those neighbors also occupy space near other hydrophobic
+residues. On the face-centered cubic lattice every edge lies in four
+triangles, so even a single compulsory polar neighbor has consequences
+beyond its own edge.
+
+A useful way to compare the two examples is to ask how much of the
+boundary of the hydrophobic set is forced by the word. We do this twice.
+First we count incidences at the two ends of the polar runs. Then we
+follow certain nearly extremal neighborhoods until they change shape.
+This gives an upper bound against which several quite different
+constructions can compete. The key to the running time is that the
+algorithm need never decide \emph{which} construction wins.
+
+\subsection{Model and result}
+In Cartesian coordinates we use the lattice $\fcc$ of even-sum triples and the steps $\dir=\{d\in\ZZ^3:\|d\|^2=2\}$ of Table~\ref{tab:lattices}. For a fold $p$ we write $\sco_w(p)=S_w(p)$.
+
+\begin{theorem}\label{fc:thm:main}
+There exist a deterministic single-tape Turing machine with finitely
+many states and a polynomial $p$ such that on every finite word $w$ the
+machine halts within $p(|w|)$ steps and outputs a fold $x$ satisfying
+\[
+                  4\sco_w(x)\ \ge\ 3\opt(w).
+\]
+One bit encodes each input letter. Four bits encode each of the
+$\max(n-1,0)$ output steps, with the first site at the origin if $n>0$.
+\end{theorem}
+
+The three-dimensional triangular lattice of Agarwala et al.~\cite{agarwala,conference}
+is the FCC lattice in these coordinates. Their improved star construction
+gives a ratio of $3/5$ for large hydrophobic populations
+\cite[\S3.6]{conference}. Exact search for optimal FCC structures has
+also been developed, for example by Mann, Will and Backofen~\cite{cpsp}.
+Our concern is the worst-case guarantee for a linear chain, with no
+auxiliary side chains and no restriction on the length of a polar run.
+The polynomial in Theorem~\ref{fc:thm:main} can have an extremely large
+degree. The proof is an existence argument for a uniform algorithm.
+
+\subsection{Bridges and prices}
+
+Use oblique coordinates by sending
+\[
+        (x,y,z)\longmapsto(x+y,y+z,x+z).
+\]
+The inverse has coordinates $(X+Z-Y,X+Y-Z,Y+Z-X)/2$. In the oblique
+basis the allowed steps are $\pm e_i$ and $e_i-e_j$ for $i\ne j$.
+In particular every coordinate changes by at most one in a step.
+We call $z$ the height and $e_3$ the upward step.
+
+Represent a piece of $n$ residues by $n$ steps from a virtual origin.
+The occupied sites are the nonempty partial sums. The initial step
+places the first residue and is discarded when reporting a full fold.
+A \emph{bridge} is a simple piece whose occupied heights are strictly
+positive and at most the final height. The empty piece is also a bridge.
+Concatenation translates the second piece by the last displacement of the
+first. The two sets of occupied heights are disjoint, and the first
+step of the second piece supplies the joining bond. All internal
+contacts survive. A \emph{run of steps} is a nonempty straight segment
+in a single direction. Run budgets add under concatenation.
+
+For $h>0$ hydrophobic residues remove the two terminal polar tails and
+write the remaining word as
+\[
+      B(\gap)=\HH\PP^{a_1}\HH\PP^{a_2}\cdots\HH\PP^{a_h},
+                 \qquad a_h=0.
+\]
+When we cut this list, the last gap of an individual block may be
+nonzero. Define $g$ to be the number of positive entries, $\ell$ the
+number at least two and $r$ the number of maximal positive runs.
+For instance $(2,1,0,0,2,0)$ has $(h,g,\ell,r)=(6,3,2,2)$.
+For \emph{every} list, including the empty one, put
+\begin{equation}\label{fc:eq:price}
+  \prc(\gap)=29380h+5876-2926g-4338r-4464\ell.
+\end{equation}
+The coefficients come from a single correction to the FCC ceiling. For a fold of the full trimmed core, put $D_*=\sum_x d_x$ as in~\eqref{eq:commonprice}. Substitution gives
+\[
+ \prc(\gap)-5876\,\sco=1469D_*+12g+69r-57\ell .
+\]
+Thus the entire upper bound amounts to the signed inequality of Lemma~\ref{fc:lem:signed}. We use the same price on pieces for bookkeeping. The upper bound is needed only for the full core.
+
+For an integer
+$k\ge0$ let $V_k(\gap)$ denote the maximum score of a bridge for
+$B(\gap)$ with at most $(k+1)h$ runs of steps. Define
+\[
+             \gn_k(\gap)=23504 V_k(\gap)-3\prc(\gap).
+\]
+Thus nonnegative gain means achieving three quarters of the price.
+We isolate the three assertions needed by the algorithm.
+
+\begin{prop}[Few hydrophobic residues]\label{fc:prop:small}
+For each fixed $H_0$ there is a bound $b$ such that every word with
+fewer than $H_0$ hydrophobic residues has an optimum with at most $b$
+runs of steps, including a virtual first step.
+\end{prop}
+\begin{prop}[Upper bound]\label{fc:prop:price}
+For the whole list ending in zero, $5876\opt(w)\le\prc(\gap)$.
+\end{prop}
+\begin{prop}[Fixed blocks]\label{fc:prop:fixed}
+There exist integers $k\ge0$ and $M>0$ such that $\gn_k(\gap)\ge0$
+for every list of exactly $M$ nonnegative integers.
+\end{prop}
+
+The quantifier on gap lengths in Proposition~\ref{fc:prop:fixed} is
+important. There are infinitely many lists at this one block size.
+Section~\ref{fc:sec:routing} proves Proposition~\ref{fc:prop:small} by routing
+outside disjoint cubes. Section~\ref{fc:sec:upper} proves
+Proposition~\ref{fc:prop:price}. The rest of this chapter proves
+Proposition~\ref{fc:prop:fixed}.
+
+\subsection{One algorithm for all lengths}
+
+At a cut the two positive runs meeting the cut may coalesce. Thus
+$r(\gap\mathbf b)\ge r(\gap)+r(\mathbf b)-1$. All other counts
+in~\eqref{fc:eq:price} are additive, giving
+\[
+  \prc(\gap)+\prc(\mathbf b)-\prc(\gap\mathbf b)\ge5876-4338=1538.
+\]
+By concatenation,
+\begin{equation}\label{fc:eq:gain}
+ \gn_k(\gap\mathbf b)\ge\gn_k(\gap)+\gn_k(\mathbf b)+4614.
+\end{equation}
+The same inequality holds for the gains of particular bridges if
+the left side uses their concatenation. This constant gain at a cut
+will pay for an arbitrary incomplete block.
+
+\begin{proof}[Proof of Theorem~\ref{fc:thm:main} from the three propositions]
+Fix $k,M$ as above and apply Proposition~\ref{fc:prop:small} with
+$H_0=(20M+4)M$, increasing $b$ to at least one.
+Use the following two searches.
+\begin{enumerate}
+\item If $h<H_0$, maximize the score of the whole word over simple
+pieces with at most $b$ runs. Impose no height constraint. This search
+attains the optimum.
+\item Otherwise split $\gap$ from the left into $t=\floor{h/M}$ complete
+blocks and $s=h-tM$ remaining entries. For each complete block take a
+maximizing bridge with at most $(k+1)M$ runs. Concatenate them, use
+upward steps on the remainder and restore both terminal polar tails
+by upward steps before and after the resulting bridge.
+\end{enumerate}
+All joins in the second branch are between bridges. The score on the
+remaining $s$ entries is nonnegative, so their gain is at least
+$-88140s-17628$, also for $s=0$. Joining the $t$ full blocks to this
+remainder and using~\eqref{fc:eq:gain} gives gain at least
+\[
+          4614t-88140s-17628\ge0
+       \qquad(t\ge20M+4,\quad 0\le s<M).
+\]
+The tails preserve the score. Hence $4\cdot5876\sco_w(x)\ge3\prc(\gap)$
+and Proposition~\ref{fc:prop:price} proves the desired comparison.
+
+For a run budget $b'$ and a piece of length $m$, enumerate the
+$(12(m+1))^{b'}$ lists of direction--length pairs with lengths
+in $\{0,\ldots,m\}$. Zero lengths pad shorter descriptions. Reject
+length mismatches, coincident occupied sites and, for bridges, height
+violations. Rank an invalid candidate at zero and a valid one at
+one plus its score. Keep the last maximum in a fixed order. There
+is always a valid choice, including for the empty word.
+
+There are at most $n$ complete blocks. The two budgets $b$ and
+$(k+1)M$ are constants independent of $n$. A candidate uses polynomial
+space and time even with unary counters. For example, recompute the
+two partial sums for each index pair and test lattice differences
+against the twelve directions. A fixed number of tapes suffices, and
+the usual simulation by sweeps of a single tape costs polynomial
+overhead. The first two output bits indicate vanishing of the first
+and second Cartesian coordinates of a step. The last two are sign
+bits of its nonzero coordinates in order. With a third tape symbol
+for blank, even trailing zero bits are unambiguous. This proves the
+stated machine bound.
+\end{proof}
+
+\guide{\src{Target}, \src{Paper}, \src{Blocks}, \src{Stack},
+\src{Large}, \src{Reduction}, \src{Select}, \src{SearchTime}.
+The formal time proof compiles the searches, including slicing and
+output, and \src{FiniteControl} restricts the control states.}
+
+\paragraph{What changes when a loop is redistributed?}
+In panels B and C of Figure~\ref{fc:fig:walks} the same 18 H sites span 53 edges. Changing the sequence releases nine bonds. How much of the gain would one predict from the word alone? In~\eqref{eq:commonprice} the term $U$ depends only on the gap list. To compute $D_*$ we also need the placement.
+\begin{center}\small\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}
+\toprule
+Fold & $(g,\ell,r)$ & Ceiling $U$ & Loss $D_*$ & $S=U-D_*/4$\\\midrule
+B\quad One long gap & $(8,1,8)$ & $80\frac14$ & 145 & 44\\
+C\quad Alternating & $(17,0,1)$ & $81\frac34$ & 115 & 53\\\bottomrule
+\end{tabular*}
+\end{center}
+Here $U$ increases by only $3/2$. The other $30/4$ contacts come from reducing the loss. The boundary of the H set is unchanged, but its marked edges change. In B there are 16 marks and in C there are 34. Indeed $m=2g$ while the number of doubly marked sites, $b=2g-r-\ell$, goes from 7 to 33. Thus the loss changes by $-6\cdot18+3\cdot26=-30$, as the table predicts.
+\clearpage
+\subsection{Where the approximation comes from}
+
+There is a useful distinction between the algorithm and the proof
+of Proposition~\ref{fc:prop:fixed}. The algorithm enumerates short
+descriptions of bridges. To prove it succeeds, we can exhibit
+different bridges for different words, provided their descriptions
+fit the same budget. For example, if every gap is empty, folding
+a long H run back and forth through the interior of a thick slab
+is effective. When almost every gap is positive, a thin slab with
+a free outer face for every H is more useful. The difficulty lies
+in words where both demands occur together.
+
+Here is a way to navigate the longer part of the proof.
+Section~\ref{fc:sec:limit} shows that any obstruction to a fixed block
+size gives an obstruction in which many long rows have essentially
+the same local statistics. This is where the order of quantifiers
+changes. We can now study a \emph{single} limiting distribution
+of patterns. Section~\ref{fc:sec:profile} lists the bounds we will
+prove on this distribution. Three geometric ideas supply them.
+\begin{itemize}
+\item A gap of length zero gives its neighbor room to turn.
+Sections~\ref{fc:sec:layers} and~\ref{fc:sec:sheet} first match such
+gaps along a row, then look on adjacent rows for extra space.
+Independent shifts turn the resulting counts into products of
+pattern frequencies.
+\item A long H run can go deep into a slab, provided it returns
+to the surface at its other end. Section~\ref{fc:sec:runs} trades
+the contacts inside the slab against the cost of those returns.
+\item Short irregular pieces admit many possible shapes.
+Section~\ref{fc:sec:strip} shows by a finite recurrence that we can
+choose successive shapes to guarantee a prescribed total score.
+\end{itemize}
+Section~\ref{fc:sec:compare} proves that if the linear estimates
+all fail, the products from the sheet necessarily give the required
+score. It matters here that the frequencies for all constructions
+come from one word. Optimizing the estimates over unrelated sets
+of frequencies would lose precisely this information.
+
+We distinguish finite checks by the heading \emph{Certificate}.
+Each gives a precise assertion and a procedure for verifying it.
+The text includes the smaller tables. The larger arrays are part of
+the proof archive~\cite{formal}, linked at the point of use. They
+enter the proof of the guarantee only. The two searches above
+do not consult them.
+
+\notehead{Reading the three folds in Figure~\ref{fc:fig:walks}}
+Follow the dark backbone from residue 1. In A the successive
+gaps contain one, two and three polar residues, yet each detour
+returns to a neighbor of the H where it began. The four H sites
+are the vertices of a unit tetrahedron, the same local configuration
+we use to bound the score in Section~\ref{fc:sec:upper}.
+
+B and C isolate the effect of the backbone. Both words have
+the same composition and visit the same H sites in the same order.
+In B the path leaves residue 11, takes five steps out, one across
+and five back to reach residue 22. In C the corresponding two H
+sites, now at positions 15 and 17, are joined through just one P.
+Both paths earn this contact.
+The difference in score comes entirely from the nine pairs that
+are consecutive in B and separated in C.
+
+The three walks are outputs of the companion Python solver.
+It tries explicit constructions and can stop early when a score
+bound suffices. The machine in Theorem~\ref{fc:thm:main} uses the
+fixed-block search proved here. The examples illustrate the
+geometry shared by the two approaches.

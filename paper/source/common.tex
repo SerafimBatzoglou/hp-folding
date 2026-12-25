@@ -1,0 +1,123 @@
+Write $A$ for the set of H sites of a fold, $h=|A|$, $e$ for its induced edge count, $a$ for the number of maximal H runs in the word and $\delta$ for the number of lattice edges leaving $A$. On a regular lattice of degree $d$ we have
+\begin{equation}\label{eq:common}
+ S=e-(h-a)=(d/2-1)h+a-\delta/2 .
+\end{equation}
+Indeed $dh=2e+\delta$, and an H run of length $s$ uses $s-1$ of the induced edges as backbone bonds. The empty H set satisfies the identity as well. In particular the best fold minimizes the edge boundary of its H sites subject to a constraint that is easy to overlook. Every intervening subword must fit in the remaining space, with its specified length and endpoints.
+
+In the two bipartite lattices let $k$ be the smaller H population on even and odd indices. Each contact has just one end in that class. Its internal sites have at most $d-2$ contact slots each, with one extra slot at each chain end belonging to the class. Thus $S\le(d-2)k+2$, with $S=0$ when $k=0$. At a tie one can charge the class with fewer endpoints and replace $+2$ by $+1$. The square and cubic algorithms use this estimate in different ways. Their reductions use the missing slots to locate mistakes in the encoded solution.
+
+\input{nested}
+
+\section{Counting exterior sites on the triangular lattice}
+One P site can serve two H sites when it forms the middle of $\HH\PP\HH$. Two different P letters must still occupy different sites. The following count converts an edge boundary into a bound on the number of available sites, including those in holes.
+
+\begin{lemma}[Triangular exterior]\label{lem:outer}
+Let $A$ be a finite nonempty connected set of $n$ sites in the triangular lattice with $e$ induced edges. Let $b$ count the sites outside $A$ adjacent to it. In the induced planar drawing let $p$ count bounded faces other than unit triangles, and let $z$ count outside sites with all six neighbors in $A$. Then
+\[
+ b\le 3n+3-e-3p+z,\qquad z\le p .
+\]
+\end{lemma}
+\begin{proof}
+At an outside site with $j>0$ occupied neighbors, those neighbors induce a subgraph of the six-cycle. It has at most $j-1$ edges unless the cycle is full, in which case it has $j$. Summing gives at most $6n-2e-b+z$ edges with multiplicity.
+
+Count the same sum by the two sides of each occupied edge. Each side specifies a common neighbor of its endpoints. The sides whose neighbor belongs to $A$ occur in threes, one triple for each occupied unit triangle. Since the graph is induced, these triangles are precisely its unit triangular faces. Euler's formula gives $f=e-n+1-p$ of them. Thus $2e-3f\le6n-2e-b+z$, proving the first inequality. Each full six-cycle encloses a hexagonal face with its center as the only interior lattice site. Distinct centers give distinct faces.
+\end{proof}
+
+In Section~\ref{tr:sec:components} it will suffice to drop the correction $-3p+z$ and optimize over component sizes. In Appendix~\ref{app:tri} a small deficit must constrain the possible shapes of the components. Retaining the correction charges at least two units for each nontriangular bounded face.
+
+\section{A contact bound and its local losses}\label{sec:commonfcc}
+A site just outside the H set may be vacant or occupied by a P. We can forget this distinction if we remember which edges the chain uses. Color the H sites black and every other site white. Mark the backbone edges with unlike letters. The word determines both the number $m$ of marks and the number $b$ of sites incident to two marks.
+
+At a site $v$ let $O_v$ be the directions to neighbors of the opposite color and $M_v\subseteq O_v$ the marked directions. In the set $\mathcal D$ of allowed steps, the \emph{crown} of $p$ consists of $p$ and its neighbors,
+\[
+ C(p)=\{u\in\mathcal D:u=p\ \text{or}\ u-p\in\mathcal D\}.
+\]
+A mark in direction $p$ claims the incidences in $O_v\cap C(p)$. Let $\lambda$ count common neighbors of the ends of an edge, and let $\kappa$ be the maximum size of the intersection of distinct crowns.
+
+\begin{lemma}[Local loss identity]\label{lem:crown}
+On every lattice in Table~\ref{tab:lattices}, put
+\[
+ U=(d/2-1)h+a-\tfrac{\lambda+2}{4}m+\tfrac{\kappa}{4}b,\qquad
+ d_v=|O_v|+\kappa\mathbf 1_{\{|M_v|=2\}}-\sum_{p\in M_v}|O_v\cap C(p)|.
+\]
+Each loss $d_v$ is a nonnegative integer and
+\begin{equation}\label{eq:lossall}
+ 4(U-S)=\sum_v d_v=2\delta-(\lambda+2)m+\kappa b.
+\end{equation}
+The constants and ceilings are
+\[
+\begin{array}{l|ccc|l}
+ &d&\lambda&\kappa&U\\ \hline
+ \text{Square}&4&0&0&h+a-m/2\\
+ \text{Triangular}&6&2&2&2h+a-m+b/2\\
+ \text{Simple cubic}&6&0&0&2h+a-m/2\\
+ \text{FCC}&12&4&3&5h+a-3m/2+3b/4 .
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+A site has at most two marks. Their claims lie in $O_v$ and overlap in at most $\kappa$ directions. Hence $d_v\ge0$. Summing $|O_v|$ gives $2\delta$. A marked edge claims its own two incidences. Each common neighbor contributes exactly one more, at the endpoint of opposite color. Thus every mark accounts for $\lambda+2$ claims. Only finitely many terms are nonzero. Substitute~\eqref{eq:common}.
+
+On either bipartite grid the crowns are singletons. On the triangular lattice the six neighbors form a cycle, so the crowns are three consecutive sites and intersect in at most two. In FCC fix $p=(1,1,0)$. Its neighbors in $\mathcal D$ are $(1,0,\pm1),(0,1,\pm1)$. Listing $q\ne p$ gives
+\[
+\begin{array}{c|rrrr}
+ \|p-q\|^2&2&4&6&8\\ \hline
+ \text{number of choices of }q&4&2&4&1\\
+ |C(p)\cap C(q)|&3&2&1&0 .
+\end{array}
+\]
+Signed permutations give every $p$.
+\end{proof}
+
+\paragraph{The parity refinement.}
+On a bipartite grid fix either index parity and let $A_c$ be its H sites. Write $e_c$ for the number of chain ends among them, counting a one-letter chain twice. Each contact has one end in $A_c$, and $d_v=|O_v|-|M_v|$ counts unused contact slots at $v$. Consequently
+\[
+ S=(d-2)|A_c|+e_c-\sum_{v\in A_c}d_v .
+\]
+Charging the smaller class recovers the estimates at the start of this chapter.
+
+\paragraph{The two lattices with triangles.}
+For a word beginning and ending in H, let $g$ count positive gaps between successive H letters, $\ell$ the gaps of length at least two, and $r$ the runs of positive entries in the gap list. Then $a=g+1$, $m=2g$ and $b=(g-r)+(g-\ell)$. A doubly marked H lies between positive gaps, and a doubly marked P fills a singleton gap. With $D_*=\sum_v d_v$ the two specializations read
+\begin{equation}\label{eq:commonprice}
+\begin{aligned}
+ S_{\rm tri}&=2h+1 &&{}-\tfrac12(r+\ell) &&{}-\tfrac14 D_*,\\
+ S_{\rm FCC}&=5h+1-\tfrac12g &&{}-\tfrac34(r+\ell) &&{}-\tfrac14 D_* .
+\end{aligned}
+\end{equation}
+In each row the losses refer to the fold on that lattice. The same statistic $r+\ell$ penalizes starting a run and extending a gap beyond one P. Chapters~\ref{ch:tr} and~\ref{ch:fc} use this cost to compare their constructions with arbitrary folds.
+
+\paragraph{Reading equality.}
+At most $4(U-S)$ sites have positive loss. At every other site the marks cover $O_v$. If there are two marks, their claims must also overlap in exactly $\kappa$ directions. On either lattice with triangles this forces their other endpoints to be adjacent. The FCC reduction uses this constraint to follow a turn along an interface. The triangular reduction keeps the terminal P letters and applies~\eqref{eq:lossall} directly to count alternating blocks. See Sections~\ref{sec:tri} and~\ref{sec:fcc}.
+
+\section{Preserving a fixed number of contacts in space}\label{sec:truncate}
+Large length need not mean large optimum. For instance $\HH\PP^{2s}\HH$ has optimum one on all four lattices for every $s\ge1$, by the turn used in Proposition~\ref{prop:approx}. An additive error in a construction can therefore survive at arbitrarily large input lengths. The two spatial routing arguments give a useful common conclusion.
+
+\begin{proposition}[Truncation in space]\label{prop:truncate}
+Fix an integer $K\ge0$. On either spatial lattice a polynomial-time algorithm returns a fold of score at least $\min\{K,\OPT\}$ on every word.
+\end{proposition}
+\begin{proof}
+Take an optimum and mark the endpoints of any $\min\{K,\OPT\}$ of its contacts, together with the ends of the chain. We need only preserve adjacency between those marked times. The cases of zero or one letter are immediate. On the simple cubic lattice Lemma~\ref{cu:lem:runs} bounds the required number of straight runs by a function of $2K+2$.
+
+On FCC let $m=2K+2$ and take the threshold $t(m)$ from Lemma~\ref{fc:lem:separated}. If two consecutive marks are separated by at least two but fewer than $t(m)$ steps, mark all intermediate times and replace $m$ by $m+t(m)$. This maintains the bound on the number of marks and destroys one nonunit interval, creating only unit intervals. Even if the threshold increases, at most $2K+1$ such operations are possible. At termination the lemma gives at most $t(m)$ runs per interval. Maximizing the product $m\,t(m)$ over these finitely many stages gives a bound depending only on $K$.
+
+In either case enumerate all lists of directions and positive run lengths up to the resulting bound, with lengths summing to $n-1$. Check simplicity and return a highest-scoring survivor. With $n\ge2$ and a budget of $R$ runs there are at most $\sum_{j=1}^{\min(R,n-1)}d^j\binom{n-2}{j-1}$ lists, a polynomial bound for fixed $K$. The redrawn walk is represented, so no choice of marks has to be guessed.
+\end{proof}
+
+For example, a spatial guarantee $S\ge\rho\OPT-c$ with $c\ge0$ gives an all-input guarantee $\rho-\epsilon$ for any fixed $\epsilon>0$ and $0\le\rho\le1$. Take the better of that fold and Proposition~\ref{prop:truncate} with $K=\lceil c/\epsilon\rceil$. Below $K$ the latter is exact, and above it the additive error is absorbed. To achieve the precise constants of Theorem~\ref{thm:positive} the spatial chapters use their own cutoffs and keep track of the slack at the transition.
+
+\input{cuts}
+
+\subsection*{A guide to the algorithmic proofs}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Chapter & How a walk is built & How the comparison closes\\\midrule
+\ref{ch:sq}~~Square & Place two arms by intervals, then exploit consecutive H pairs. & Split by the smaller parity count. The intermediate cases require integer scores.\\
+\ref{ch:tr}~~Triangular & Extend a partial walk while reserving room to expand polar gaps. & Transfer a bound along every gap list and refine the short lists by component sizes.\\
+\ref{ch:cu}~~Simple cubic & Try a mixed and a circular arrangement of centers. & A common price forces at least one of the two scores to be large.\\
+\ref{ch:fc}~~FCC & Concatenate bridges found by searches over a bounded number of runs. & Compare the gains of different arrangements using frequencies in subblocks.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Only the constructive side restricts the walk. An optimal competitor can use every legal site and turn.

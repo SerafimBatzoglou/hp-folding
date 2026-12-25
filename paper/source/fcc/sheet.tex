@@ -1,0 +1,538 @@
+\section{A sheet with transverse detours}\label{fc:sec:sheet}
+
+An infinite slab $y=0,1$ gives each site six neighbors on its own
+face and three on the other. It would give $9/2-1+G$ contacts per H
+if the gaps could all be routed outside it. Each unmatched long needs
+a second ray. There is often a free ray on the next level. When that
+fails we can still route two gaps together, sacrificing at most one
+H site. The point of this section is to bound the \emph{joint} cost
+of these sacrifices. We first give the construction yielding the
+simple product bound in Proposition~\ref{fc:prop:physical}. We then keep
+track of the contacts that it discards.
+
+\subsection{Sliding the rows}
+Use $s$ levels, two rows per level, in the order of
+Section~\ref{fc:sec:layers}. Number the $2s$ rows from zero in chain
+order. Choose independent offsets $\delta_k$ uniform in $[0,t)$
+on the integers. The H at abscissa $X$ in row $k$ is given index
+\[
+ kw+\delta_k+
+ \begin{cases}
+ X&\text{if increasing},\\
+ w-1-X&\text{if decreasing}.
+ \end{cases}
+\]
+These formulas have room for motion at the ends. At a right turn
+split $2w-2+\delta_{k+1}-\delta_k$ as equally as possible between
+the two right abscissas, giving the larger to face zero. At a left
+join split $\delta_k-\delta_{k+1}$, giving the larger to the old
+level. The indices increase by one across every join. Fix the two
+outer abscissas by indices $0$ and $h-1$. All rows contain
+$[t,w-t-1]$ once $w\ge2t+6$. All end lanes stay outside this common
+interval. Discarding $O(t+1)$ columns per row and a bounded number
+of whole levels in a count costs $O(st+w)=o(h)$.
+
+For planning repairs, read both rows of each odd level in reverse,
+using the backward matching there. This makes the direction of repair
+on each face independent of height. Reverse those paths back for
+assembly. With $u=2y-1$, index a gap by its \emph{destination}
+station $(X,y,z)$. Its starting station has abscissa $X+u$. Write
+$a$ for advancement by one gap and $d$ for the transverse move
+to the row at height $z-u$. In coordinates $(-uX,-uz)$ these are
+the two positive unit translations. The three tips
+\[
+ A_0=(X,y+u,z),\qquad C_0=(X,y+u,z-u),\qquad
+ B_0=(X+u,y+u,z-u)
+\]
+are the home tip, the target tip at $d$, and the preceding tip
+at $j=da^{-1}$. All rays extend in direction $u e_2$.
+
+Use sans serif letters locally for the tests in one scan.
+Let $\mathsf D$ mean unmatched long, $\mathsf M$ reserved as in
+Section~\ref{fc:sec:profile}. Supply every $\mathsf D$ with
+$A_0,C_0$ when $d$ exists and is unreserved in the receiving scan
+and the column is interior. No two visitors coincide since $d$ is
+injective, and a home user requires a reservation. Long gaps with
+a horizontal match still use that match. At a cut give a long end
+gap an exterior spare when needed.
+
+When the request fails, pair it with the next gap and advance two
+positions. A $\mathsf D$ is always followed by a positive gap in
+the scan. If both are long, run the intervening string, \emph{including}
+the middle H, on the two home rays. If the second is single, end the
+first ladder with the middle H on the second tip, then put the P of
+the single at the vacated station. These use only resources of the
+pair and cost a bounded number of runs. Consume the partner even if
+it would itself have requested a spare. At the last step the exterior
+spare avoids any need for a partner. The surviving stations and the
+turns form one simple path by the disjointness proof of
+Section~\ref{fc:sec:layers}.
+
+In the common interior a skipped station requires $\mathsf D$ here
+and $\mathsf M$ at $d$. Thus by Lemma~\ref{fc:lem:shift} its probability
+is at most $x\mu+o(1)$, uniformly in the column. Every missing station
+costs at most nine edges. Taking expectations in~\eqref{fc:eq:credit}
+and using that $V_s$ dominates every choice gives
+\begin{equation}\label{fc:eq:simple}
+              Q\ \ge\ \tfrac72+G-9x(G+v).
+\end{equation}
+
+\guide{\src{SlideIndex}, \src{SlideSeal}, \src{Lineup}, \src{ElbowRow},
+\src{Booking}, \src{Retrace}, \src{ScanFrame}, \src{Alternating},
+\src{Trial}, \src{SlidePairs}.}
+
+\subsection{The cost of adjacent losses}\label{fc:sec:debit}
+Use ordered edge units until the end of the section. For a rectangular
+reference set of stations $S$, deletions $D'$, retained stations
+$K'=S\setminus D'$ and credited exterior H sites $E'$, we have
+\begin{equation}\label{fc:eq:holes}
+ V(K'\cup E')\ge V(S)-18|D'|+V(D')+V(E')+2e(E',K').
+\end{equation}
+Here $e(E',K')$ counts edges across the two sets. This follows by
+summing degrees in $S$ over $D'$ and correcting for edges counted
+twice. One can use just the common rectangle for $S$, charging all
+of its margin as deletions.
+
+When a pair has a single partner, the H moved to $(X-u,y+u,z)$
+touches the retained next station and $q=(X-u,y,z+u)$. If $q$ is
+deleted, take instead the old edge from the deleted station to $q$
+in $V(D')$. No reverse claim on this edge is possible since $u$ is
+fixed on the face. Thus every such pair recovers four units. Between
+two deleted stations keep the residual capacity
+\[
+ \ind{\text{old sites touch}}+
+ \ind{\text{both moved H's credited and touching}}-
+ \ind{\text{old edge spent on either refund}} .
+\]
+This is nonnegative. A vertical edge to $d$ has at least one unit,
+two if both moved. A diagonal to $j$ pays if the source moved or the
+target did not move. Indeed only the target can spend that edge,
+and if both moved their new sites are adjacent. Each of the three
+opposite-face directions pays one. They go to $(1-y)$ with
+$(X,z)$ unchanged, or $X$ changed by $u$, or $z$ changed by $u$.
+
+Let $b,b'$ be the current and next bits of $\mathsf D$ facing
+$\mathsf M$, and $\sigma$ the bit that the next gap is single.
+Let $p,q'$ mark pair starts at the preceding and current positions.
+We will also allow cancellations $c$ of blocked requests when $p=0$.
+Then $q'=b(1-c)(1-p)$, $c\le b$, $cp=0$, $\sigma b'=0$. The useful
+identity is
+\begin{equation}\label{fc:eq:rebate}
+ (18-4\sigma)q'+9pb+(9+5\sigma)c+J
+                 =18b-4b\sigma-9bb'+9q'b' .
+\end{equation}
+Here $J=0$ except at $b=1,b'=0$. There it is $9(1-\sigma)$ on
+cancellation, $9-4\sigma$ if consumed by the previous pair, and zero
+otherwise. Substitution in the three cases proves the identity.
+The two terms $9pb,9q'b'$ cancel in the row sum, up to the ends.
+
+Write $v_i(P)$ for the rate of a test in scan $i$, $w_i(P)=v_{1-i}(P)$,
+and $\langle\cdot\rangle$ for the average over $i=0,1$. Juxtaposition
+of consecutive tests in a word such as $\mathsf{DD}$ means that the
+second is applied one step later. Denote the single-successor test
+by $\mathsf S$. The mean provision on the right of~\eqref{fc:eq:rebate}
+is therefore the average of
+\[
+ P_i=18v_i(\mathsf D)w_i(\mathsf M)
+ -4v_i(\mathsf D\cap\mathsf S)w_i(\mathsf M)
+ -9v_i(\mathsf{DD})w_i(\mathsf{MM}).
+\]
+In particular the pair discount does not assume independence along
+a row.
+
+\subsection{Four ways to keep a station}
+Let $\mathsf F$ be the first $\mathsf D$ in a run of them. Subscripts
+$1,L$ distinguish single and long successors. Let $\mathsf T$ be
+a single with unreserved predecessor, $\mathsf B=\mathsf M\setminus
+\mathsf T$ and $\mathsf Y$ a positive gap outside $\mathsf F,\mathsf T$.
+Every $\mathsf D$ has a $\mathsf Y$ successor. Separate each ray into
+its tip and the ray above the tip. The following changes are made
+together.
+\begin{enumerate}
+\item \emph{Bypass.} An $\mathsf F$ facing $\mathsf T$ uses the
+preceding base $B_0$, the part above $C_0$ and its own ray. Use
+$B_0,A_0$ as first and last P. For the remaining P's use the ladder
+on the tips one step above $C_0,A_0$. With two P's join directly,
+with three use the elevated common neighbor.
+\item \emph{Lift.} An $\mathsf F$ facing two unreserved columns
+at $j,d$ uses $B_0,C_0$ instead of $A_0,C_0$. An $\mathsf F$ one
+level upstream may now take its vacated column.
+\item \emph{Release.} A matched long with unreserved target and
+successor outside $\mathsf D$ changes to a transverse spare. An
+$\mathsf F$ may now use the released zero. The owner was either the
+preceding or the following gap, uniquely.
+\item \emph{Vacancy.} In three successive rows with
+$\mathsf F_1,\mathsf F_L,\mathsf Y$ in the same column, the middle
+row has a two-long pair leaving its central station empty. Route
+the first long on the original pair of rays, ending back at its
+station. The P of the single can visit the empty station en route
+to the next H.
+\end{enumerate}
+The first three rules precede greedy pairing. The last is a replacement
+after pairing. Its single partner could never start a pair, so it
+has exactly the effect of a cancellation in~\eqref{fc:eq:rebate}.
+The horizontal owner changes its spare even if this will yield no
+useful release. The same convention applies to lifts.
+
+Here is why the adjacent-column choices do not create a second
+conflict. At a first miss there is no preceding miss to compete for
+$B_0$. A matched predecessor changing its spare is excluded by the
+successor condition. At a fresh single the predecessor cannot consume
+the single, and the upper ray is free. A lifted miss is never a
+partner. Its own ray is entirely free. A released zero has no
+other owner. A vacated central station is used by neither half of a
+two-long repair, and determines the unique visiting single. Keep these
+rules a fixed number of steps away from the margins and require all
+their guards there. At the boundary simply withhold the extra grants.
+The formal construction assigns to each job its initial station, its
+exterior resources and any internal station used. The last station
+belongs to the next job. Pairwise uniqueness of these assignments
+proves simplicity by concatenation.
+
+\guide{\src{SecondEdge}, \src{EdgeFund}, \src{Diagonal}, \src{Rebates},
+\src{Solo}, \src{Duo}, \src{PatchSheet}, \src{LiftRule}, \src{ReleaseRule},
+\src{Vacate}, \src{Cancellations}, \src{BaseLedger}.}
+
+\subsection{Which edges can be spent together?}
+The following accounting gives the first part of the sheet polynomial
+explicitly. It illustrates the two main hazards of the calculation.
+An edge may disappear when we improve the placement of an endpoint,
+and an attempted repair may already have been consumed by a previous
+one.
+
+Call a position a candidate if it is $\mathsf F$ facing $\mathsf B$.
+Unless canceled by lift, release or vacancy it is deleted, because
+no previous repair can consume it. Temporarily count all candidates.
+On vertical and diagonal pairs of first misses, respectively, claim
+the following triples, in order of rows. The last factor is the test
+at the target of the second position.
+\[
+\begin{array}{c|cc}
+d&(\mathsf F,\mathsf F,\mathsf B)&
+    (\mathsf F_1,\mathsf F_1,\mathsf B)\\
+j&(\mathsf F_1,\mathsf F,\mathsf B)&
+    (\mathsf F_L,\mathsf F_L,\mathsf B)
+\end{array}
+\]
+Give two ordered units per occurrence. The vertical source faces
+a blocked first miss, so only vacancy could cancel the source, and
+then only the first claim is possible. In the diagonal case the
+aligned target is the $\mathsf Y$ successor of the second position,
+so the source survives. The diagonal test is exactly sufficient for
+the edge credit in Section~\ref{fc:sec:debit}. Across faces count one
+unit from each candidate to each opposite candidate. If
+$r_i=v_i(\mathsf F)w_i(\mathsf B)$ this contributes $r_i(2r_i+r_{1-i})$.
+
+For a cancellation on three rows with tests $a_0,b_0,c_0$, write
+$p_0=v_i(a_0)w_i(b_0)v_i(c_0)$ and $q_0$ for the same product with
+$a_0$ intersected with $\mathsf S$. The four triples are
+\[
+\begin{array}{c|ccc}
+ &a_0&b_0&c_0\\\hline
+\text{lift}&\mathsf F&\mathsf F&\text{preceding and current free}\\
+\text{release left}&\mathsf F&\text{zero assigned left}&\text{free at owner}\\
+\text{release right}&\mathsf F&\text{zero assigned right, owner followed by no }\mathsf D&
+ \text{free at owner}\\
+\text{vacancy}&\mathsf F_1&\mathsf F_L&\mathsf Y
+\end{array}
+\]
+For the left owner the zero itself excludes a following miss.
+By~\eqref{fc:eq:rebate} give $9p_0+5q_0$ and subtract
+\[
+ 2\big((2p_0+q_0)w_i(\mathsf F)+
+ p_0(2v_i(\mathsf F)w_i(\mathsf M)+w_i(\mathsf F)v_i(\mathsf M))\big)
+\]
+and a further $2p_0$ for vacancy. Indeed an incoming vertical or
+diagonal edge needs a first miss upstream, a second vertical credit
+also needs a single successor here, and an opposite candidate needs
+at least a first miss facing a reservation. These are upper bounds
+on the disappearing claims, even if both ends disappear. Bypass
+precedes the definition of a candidate, so its entire
+$9v_i(\mathsf F)w_i(\mathsf T)+5v_i(\mathsf F_1)w_i(\mathsf T)$
+is available. Subtract $P_i$ from the total. Each product here
+uses distinct rows and follows from Lemma~\ref{fc:lem:shift}.
+
+\notehead{Edges with a later miss}
+Write $\mathsf L$ for a noninitial miss, $\mathsf I$ for one
+followed by a miss, and $\mathsf K$ for a first miss followed by a
+miss. In this paragraph $\mathsf I\subseteq\mathsf L$. Use only
+deleted pairs with an endpoint outside $\mathsf F$. On the same
+face require that the source is initial, has a miss successor or
+faces $\mathsf L$, and for a diagonal require a long successor at
+its destination. Across a change of both face and height require
+that each end is initial or faces $\mathsf T$. These restrictions
+reserve at most one unit per orientation and will bound the cost
+of later changes.
+
+For a source $\mathsf I$ count one ordered unit when the next two
+rows show either $(\mathsf I,\mathsf{MM}\cup\mathsf T)$ or
+$(\mathsf K,\mathsf Y)$. The source or its successor is deleted
+since it faces a miss. In the next row the center or both its
+neighbors are deleted. A fresh target there forces the center by
+the unreserved predecessor. Thus a vertical or diagonal edge
+is available from the source or its successor, with the required
+long successor in the diagonal case. Summing over the two possible
+origins and translating costs a factor two, absorbed by the two
+orientations. For an $\mathsf F$ source count two units if it faces
+a third or later miss facing $\mathsf M$, or a second miss facing
+$\mathsf T$. The source is deleted and the next row supplies the
+center or the preceding deletion. These two classes of sources
+are disjoint.
+
+Across faces form three disjoint tests on a position and its target,
+\[
+ A'=(\mathsf L,\mathsf T),\quad
+ B'=(\mathsf I,\mathsf{MM}\setminus\mathsf T),\quad
+ C'=(\mathsf F,\mathsf Y).
+\]
+The first and last force a deletion. The middle forces the center
+or both neighbors to be deleted. At equal height count every ordered
+combination except $(C',C')$, giving one unit unless the source
+has $B'$, when we give half. If deleted, it can use the aligned or
+tilted neighbor across the face. Otherwise transfer the half to the
+successor. That successor cannot claim a full unit because it is
+noninitial with a reserved preceding target. Thus at most two halves
+arrive at a site. At unequal height take just $(A',A'),(A',C')$ and
+$(C',A')$. This completes the count on the reference placement.
+The nonlocal quantity $J$ remains unused.
+
+\guide{\src{OrderedDebits}, \src{NetPrice}, \src{EdgePrice},
+\src{FoundationPrice}, \src{RunPairs}, \src{HalfClaim}, \src{FullClaim},
+\src{SideCarry}, \src{SidePrice}.}
+
+\subsection{Restoring sites and using the end of a run}
+Define the load of a deleted station to be the sum of the reserved
+edge credits incident to it, counting the two forward and two backward
+directions on the same face and all three opposite directions. Only
+a vertical edge between two initial single-partner repairs can carry
+two units. For \emph{any} set $P$ of restorations the lost ordered
+credits have mean at most
+\[
+                 2\EE[\ind{P}\,\mathrm{load}].
+\]
+This follows by reversing each incoming direction in the sum.
+It requires no locality assumption on $P$. Filter the deletion set
+and the moved sites by the same restorations. All credits on surviving
+pairs remain valid, while a restored station saves $14$ or $18$
+according as the partner is single or long.
+
+Here are the next additions, all in ordered units.
+\begin{enumerate}
+\item A noninitial last miss with a single partner can use a lifted
+target, a donated zero or the vacancy test. A last miss with a
+matched long partner can use the first two. Apply the earlier
+changes also to these noninitial ends. They do not alter any later
+pair since the successor is outside $\mathsf D$. At a deleted such
+site neither outgoing same-face direction nor the height-changing
+opposite direction is charged and the two incoming charges are
+at most one each. The load is at most four. Thus $14-8$ or $18-8$
+is available. At an undeleted site the balance $J$ alone supplies
+five or nine, including an initial canceled long end. Give the
+smaller amounts five and nine throughout.
+\item Also give nine when a miss with a miss successor faces a
+reserved zero with free successor and the previous owner can
+donate. This owner must be to the left. The following request
+succeeds, so the two pairing phases agree from then on. The zero
+and its predecessor are outside $\mathsf D$, giving the same load
+bound. For exactly two misses facing two $\mathsf Y$ positions
+the second was consumed, cannot receive either restoration and
+can spend five from $J$.
+\item \emph{Exchange.} Require a single at the target, with any
+preceding miss there facing a free slot. Use either the middle of
+three misses with next target free, or a miss followed by a matched
+long with no miss immediately upstream. At an actual deletion the
+single starts its own job, and the long partner has a horizontal
+or transverse spare. Send the single into the empty station and
+the middle H of the pair to $C_0$, using $A_0,C_0$ for the first
+long and the partner's spare for the second. The extra H touches
+both stations of the single. Different exchanges have distinct
+tips. Neither the partner nor an upstream vacancy needs the new
+sites. Give four units. At a consumed end $J=9$ covers both
+this and the possible earlier five.
+\end{enumerate}
+
+There are more ways to recognize a consumed end. In a run of three
+misses facing a run beginning with two misses, a lift at the first
+forces the second to start a pair if the next two targets are reserved.
+In an exact run of four facing four reservations with both outside
+targets in $\mathsf Y$, the first and third start pairs. Each
+specified end has five units to spare. More generally start a
+streak of two or four blocked requests at a known deletion. Its
+last request is consumed. Require the last target safe
+($\mathsf Y$), no blocked successor, and exclude the ends already
+paid. A preceding grant, bypass or lift can fix the phase at the
+start. These tests are taken at the \emph{right} end to check
+that no two qualifying streaks spend the same five units.
+
+\guide{\src{BondCaps}, \src{Restoration}, \src{TerminalLoad},
+\src{EndPayment}, \src{ZeroPrice}, \src{SwapLegal}, \src{ExchangeMasks},
+\src{RunTradePrice}, \src{IsolatedSound}, \src{EvenExclusions}, \src{EvenSound}.}
+
+\subsection{The finite sheet calculation}\label{fc:sec:sheetcert}
+Two last changes move polar sites along a row or to its other
+neighboring level. We specify the finite data by their numbered
+tables in the proof archive. In particular the displayed examples
+of tests above can be used without having to guess which of several
+overlapping discounts takes priority.
+
+\begin{checklem}[Sheet table]\label{fc:cert:sheet}
+Use the Boolean expressions of \src{WindowBook}, with the column
+identifications of \src{ColumnPolynomial}. For a mask $k$ in
+orientation $i$ give its rate the column number
+\[
+ \kappa(i,k)=
+ \begin{cases}24+286i+k&k<286,\\
+ 596+92i+k-286&k\ge286.\end{cases}
+\]
+Let $z_{\kappa(i,k)}$ be the expectation of that test on a
+seven-symbol arc of~\eqref{fc:eq:flow}, read in orientation $i$.
+Let $\mathcal T$ be the signed list in \src{SheetTable}. Then
+\begin{equation}\label{fc:eq:sheet}
+        Q\ge\mathcal S(p)=\tfrac72+G+
+              \tfrac18\sum_{(c,I)\in\mathcal T}c\prod_{j\in I}z_j .
+\end{equation}
+Repeated factors are retained.
+\end{checklem}
+
+\begin{proof}
+We give the verification procedure, including how it handles runs
+longer than a test window.
+
+\notehead{Passing a slot}
+On a sequence of consecutive requests one can pass the preceding
+transverse base to the next job by replacing an ordinary ladder
+by a shifted ladder as in bypass. A lift can begin such a sequence.
+At its end a transverse route may give up its home column. A
+two-gap job can then split, returning its middle H to the slab
+and resuming its partner as a single or a transverse long. The
+table in \src{RelayTable} checks nine roles. For each new station,
+base or upper ray it specifies the old owner and the allowed recipient.
+Verify that the required token is in the owner's stock, that it has
+only one destination and that the two roles of a split agree. A
+finite chain of these permissions gives the desired slot by induction
+from the start of the chain. All permitted intermediate passes can
+be made, even if a final job declines the slot. This proves
+simultaneous availability.
+
+The retained passes have lengths $2,3,4$. The tests in
+\src{TransferPatterns} require the last deletion to be initial or
+the end of a triple with its phase forced. The latter case occurs
+only at length four. The shifted version in \src{ShiftPatterns}
+has a single at the target and forces a noninitial deletion. In
+this version suppress any exchange at the split. The incident
+load calculation improves because among consecutive possible
+incoming deletions at most one is present. The same holds across
+the two equal-height opposite edges. With both outgoing neighbors
+absent the load is at most four, at most three at a noninitial
+source, further reduced for each tested empty neighboring row.
+After the earlier payments these tests give five units for an
+ordinary pass, and six plus twice the number of tested absences
+for a shifted one, leaving two more in reserve in the latter case.
+
+\notehead{The other side}
+For a remaining pair try the two rays one level opposite $d$.
+Route the first long on its own and the translated ray, moving
+the middle H to the translated successor tip. From there return
+on the second ladder to the successor's ordinary entrance. If a
+single occupied the second translated base, move its P into the
+vacated station. The tests on this near row require the first slot
+free and the second free or single. On the next, far row the
+clearance test at $j$ excludes a long here, a miss next, and a
+single preceded by two misses. Use two such tests for a fixed
+start and three when either member could be the start. The far
+tests exclude transfers into those slots, including the end of a
+pass, which requires two consecutive misses. Translating an
+extra ray back gives an original resource of the pair, proving
+uniqueness. Three retained neighbors of the new tip pay six units.
+Remove its old tip from the moved-site account first. Replacing
+an old single-partner refund or foregoing an exchange costs four.
+The vertical and diagonal credits that could use the old tip
+require initial single-partner repairs and are excluded by the
+remaining guards.
+
+The $66$ alternatives of \src{SideRules} have fields for source,
+target, whether the start is fixed, an optional third-row guard
+and a payment. Their groups have sizes $37,21,8$. Check the
+$7\cdot60\cdot32=13440$ source, target and guard summaries for
+uniqueness and the implications just given. The two extra rows
+are checked separately. If a consumed partner asks for $x'$,
+move $\min(3,x')$ of the request to the pair start. Translation
+preserves its mean. The combined request at the start fits the
+net six units or the two reserved units of a shifted pass.
+Only a consumed long end can ask for more than three. Its nine
+remaining units cover the earlier five and the excess.
+
+\notehead{Expansion}
+For every finite sheet use only jobs with all the permissions
+on the actual rows. The physical argument above gives one legal
+walk, with a bounded number of straight runs per gap. The payment
+tests imply the permissions away from a fixed margin. The omitted
+margin has vanishing density. In the mean all shifts of a single
+test are equivalent. Combine tests on the same row before applying
+Lemma~\ref{fc:lem:shift}, using at most the five relative levels
+$0,1,2,-1,-2$. Every resulting one-row expression fits a
+seven-symbol window, with possibly different anchors. For example,
+the charge $-18v_i(\mathsf D)w_i(\mathsf M)+
+4v_i(\mathsf D\cap\mathsf S)w_i(\mathsf M)$ gives the two
+coefficients $-28,-8$ after separating a long successor and
+converting the parity mean of ordered units to eighths of a contact.
+In scan zero these terms have column lists $(24,311)$ and $(28,311)$.
+
+The signed expansion has the following sizes, counting both
+scan orders.
+\[
+\begin{array}{lr}
+\text{Through exchanges and the three- and four-run tests}&116\\
+\text{Isolated pairs and further even streaks}&18+26\\
+\text{Ordinary and shifted passes}&6+48\\
+\text{Side changes}&132\\\hline
+\text{Total}&346
+\end{array}
+\]
+Sort the factors of each term, then sort the terms. Equality with
+$\mathcal T$ is a finite integer comparison. The entries use $161$
+masks in each orientation and have degree at most five. This
+establishes~\eqref{fc:eq:sheet}.
+\end{proof}
+
+\guide{\src{UpgradeBudget}, \src{RelayLegal}, \src{RelayVerified},
+\src{SideEdges}, \src{FarQuiet}, \src{SideExclusions}, \src{SideCheck},
+\src{SideTotal}, \src{SideRatesFull}, \src{WindowFixed},
+\src{SheetPolynomial}, \src{ListedPolynomial}, \src{ColumnPolynomial}.
+The \filelink{PAYMENTS.md}{payment notes} index the individual local
+proofs, including their boundary conditions.}
+
+\begin{example}[A periodic gap list]\label{fc:ex:period}
+The following calculation illustrates the size of the corrections.
+Evaluate the two sheet bounds on the periodic list
+\[
+                         1,\ 2,\ 0,\ 2,\ 1,\ 0,\ 0 .
+\]
+The rates are $G=4/7$, $R=L=2/7$. In the middle triple $202$
+the forward scan uses the first two gaps and the backward scan
+uses the last two. This gives $v=x=1/7$ and $\mu=5/7$.
+The simple estimate~\eqref{fc:eq:simple} is $309/98$, about $3.153$.
+It falls short of the target $A$, about $3.216$.
+
+The symbol numbers of Section~\ref{fc:sec:profile} are
+$7,13,1,10,7,3,3$. For each of their seven rotations find the
+corresponding row of \texttt{windows.csv}. Give each column listed
+in that row a contribution of $1/7$ to its rate. For example the
+two scans each have one miss and five reservations, so
+$z_{24}=z_{310}=1/7$ and $z_{25}=z_{311}=5/7$. Neither miss has
+a long successor. Thus the negative quadratic terms sum to
+$-7(1/7)(5/7)=-5/7$. The positive quadratic terms that survive are
+the pairs $(29,317),(30,317)$ and their reversals. Each factor
+is $1/7$, so these add $2(18+10)/(8\cdot49)=1/7$. Grouping the
+remaining terms in Section~\ref{fc:app:sheet} by degree gives
+\[
+ \mathcal S=\tfrac72+\tfrac47
+ \underbrace{-\tfrac47}_{2}
+ +\underbrace{\tfrac{33}{343}}_{3}
+ +\underbrace{\tfrac{3}{343}}_{4}
+ +\underbrace{\tfrac{9}{16807}}_{5}
+ =\tfrac{121195}{33614}\simeq3.605 .
+\]
+In this example the single-partner refunds and the positive
+quadratic terms alone already suffice.
+\end{example}

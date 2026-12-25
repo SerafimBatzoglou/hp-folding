@@ -1,0 +1,169 @@
+\section{A finite proof of the local payment bound}\label{cu:app:trial}
+
+We finish \cref{cu:lem:payment} using only integer inequalities. No lattice
+walks are needed for this calculation. Suppose a short piece fails at positive payment
+\(v\), so its excess \(3a-p\) is at least \(10v\).
+Call a target of size at least three a \emph{mark}. Other targets
+contribute zero excess, so there is at least one mark.
+
+\subsection{Uniform bounds}
+Number marks from 1. Write \(b_j\) for the number of sites through
+mark \(j\), including the loan if present, \(y'_j\) for its size,
+\(v_j\) for the optimum through that site, and \(E_j\) for the
+cumulative excess. Prefix optima use the original action data,
+including the direct bits. They are nondecreasing since ordinary
+sites can be appended. Let \(R_j\) count gaps \(b_i-b_{i-1}\ge2\)
+through \(j\). All four cumulative quantities start at zero,
+\(b_1\ge2\) by capacity, and
+\begin{align}
+ 3y'_j-8&\le E_j-E_{j-1}\le3y'_j-6,\\
+ E_j+6j+2R_j&\le3\floor{5b_j/3}.\label{cu:eq:wide}
+\end{align}
+Indeed each mark pays at least six. After a wide gap either a
+nonempty intervening target pays at least three, or the mark gets
+the extra two in \eqref{cu:eq:bill}. In the latter case the preceding
+nonempty target is a mark. At the first mark, the only obstruction
+when the gap is all empty is a singleton in an earlier piece, which
+forces a loan. The extra site then supplies the two units via prefix
+capacity. These arguments charge disjoint gaps. In particular
+\(10v+6j+2\le3\floor{5l/3}\) for every available \(j\).
+
+For \(l\ge6\) choose \(c_0\) from 3 through 6 so the last of these
+first \(c_0\) sites is in phase 2. Put \(q=l-c_0\).
+The last \(q+2\) letters of the original piece contain at least
+\(\floor{5(q+2)/8}+1\) secondaries by \eqref{cu:eq:piece}. If
+\(h=\floor{5(q+2)/8}-3\), there are at least
+\(l-(q+2)+h+4=c_0+h+2\) sites before these letters, counting the
+loan. Whenever positive, \(6h-16-3q\) is therefore available from
+a two-reserve double. Positivity itself implies \(h\ge1\)
+and the formula gives \(h+2\le q\) in that case.
+
+The following short computation suffices. A failure with at least
+\(j\) marks is included among the lengths accepted for \(j\).
+\begin{lstlisting}
+for j = 1,...,38:
+    for l = 1,...,228:
+        upper = floor((3 floor(5 l/3) - 6 j - 2)/10)
+        lower = 1
+        if l >= 6:
+            lower = max(1, min over q = l-6,...,l-3 of
+                               6 floor(5(q+2)/8) - 34 - 3 q)
+        if lower <= upper: keep (j,l,upper)
+\end{lstlisting}
+The largest length is 138 and no entry survives for \(j=38\).
+For \(j=1,\ldots,11\) the largest upper bounds are respectively
+\[
+                68,\ 66,\ 65,\ 62,\ 60,\ 59,\ 56,\ 54,\ 53,\ 53,\ 50.
+\]
+All subsequent bounds are at most 50 by monotonicity. These caps
+hold for every prefix score through the corresponding mark, because
+the hypothesis of failure concerns the whole piece.
+
+\subsection{Pooling targets}
+Suppose a prefix, possibly empty, is followed by at least \(I(t)+1\) available
+sites and then \(J(t)+1\) secondaries in the last site's target.
+For each nonnegative integer \(t\) the following table guarantees
+\emph{more} than \(t\) additional doubled units for every entering
+phase. Write \(D=\floor{(t+28)/3}+6\).
+\[
+\begin{array}{c|ccccccc}
+ t&0&1&2,3&4&5\text{--}17&18,19&\ge20\\ \hline
+ I&2&3&3&4&t+3&t+2&D\\
+ J&2&3&4&5&t+3&20&D-2
+\end{array}
+\]
+To verify this, use the last \(I+1\) sites numbered from 0. At
+start \(a\) omit \(q=I-a\). For \(t\le4\) start at 1 and take,
+respectively, tips of heights 1 and 2, then extras of heights 2
+and 3. For \(5\le t\le17\) take the phase-2 start among
+\(1,\ldots,4\), using a tip of height \(q\) at the first two
+positions and an extra of height \(q\) at the last two.
+For 18 use the same start, taking a tip of height 19 at position
+1 and a two-reserve double of height \(q-2\) elsewhere.
+For \(t\ge19\) take the phase-2 start among \(2,\ldots,5\)
+and a two-reserve double of height \(\min(q-2,I-5)\).
+Substitution in \cref{cu:tab:menu} gives the asserted strict inequalities.
+
+Now allow the secondary supply to extend over \(e\) more sites,
+ending on a mark. Use the table at \(t+3e\), extending the
+omission by \(e\). All required early primaries are still available.
+The extra cost is exactly \(3e\), and strict positivity ensures
+the omission bounds for extras (for \(h=2,3\) these are 3 and 4,
+and for \(h\le28\) at most 37). Thus for \(m<i\le j\) put
+\(z=v_j-v_m+3(b_j-b_i)\). We get the disjunction
+\begin{equation}\label{cu:eq:pool}
+ b_i-b_m\le I(z)\quad\text{or}\quad
+ E_j-E_{i-1}+6(j-i+1)+2(R_j-R_i)\le3J(z).
+\end{equation}
+Indeed, otherwise the count of secondaries from mark \(i\) through
+mark \(j\) exceeds \(J(z)\), by the same disjoint wide-gap
+accounting as in \eqref{cu:eq:wide}, now charging only six at \(i\).
+The resulting schedule would beat \(v_j\).
+For \(i=j\) the stronger alternative \(y'_j\le J(z)\) also holds
+if the first inequality fails.
+
+A second test handles close marks. If \(m<i<j\),
+\(b_i-b_m\ge2\) and \(q=b_j-b_i\le3\), the site immediately
+before mark \(i\) is available as a reserve. Starting at mark \(i\)
+gives by the coupled and boosted rows
+\[
+ v_j-v_m\ \ge\
+ \begin{cases}
+   q+4 & y'_j\ge q+3,\\
+   q+2 & y'_j=q+2.
+ \end{cases}
+\]
+These bounds use \(y'_i\ge3\) and allow intervening marks.
+
+\subsection{The 646 contradictions}
+If \(v_j=0\) then \(E_j\le1\) by the height-one tip argument
+in \cref{cu:lem:payment}. The excess at the last mark equals the full
+excess. Hence there is a first mark \(k'\) with positive score
+and \(E_{k'}\ge10v_{k'}\). Retain only the last
+\(n=\min(k',11)\) marks through \(k'\) and index them by
+\(1,\ldots,n\), keeping index 0 at the original origin.
+Do not subtract the discarded prefix from any of the four counters.
+Writing \(s=v_{k'}\), one has
+\[
+ v_n=s,\quad E_n\ge10s,\qquad
+ E_i\le\max(1,10v_i-1)\quad(0\le i<n).
+\]
+The eleven caps above sum to 646. For \(n=11\) we never use a
+length bound on the first increment or a pool beginning at 1.
+The actual predecessor of that mark may have been lost. The origin
+is still a valid earlier prefix. In \eqref{cu:eq:wide} the new \(j\)
+only weakens the inequality.
+
+For clarity, the following is the full logic of the finite check.
+It stores upper bounds for differences \(f_j-f_i\) separately
+for \(f=b,v,E,R\). Reverse entries give lower bounds.
+Initialize with the displayed conditions, \(b_n\le138\),
+\(E_n\le690\), monotonicity, strict increases of \(b,E\),
+and \(b_1\ge2\).
+\begin{enumerate}
+\item Add bounds along two successive differences. Reject a branch
+if opposite bounds sum to a negative number.
+\item Each certified gap of at least two forces an increment of
+\(R\). Apply \eqref{cu:eq:wide} to bound \(E\) above or \(b\) below.
+Use the prior-excess bound to bound \(E\) above or \(v\) below.
+\item For \eqref{cu:eq:pool}, substitute any upper bound for \(z\),
+since \(I,J\) are nondecreasing. If one alternative fails impose
+the other. If both fail, \(z\) exceeds that upper-bound candidate,
+giving a lower bound on either summand from an upper bound on the
+other. For the close-mark test use
+\(y'_j\ge2+\ceil{(E_j-E_{j-1})/3}\).
+\item Split on an integer difference \(\Delta\) by proving both
+\(\Delta\le a\) and \(-\Delta\le-a-1\) lead to contradiction.
+\end{enumerate}
+
+For example \(n=s=1\) forces \(E_1\ge10\), excluding the second
+alternative in \eqref{cu:eq:pool} since \(3J(1)=9\). Then
+\(b_1\le I(1)=3\), but \eqref{cu:eq:wide} requires \(18\le15\).
+The electronic appendix supplies all the splits and inferences in
+\file{CubicHP/Trials/Batch01.lean} through \file{Batch15.lean}.
+Each proof has conclusion \(\mathrm{Trial}(n,s)\to\bot\).
+The replay applies the proved rules in \file{TrialFacts.lean} and
+\file{TrialRect.lean} to integer differences stored with offset 1024.
+Thus the check is a finite proof of impossibility, independent of
+the order in which a search found the splits. This proves the positive
+case of \cref{cu:lem:payment}.

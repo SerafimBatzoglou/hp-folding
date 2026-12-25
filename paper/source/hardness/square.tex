@@ -1,0 +1,506 @@
+\clearpage
+\chapter{The square lattice reduction}\label{app:sq}
+
+Read \eqref{eq:square} in two directions. For a matching missing $x$ triples, Sections~\ref{detail:A.1}, \ref{detail:A.2} and~\ref{detail:A.4} give the pieces, the word and a routing losing at most $5400x$ contacts. For a fold missing $s$ contacts, the empty matching suffices if $s\ge M/672$, with $M$ defined in Section~\ref{detail:A.2}. Otherwise Sections~\ref{detail:A.2}--\ref{detail:A.3} recover a strip. Its missing pieces $d$ and excess width $E$ cost at most
+\[
+ 150d+3(E+1)\le 150(224s+10^6)+3(4001)<40000s+2\cdot10^8
+\]
+triples by~\eqref{local:A.1.1}, with one fixed allowance for the whole strip.
+
+\section{The inventory and its stability}\label{detail:A.1}\label{route:sq.1}
+We first study freely permutable straight pieces of at most 30 squares each. Only the order within a piece is fixed. The enclosing strip will be forced by contacts in the chain.
+
+\proofstep{Inventory}
+
+Start with three sets of size $q\ge1$ and a list of $m\ge q$ triples, one element from each set. Number the $3q$ elements separately by distinct integers $j=1,\dots,3q$. Use
+\[
+\tau=10^{-12}(m+1)^{-6},\qquad \lambda=\tau/100,\qquad
+   t_j=j\tau,\qquad \rho=\lambda/10^5 .
+\]
+All labels satisfy $0<t_j<10^{-6}$. A piece is a list of squares of radii (half side lengths) $r_1,\ldots,r_l$. In ideal position their centers are on one horizontal or vertical line, advancing by $r_i+r_{i+1}$ in one fixed signed cardinal direction. The \textbf{span} is the whole axial projection of length $2\sum r_i$.
+
+\begin{itemize}
+\item One frame per triple. In triple order, write $u,v,w$ for the three values $t_j$. Its radii are
+\[
+44,\ 30+u,\ 30+u,\ 38,\ 30+v,\ 30+v,\ 38,\ 30+w,\ 30+w,\ 44.
+\]
+\end{itemize}
+Call the two end squares the terminals, the two squares of radius 38 the dividers, and each pair of radius $30+t$ a well. Use these names also for their horizontal spans. The frame length is $688+4(u+v+w)$. The distance between the inner edges of the terminals is $512+4(u+v+w)$.
+\begin{itemize}
+\item One token per \textbf{element}, regardless of the number of triples containing it. With $t=t_j$ its radii are
+\[
+a,\ b,\ c,\ b,\ a,\qquad
+         a=13-t/2-\lambda,\quad b=11+23t/2,\quad c=12-20t.
+\]
+\end{itemize}
+Width is $120+4t-4\lambda$, height $26-t-2\lambda$. The largest radius is $a$.
+\begin{itemize}
+\item $m-q$ identical covers, each with 30 radii of $8.5$. Width is 510, height 17.
+\end{itemize}
+We allow all translations, quarter turns and reversals. Let $F$ denote the sum of the frame lengths.
+
+\proofstep{Stability theorem}
+
+Use a strip of width $F+E$, height 100, $E\ge0$. Discard any $d$ pieces from the inventory. Suppose the rest have ideal positions as above with the following relaxations.
+
+\begin{enumerate}
+\item Each ideal square lies within the strip expanded by $\rho$ on all sides.
+\item For any squares on \textbf{different} pieces, the maximum-norm distance of the ideal centers is at least the sum of their radii minus $\rho$.
+\end{enumerate}
+Then in polynomial time we can extract a matching of size at least
+\[
+q-150d-3(E+1).                       \tag{A.1.1}\label{local:A.1.1}
+\]
+We do not need to know how missing pieces were folded. They may be entirely absent. In the other direction a perfect matching gives a packing with positive inverse-polynomial margins, specified below.
+
+\proofstep{A useful overlap calculation}
+
+Every piece is horizontal. Even the shortest token exceeds the strip height plus $2\rho$. Put $\eta=\lambda/10$. Consider two sublists of consecutive squares on different pieces. If their spans overlap in length at least $\eta$, there is an abscissa in the overlap farther than $\rho$ from every square endpoint of either sublist. Indeed there are at most 62 endpoints counting the two lists with their internal tangencies once, and $124\rho<\eta$. The two squares at this abscissa have horizontal separation less than the radius sum minus $\rho$. Hence the two center lines differ vertically by at least the sum of these two radii minus $\rho$. In particular this holds with the minimum radius of each sublist. The observation also applies to three sublists with a common interval of length $\eta$, with $186\rho<\eta$.
+
+\proofstep{Where tokens and covers can go}
+
+The center of a frame is at height between $44-\rho$ and $56+\rho$. Consequently two frame spans have overlap less than $\eta$ by the overlap calculation with minimum radii 30. Trim each frame span by $\eta$ at both ends to get disjoint intervals.
+
+A token or cover cannot overlap a terminal in length $\eta$. Even the smallest piece has minimum radius $8.5$, so the vertical separation would have to be at least $52.5-\rho$ while it can be at most $56-8.5+2\rho$. Call a token or cover free if it meets none of the trimmed frame intervals. Every other such piece is inside one particular frame span, between the terminals up to $\eta$ at either end. Indeed it cannot come from outside through a terminal to the trimmed interval, and its length exceeds a terminal width. A token cannot overlap a divider in length $\eta$ either. The separation needed is at least $38+11-\rho$ and the available separation at most $56-11+2\rho$.
+
+Thus a token in a frame is confined to one well of parameter $t$ with at most $\eta$ overhang at either end. For token label $s$ the width inequality gives
+\[
+120+4s-4\lambda\le120+4t+2\eta .
+\]
+One of its radius-$a(s)$ end squares overlaps the well by more than $\eta$. The necessary separation and strip heights give
+\[
+30+t+a(s)-\rho\le 56-a(s)+2\rho,
+             \qquad t-s\le2\lambda+3\rho .
+\]
+Since the labels are spaced by $\tau$, these inequalities force \textbf{$s=t$}. They apply equally above and below the frame. In particular each well holds at most one token because there is only one token of its label.
+
+Try changing a token by one label step $\tau=100\lambda$. Both tests require nonnegative margins.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Label $s$ & Horizontal $4(t-s)+4\lambda+2\eta$ & Vertical $s-t+2\lambda+3\rho$\\\midrule
+$t+\tau$ & $-396\lambda+2\eta$ & $102\lambda+3\rho$\\
+$t$ & $4\lambda+2\eta$ & $2\lambda+3\rho$\\
+$t-\tau$ & $404\lambda+2\eta$ & $-98\lambda+3\rho$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even the nearest wrong label fails by much more than the tolerance $\rho$.
+
+A cover in a frame spans the dividers and all but at most three units of any well. Two covers there would overlap on a divider, where the three squares would require total height $76+17+17>100+5\rho$. More precisely, take a common abscissa as above and add the two separation inequalities in vertical order and the two boundary inequalities. Likewise a cover cannot coexist with a token there. Use a common abscissa in the well and a largest end square of the token, which has width greater than 25. The required height is at least $60+17+25>100+5\rho$. These arguments permit independent flips of every piece.
+
+\proofstep{Counting free pieces}
+
+The complement of the trimmed frame intervals in the expanded strip has total horizontal length at most
+\[
+E+2\rho+689d+2m\eta.
+\]
+For each free piece trim each individual square projection by $\rho$ on both sides. The total length remaining per piece exceeds 119. At each abscissa the multiplicity of these trimmed projections is at most six, since their centers would otherwise be vertically separated by at least $17-\rho$ for seven pieces of radius at least $8.5$. Thus the number $f$ of free tokens and covers satisfies
+\[
+119 f\le 6(E+2\rho+689d+2m\eta),
+                   \qquad f\le E+1+40d .
+\]
+There are at most $q+d+f$ retained frames without a cover, since at least $m-q-d-f$ covers are in distinct frames. There are at least $3q-d-f$ tokens in those uncovered frames. Each such frame has at most three tokens. At least $3q-d-f-2(q+d+f)=q-3(d+f)$ frames therefore have all three. Their triples are disjoint by uniqueness of the tokens. This proves \eqref{local:A.1.1} with room in the constant.
+
+\proofstep{Packing from a perfect matching}
+
+Put the frames in their listed order facing east with center lines at height $44+\lambda/4$. Leave a gap $\lambda$ between successive frames. Give a selected frame its three tokens centered horizontally in the appropriate wells, with the bottom of each bounding rectangle $\lambda/2$ above the top of its well. Each token has horizontal clearance $2\lambda$ on both sides and ceiling clearance $5\lambda/4$. Give every other frame a cover centered horizontally between the terminals, with the bottom of its rectangle at height $82.5$. This leaves more than $0.49$ above the dividers and $0.5$ below the ceiling. Each end clears the terminals by at least one. The strip length needed is $F+(m-1)\lambda$.
+
+The order of the tokens at these positions is determined by the matching. It is not specified by the input. All token and cover bounding rectangles have disjoint horizontal projections, and each can be approached from above through a vertical strip wider than its box by at least $2\lambda$. The frames can be traversed consecutively on their own center line.
+
+\proofstep{A length identity for changing a token}
+
+In a five-arm implementation the long inner spacers have a leading term proportional to the sum of squared radii. The particular coefficients give
+\[
+2a^2+2b^2+c^2
+         =2(13-\lambda)^2+2\cdot11^2+12^2+2\lambda t+665t^2 .
+\]
+The linear terms independent of $\lambda$ cancel. Thus any two labels have squared-radius sums differing by at most $10^4 m^2\tau^2$. The widths may differ by order $m\tau$. This distinction is useful when allowing a failed token to borrow a different slot at the cost of its own H contacts. It does not by itself supply the required routing.
+
+\section{The binary word and the two rails}\label{detail:A.2}\label{route:sq.2}
+\proofstep{Parameters and score}
+
+Use an instance of Appendix~\ref{detail:A.1} with $m\ge q\ge1$. Let $F$ be its total frame length. For the family of explicit words below, let $D$ be twice the number of H's on the B arms. This is the ceiling $U$ of~\eqref{eq:square}. Then $D\le 2\cdot10^{10}m$. Every unrestricted fold of score $D-s$ yields in polynomial time a matching of size at least
+\[
+q-40000s-2\cdot10^8 .                         \tag{A.2.1}\label{local:A.2.1}
+\]
+The constant offset can be amortized over copies. This is a lower bound on the matching recovered from a fold. It makes no assumption that the degree bound can be attained.
+
+\proofstep{Word}
+
+Concatenate the even rows $0,2,\ldots,20$ (the A arms) followed by the odd rows $19,17,\ldots,1$ (the B arms). A ranks increase in word order and B ranks increase in reverse word order. A distance of $l$ between two H's means $l-1$ P's. The three five-row lists are
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lll}\toprule
+Rows & Center row & Contents\\
+\midrule
+4--8 & 6 & lower boundary\\
+10--14 & 12 & movable pieces\\
+16--20 & 18 & upper boundary\\
+\bottomrule\end{tabular}\end{center}
+We call the two boundary lists rails. Each list has the following program between two guard runs. Index the local H ranks starting at one. Spacer $i$ runs from rank $i$ to rank $i+1$. For $j=0,\ldots,t'$ put a block at local spacer $(10+33j)g'$ with a movement at that index and $19g'$ later, and four numbered marks at offsets $8g',9g',10g',11g'$. Between the blocks use the $14g'$ ranks of an F group with its four activations at $2g',4g'$ on both sides. Here $t'$ is the number of groups on the list under consideration. This gives $g'(39+33t')$ local ranks per row. All unspecified spacers have ordinary length $d$. Each group begins immediately after the second movement of its preceding block. Its first central H is the origin. Group spacer indices are relative to the first rank of the group. Every movement has the same length on its five rows.
+
+The mobile program has $t=40m-15q$ groups, one per square in Appendix~\ref{detail:A.1}. Take the frames in input order, the tokens in element order and then the covers. All pieces have their specified internal order. Use $g=3$ and write $M=3(39+33t)$. On \textbf{each} rail use four groups and $g'=M$, so its length in ranks is $A=171M$. All rows also have $G/2$ guards on either end, at ordinary spacing $d=118$, where $G=1000A$. Thus the maximum row count is $N=G+A$, and the total number of B sites is $10G+2(2A+M)$. This gives the claimed upper bound on $D$ by $M\le4077m$.
+
+Use the scales
+\[
+\begin{split}
+   w&=10000Nd(t+1)^2,\quad h=w+4,\quad B_0=10^{40}(m+1)^{20},\\
+   &Z\text{ a multiple of }B_0,\qquad Z\ge100B_0^2w .
+ \end{split}
+\]
+The parameters $\tau,\lambda,\rho$ are those of Appendix~\ref{detail:A.1}. All radii times $Z$ are even integers. At an activation of radius $r$ use $z=rZ$, so the inner and outer lengths are $z^2+d+2h+2$ and $4(z+1)+2h-d$. Here the inner rows are adjacent to the central one and the outer rows are two away. At block $j$ the four successive widths are
+\[
+V=w/4+10Nd\,u,\qquad u=j+1,-(j+1),(j+1)^2,-(j+1)^2 .
+\]
+At each width the five distances in row order are $(3V,V^2-V,V,V^2-V,3V)$. All four sum to $w$ on the central row. A block of nominal length $c$ has two movements of length $cZ/2+2w$ each. For two consecutive F groups in the same mobile piece set $c$ equal to the sum of their radii. Between distinct mobile pieces, and before and after the mobile list, the two movement lengths can instead be \textbf{any even integers at least four}, unequal if desired. The four numbered marks remain in every block. Choose polynomially bounded $Z$ and lengths for a polynomial construction.
+
+\proofstep{The boundary and bridges}
+
+Set $Q=F+4000$. Use radii 25 on the lower rail and 75 on the upper. The five block lengths $c$ on each rail in order are
+\[
+300,\quad 400,\quad F+2200,\quad 400,\quad 300 .
+\]
+Put $S=400Z$ plus the central intra-program length on one rail, and $P=S/Z$. Thus $P$ differs from $Q$ by only the movement and numbered margins and ordinary steps. Define
+\[
+H_1=25Z+1000w,\quad H_2=125Z+5000w,\quad H_0=50Z+3000w .
+\]
+Each link between a guard run and program end has length $200Z+H_i$ on rail $i=1,2$ and $1200Z+H_0$ on the mobile list. The six rows without programs have single guard-to-guard distances as follows.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{ll}\toprule
+Row & Distance\\
+\midrule
+0 & $3S$\\
+1 & $S^2$\\
+2 and 3 & $S$\\
+9 & $S+2(50Z+2000w)+2(25Z)$\\
+15 & $S+2(50Z+4000w)+2(75Z)$\\
+\bottomrule\end{tabular}\end{center}
+For the exterior joins let $X=(G/2-1)d$, let $E$ be the sum of all intra-arm lengths plus $20N$, and set $R=2(E+1)^2$. For $0\le i\le18$ the join from the right end of $i$ to the left end of $i+2$ (reversed for odd $i$) has length $S+2X+6(R+20-i)+40-2i-2$. The join between rows 20 and 19 has length $2R+1$ and both P tails have length $(E+1+\sum J_i)^2+1$. This specifies one binary word with free ends.
+
+\proofstep{Recovering columns and pieces}
+
+If $s\ge M/672$, return the empty matching, since $M\ge 2475m$. Otherwise the arguments below apply.
+
+Put $T=2A+M$. The difference of A and B counts is $G+T$. There are $G+T+s$ contact paths including isolates by Appendix~\ref{detail:A.3}. On each B arm with deficit $s_j$ at least $G-s_j$ paths have a degree-two visit, all on distinct paths for that arm. Thus at least
+\[
+G-9T-10s\ge G-37A
+\]
+paths visit all ten B arms at degree two. The proof of Appendix~\ref{detail:A.3} now applies. Terminal bends lose at most $38A+2$ paths at each end. Straight continuations force the complete incidence path with only adjacent rows sharing contacts. More than $880A$ full columns bracket all programs in common rank order, in the sense that the first and last are in the two guard runs on every row. Indeed the maximum row count is $1001A$ and the guard runs have $500A$ ranks each.
+
+Separately on every five-row list use the two-B argument of Appendix~\ref{detail:A.3}. With $s'$ the deficit of those two arms at most $6s'$ ranks per row are omitted from a common ordered list of five-site columns. This extraction includes the two bracketing columns restricted to the five rows, since they have straight visits on both B arms. The four-width argument of Appendix~\ref{detail:A.3} and the $10g'$ end clearances of Appendix~\ref{detail:A.3} discard at most $672s'/g'$ groups on that list. In particular \textbf{all eight rail anchors survive}. At most $672s/g$ mobile pieces have any group discarded. The proof uses no assumption on the lengths of the two movements between pieces. The guard links count as extra movements with the required separation from the end blocks.
+
+For all retained F groups the activated polygons have disjoint interiors, including between lists and with the wall on rows 0--2. The area, trim and corner arguments of Appendix~\ref{detail:A.3} apply at precision $1/B_0$. In common $Z$ units, each full group of radius $r$ has four guaranteed signed squares with both coordinates of magnitudes between $2r/B_0$ and $r(1-5/B_0)$ about its central origin. The full-to-full argument of Appendix~\ref{detail:A.3} permits unequal radii. In particular the maximum-norm separation of any two distinct full origins of radii $r,r'$ is at least $(r+r')(1-5/B_0)$. Each intact mobile piece has a single signed cardinal direction and the successive F displacements differ by at most $21\cdot44/B_0$ from the ideal steps in that direction. The first-hit proof uses radii at least one, which holds here.
+
+These extractions are effective. Follow the observed contact components, use the straight visits on the two B arms to select the local columns, and compare the indices and skip budgets in Appendix~\ref{detail:A.3}. With all groups of a piece present, the main direction can also be read from the first two origins.
+
+\textbf{Trapping.} Between the first and last full columns join the two central rail subwalks by the contact segments on rows 6 through 18. This is a simple polygon. By the exposed-end argument of Appendix~\ref{detail:A.3} the portions of rows 7 through 17 between these columns lie inside, apart from their endpoints. In particular every mobile group origin and all the recovered mobile squares are inside. To see this last detail, the bracketing columns occur among the local columns, and their ranks are far inside the guard runs. The local activation intervals lie between these columns on their inner rows, and hence also on their boundary rows. The resulting polygons are bounded by interior subwalks and internal contact segments. The interiors cannot leave the rail polygon.
+
+\proofstep{Confinement to a height-100 strip}
+
+Use $Z$ units, with $e=\rho/10^4$ and $\eta=e/10^4$. All direct timing errors below, including guard offsets, are smaller than $\eta$. Indeed $Q<5000(m+1)$, $0\le P-Q\le(25w+Nd)/Z$, and $(10^5w+100Nd)/Z<\eta$. Also $10^6/B_0<\eta$. For the large square on rows 0--2, the missed area and perimeter excess estimates in Appendix~\ref{detail:A.3} hold at precision $\eta$. For example
+\[
+\big(P+(2Nd+2)/Z\big)^2-P^2+1/Z^2<\eta^2/100
+\]
+by the displayed bounds. The four-corner parametrization proved in part 5 of Appendix~\ref{detail:A.3} therefore applies. A perimeter arc of length $P$ on a square of side $P$ meets at most one corner in its interior. Reverse the arc if necessary so that the shorter portion next to this corner comes first.
+
+After an isometry, reversing the calculation from both ends if needed, the ideal endpoints are $(0,-\ell)$ and $(P-\ell,0)$ on the square $[0,P]\times[-P,0]$, with $0\le\ell\le P/2$. Endpoint errors including the contact lines are below $e/10$. Write $b=25$ or $125$ for the lower and upper rail, respectively. The four nominal longitudinal parameters are $500,900,P-900,P-500$ up to $\eta$. They are the same in either traversal order. For any point on the central rail whose elapsed distance from the first column is $u+b$ we have
+\[
+|x|+|y+\ell|\le u+b+e,\qquad
+      |P-\ell-x|+|y|\le P-u+b+e.                       \tag{A.2.2}\label{local:A.2.2}
+\]
+At the four origins we can use the nominal $u$ directly. In particular the total rail length is $P+2b$ up to $e$. For each anchor of radius $r$,
+\[
+x\le-r+e\qquad\text{or}\qquad y\ge r-e.    \tag{A.2.3}\label{local:A.2.3}
+\]
+Otherwise its southeast guaranteed square intersects the trimmed wall. The extreme east and south sides are excluded by \eqref{local:A.2.2} since the anchor parameters are at least 499 from the ends.
+
+At the last lower anchor $x>0$, so $y\ge25-e$. A lower anchor with $x\le-25+e$ would now incur at least $50-2e$ extra horizontal and $50-2e$ extra vertical variation in total, whereas the available extra length is only $50$ up to errors. Thus every lower anchor has $y\ge25-e$, and $\ell\le500+2e$ by the first one. The upper anchors at parameters 900 and $P-900$ have $x>0$ and hence $y\ge75-e$. By \eqref{local:A.2.2}, at these parameters the lower and upper horizontal errors from $u-\ell$ are at most $2e$ and $50+2e$. The lower height is at most $25+e$. Since the separation of the corresponding origins must be at least $100-e$, the upper height is at least $125-2e$.
+
+It follows throughout the portion of each rail between the middle two anchors that
+\[
+|y-b|\le10e,\qquad |x-(u-\ell)|\le12e.       \tag{A.2.4}\label{local:A.2.4}
+\]
+Indeed the two endpoint heights there are at least $b-2e$, while the total vertical variation is at most $\ell+2b+3e$. A dip to $b-10e$ would already exceed that variation. The upper bound follows by adding \eqref{local:A.2.2}, then the horizontal estimate by either inequality.
+
+All other boundary points of the rail polygon lie within Manhattan distance 1100 of one of the two ideal endpoints, by their path lengths from the bracketing columns. Put $z=x+\ell$. In the region
+\[
+2000\le z\le P-2000
+\]
+only the parts of the boundary in \eqref{local:A.2.4} can occur, since $\ell\le500+2e$. Every vertical section of the enclosed region there is contained in $[25-10e,125+10e]$. This uses only the extreme boundary heights on that line and does not require either subwalk to be a graph. Everywhere in the polygon the rough bounds $-1200\le z\le P+1200$ and $-1700\le y\le1200$ hold, by the endpoint neighborhoods and \eqref{local:A.2.4}.
+
+\proofstep{Cutting off the ends effectively}
+
+Use the vector from the second lower anchor to the third, in rank order, to select the forward cardinal axis by largest projection. Choose its perpendicular sign toward the upper anchor. Place the second lower anchor at $(900,0)$ in these coordinates. This is within $20e$ per coordinate of $(z,y-25)$ throughout, reflecting $z$ to $P-z$ first if the analysis used reversed order. No estimate of the unknown corner location is needed.
+
+Discard any remaining piece with any origin outside the longitudinal interval $[2100,Q-2100]$ in those coordinates. The number of such pieces is at most $10^6$. Indeed one offending origin per piece lies in one of two boxes of side 4000 at the two ends, by the rough bounds above. Distinct such origins are more than 16 apart in maximum norm since their radii are at least $8.5$. Subdividing each box into cells of side 10 suffices.
+
+For every remaining square the entire guaranteed part is in the region where \eqref{local:A.2.4} bounds the polygon, since its radius is at most 44. Therefore the ideal box about its observed origin fits in $[0,Q]\times[0,100]$ up to $40e$ on each side. We used only the four guaranteed signed squares, each reaching within $e$ of its far sides. Replace the centers within each piece by their exact ideal positions, keeping its first origin and its observed cardinal direction. This adds at most $30\cdot21\cdot44/B_0<e$ error. All interpiece separation errors are below $3e$. The resulting ideal positions meet the two Appendix~\ref{detail:A.1} hypotheses with tolerance $\rho$, $E=4000$, and
+\[
+d_{\rm lost}\le672s/3+10^6 .
+\]
+Equation \eqref{local:A.2.1} follows immediately from that lemma. All tests and coordinate comparisons may be performed on polynomial-bit rationals.
+
+\proofstep{Drawing the rails and leaving a free rectangle}
+
+Here are all the paths for a realizing drawing except for the interior of the mobile program. Use physical units and put $K=1000w$. Draw guards horizontally through $x=0,S$ at heights $i$ for the two inner ends of the guard runs. Draw rows 0,1,2,3 exactly as in Appendix~\ref{detail:A.3}. Put the two rail programs on straight horizontal axes using the numbered blocks and F protrusions of Appendix~\ref{detail:A.3}. For each of their rows $i$, go from $(0,i)$ east to $100Z-i$, north by $H_1$ or $H_2$, then east to $200Z$. Use the reflected reverse at the other end. The two rail projections have the same anchor positions, up to the common margins already computed. Their vertical separation is $100Z+4K+12$ between center lines, clearing the combined radii and the $2w$ group margins. The lower rail clears row 3 by the extra lift $K$.
+
+Approach the mobile program the same way, rising at $100Z-i$ by $H_0$ and continuing to $1200Z$. Use the symmetric other end. Row 9 rises at $100Z-9$ by $50Z+2K$ and row 15 at $100Z-15$ by $50Z+4K$. Between $1050Z$ and $S-1050Z$, lower row 9 by $25Z$ and raise row 15 by $75Z$. These two extra jogs give the precise bridge lengths.
+
+The five mobile lanes and these two bridges pass through the anchor pairs. The top of a lower anchor box is at most $6+50Z+K+2w$, and the bottom of an upper anchor box at least $18+50Z+5K-2w$. The bridges and mobile lanes fit in this gap. The jogs at $1050Z$ and its reflection are clear since the nearest anchor has horizontal extent at most $75Z+2w$ about a center within $w\cdot100$ of $900Z$ or its reflection. Between the jogs the two bridges stay at least $K$ minus the small lane and numbered-mark widths from the rail center lines. The initial vertical rises are ordered because heights increase and the turning abscissas decrease with row number. The exterior joins and tails of Appendix~\ref{detail:A.3} fit at the chosen lengths.
+
+Translate the point $(1200Z,25Z+3K+12)$ to the origin. This leaves a completely empty rectangle for the mobile program of width $S-2400Z$ and height $100Z$, except for the prescribed endpoint columns. The five mobile rows enter at $(0,25Z+i-12)$ and leave at $(S-2400Z,25Z+i-12)$ for $10\le i\le14$. A drawing confined to the interior except for those endpoints will therefore suffice. Its width allowance in $Z$ units exceeds the total frame lengths by at least 1600. Each anchor and each guard contact can be retained.
+
+This finishes the boundary drawing. The arbitrary-permutation routing in Appendix~\ref{detail:A.4} is independent of the proof of \eqref{local:A.2.1}.
+
+\section{Geometric details of the strip argument}\label{detail:A.3}\label{route:sq.3}
+We justify the geometric assertions used in Appendix~\ref{detail:A.2}, beginning with the extraction of columns. Each of the 21 arms has between $G=1000A$ and $N=1001A$ H ranks, including $G/2$ guards on each end. A ranks are read along the word, B ranks in reverse. The ten B arms are the odd rows. The alphabet says nothing about the rows in space. We must derive the required structure from a score $D-s$.
+
+\proofstep{1. Can an unrelated arrangement saturate the minority color?}
+
+The square lattice is bipartite, so only A to B contacts are possible. Every H is internal with two backbone neighbors, both P. Thus $D$ is an upper bound and $s$ is the sum of all B degree shortfalls from two. No P has two H neighbors \textbf{along the backbone}, by the spacings.
+
+The contact graph is a linear forest. Four H's cannot occupy one unit face since the disjoint backbone portions joining the two A corners and the two B corners would connect alternating endpoints in the complementary disk on the sphere. At a bend with two degree-two neighbors the fourth corner would have to serve both these neighbors as a backbone P, impossible. This proves the bend rule and excludes cycles, which have to bend somewhere.
+
+Use the contacts as additional edges in the drawing of the backbone. Unit lattice edges cannot cross. Both P tails lead into the exterior of the finite core by their lengths. Indeed a connected drawing of length $L$ has all its bounded faces inside a box containing at most $(L+1)^2$ lattice sites. We can join the two ends outside to close the backbone to a Jordan curve. The tails themselves, added as pendant paths, do not split the exterior. On each of the two pages cut out by the curve, the contacts are monotone between the A and B orders, by alternation of endpoints. In particular edges with different endpoints on both lists have the same strict comparison at both ends. At an H of contact degree two, the contacts are on opposite pages precisely when the two contacts are straight through that H. This follows by considering the four directions taken by the two backbone and two contact edges.
+
+\textbf{A direct check of the forest on arms.} Remove all joins, tails and closing arc, retaining arms and contacts. The retained length is at most $E$ in Appendix~\ref{detail:A.2}. All removed runs are in the common exterior face apart from endpoints. Each join has more interior sites than any bounded face can hold. The same holds for tails and the closing arc was chosen outside. Contract each arm to a vertex in the surface drawing. Such contractions preserve the faces. The gaps between successive vertices around the old circle, including the closing gap, are all in that same face.
+
+Let $n=21$ and let $a_+,a_-$ be the numbers of contact edges on the two pages, keeping parallel edges. Write $c_+,c_-,c$ for the component counts of the two page graphs and of their union, including isolates. Euler's formula gives $a_++a_--n+c$ faces other than the gap face for the union. Each such face is confined to one page, since the only parts of the circle away from vertices are gaps. Conversely the faces of a page graph alone other than its outside face are exactly these gap-free faces on its side. To see this, view the other page as empty. All open gaps communicate across that empty disk. Every face disjoint from the open gaps lies in the first disk and is unchanged upon drawing the other page. Thus
+\[
+a_++a_--n+c=(a_+-n+c_+)+(a_--n+c_-).
+\]
+Make a node per page component and one edge per arm joining its two nodes. This graph has $c_++c_-=n+c$ nodes, $n$ edges and $c$ components, so is a forest. In particular two arms cannot share both pages.
+
+On a contact path restrict to the portion from its first to last degree-two B. If there is more than one such visit, all strictly intervening sites are straight, by the bend rule. In the forest just constructed an intervening site traverses the edge of its arm, and a contact stays at the page node. Include also the first and last B arm edges, traversing them formally into and out of the appropriate page even if those B's bend. Successive arm edges have different colors, so the traversal never immediately reverses. It is a simple path. In particular each B arm has at most one degree-two visit on any given contact path.
+
+For three successive visits $b_1,a_1,b_2,a_2,b_3$ starting with B, compare $b_1a_1$ with $b_2a_2$ on one page, and $a_1b_2$ with $a_2b_3$ on the other. The same strict order holds between successive B arms and the corresponding A arms. Hence the B visits can be oriented in increasing order. This comparison concerns arms, not individual ranks.
+
+\proofstep{2. Can the long guards conceal large shifts?}
+
+Return the empty matching if $s\ge M/672$ as in Appendix~\ref{detail:A.2}. Otherwise let $T=2A+M$. The contact forest has $G+T+s$ components, by subtracting the edge count from the vertex count. At least $G-s_i$ different paths visit B arm $i$ at degree two, where $s_i$ is its deficit. A union bound leaves at least
+\[
+H=G-9T-10s\ \ge G-37A
+\]
+paths visiting all B arms at degree two. They traverse the same nine internal A arms between them, by uniqueness of the incidence path between the first and last B arm edges. Two such contact paths have the same strict rank comparison at every arm in this segment, by successive page comparisons.
+
+At the first B, the second contact of a bend lies on the page of the contact with the first internal A. Except at two extreme ranks, the latter contacts of other paths bracket the second contact inside the same A arm. Every such bend consumes an extra rank on that arm, since paths are disjoint. Thus at most $N-H+2\le38A+2$ of these first B's bend. The last B obeys the same bound. There is a path with both ends straight. The incidence path now extends at both ends to use all 21 edges of the forest, without reversal. The extra A arms are first and last in order by comparing to the next same-page contact, just as above. Consequently \textbf{all} contacts are between adjacent rows, with alternating pages. More than $880A$ disjoint full straight columns occur in common strict rank order across all rows. At most $121A$ ranks per row are omitted, so the first and last of these columns are in opposite guard runs on every row.
+
+For a five-row list write $n'$ for its common arm count. On one of its B arms let $l$ sites have degree below two, $f$ bend toward the outer A and $a$ toward the central A. Use primes for the other B arm. Distinct degree-two sites of this B cannot share an A neighbor. Such an A would bend on a single page with two degree-two neighbors. Counting occupied outer sites gives $n'-l+f-a\le n'$. The number of occupied middle sites is $n'-l+a-f\ge n'-2l$. Each inward bend needs at least one middle neighbor of degree one, unavailable to the other B. Hence $a\le 2l'$ and $a'\le 2l$. At least $n'-2(l+l')$ middle ranks are shared by degree-two sites on both sides, of which at most $a+a'$ touch inward bends. The rest give straight columns on all five rows. Take all these columns, including the two global brackets. Their order is common by page monotonicity and they omit at most $6s'$ ranks per row, where $s'$ is the two B arms' combined deficit.
+
+For two columns and any two boundary rows in their range, the boundary subwalks and column segments form a simple polygon. Every intervening row has its open subwalk between the columns inside it. The opposite continuation from the first column leads to an exposed end without touching this polygon again, since ranks are strictly ordered. Thus it is on the exterior side. The path crosses the column transversely so its other direction enters the interior and cannot leave before the other column. For successive five-row columns the resulting four-step polygons have disjoint interiors. Adjacent ones are on opposite sides of their common column by this transverse crossing. Nonadjacent ones cannot nest since the end column of either can reach an exposed end without meeting the other. The central walk cuts each into two polygons on consistent sides of the central walk. Consistency follows along each common column, where the central walk is straight. Polygons from disjoint lists or from rows 0--2 have disjoint boundaries and cannot nest by the same exposure argument.
+
+\proofstep{3. Could a long P run support the wrong numbered mark?}
+
+Fix a five-row list with spacing parameter $g'$ and $f_0$ omitted ranks per row. In each interval between successive local columns, count every skipped rank on all five rows as cost. Total cost is at most $5f_0$. All programs are bracketed. For one inner row, take for each block the interval range covering its four numbered spacers. At most $2f_0/g'$ blocks are lost by removing all that share an interval with another range. Indeed an interval shared by $k\ge2$ ranges includes a numbered spacer from each such block and skips at least $(k-1)g'$ ranks on this row. Discard remaining ranges costing at least $g'/4$, losing at most $20f_0/g'$ more.
+
+The four spacers occur in distinct intervals. The span of spacer indices on any row of the range is less than $3g'+g'/4$, since the interval count is at most $3g'+1$. There is at most one central movement and at most two non-numbered outer exceptions in this span, counting guard links. Each single interval contains at most one mark per row. At least one inner numbered spacer therefore has no such exception on either boundary. Its $V^2-V-1$ open sites require perimeter at least $4+4\sqrt{V^2-V-1}>4V$ by the bounding box and the arithmetic-geometric mean. The outer and central boundaries must \textbf{both} have a numbered spacer as $4+3(0.251w)+2Nd<4(0.249w)$. Their $8g'$ clearance rules out exceptions on both boundaries throughout this range. Thus both use all four numbers of a single block in order.
+
+With inner, outer and central indices $i,o,c$ starting at one, perimeter gives $4V_i<4+3V_o+V_c+2Nd$. The width formula is $V_j=w/4+(10Nd)u_j$, where $u_j$ runs through $j,-j,j^2,-j^2$. Since $10Nd>4+2Nd$ the two signs force $4i=3o+c$ and $4i^2=3o^2+c^2$. Subtraction gives $3(o-i)^2+(c-i)^2=0$. Both inner rows now synchronize with the very same central spacer intervals.
+
+Allow the looser loss $23f_0/g'$ on each inner row. Remove groups next to lost blocks, at most $92f_0/g'$. Between the last synchronized number before each remaining group and first after it, discard ranges of cost at least $g'/4$. The ranges are disjoint, losing at most $20f_0/g'$ more. Within each surviving range every spacer index minus its interval ordinal differs from the corresponding value at the initial synchronized spacer by at most the total skips on its row. This includes the two endpoint intervals. Since marks are at multiples of $g'$, distinct marked indices cannot meet or reverse across rows. An inner activation with more than $z^2$ open sites now needs its own outer activation. No central movement is present in that interval, so without the outer activation the perimeter would be at most $4+2Nd$. All central subarcs used by these activations are within the ordinary central portion of the group between its two bounding movements.
+
+The loss per list is at most $112 f_0/g'\le672s'/g'$. Both rails use $g'=M>672s$, so every anchor survives. For the mobile list this costs at most $224s$ groups. Discard every touched mobile piece.
+
+\proofstep{4. Can an intact piece turn a corner?}
+
+Normalize a surviving activation by its own $z=rZ$, writing $\epsilon=1/B_0$. The four polygons of that group each contain more than $z^2$ interior lattice sites before scaling. Their normalized areas exceed one by Pick's formula. They have perimeter at most
+\[
+(4+4(z+1)+2h-d+2Nd)/z <4+0.03\epsilon^2.
+\]
+The box side lengths therefore differ from one by less than $\epsilon$, and area missing from the box is below $0.016\epsilon^2$. The sum of side lengths is at most $2+0.015\epsilon^2$ and their product at least one, giving these bounds by the quadratic formula. In each coordinate, the measure of lines on which the interior slice has multiple components is at most $0.015\epsilon^2$. Indeed a generic such line costs at least two extra boundary crossings beyond the two required on each line through the box. Integrating crossings counts the corresponding part of the perimeter.
+
+The box trimmed by $\epsilon$ on all sides lies strictly in the polygon. Otherwise an exterior point at depth greater than $2\epsilon/3$ can be joined through the exterior to its first maximum-norm displacement $\epsilon/3$. Such a point also exists if the trimmed box meets the boundary. In one projection the path spans $\epsilon/3$. For each generic single-component slice there, the exterior point on that slice forces at least $\epsilon/3$ of its length to be absent. This exceeds the missed-area budget after integration.
+
+Take the origin at the first central H of the group. All four boxes contain a point within $Nd/z<\epsilon/10$ of the origin. Each polygon therefore contains a signed copy of $[2\epsilon,0.45]^2$. All four signs must be represented once, by disjointness. Each box can extend at most $3\epsilon$ in a direction opposite its assigned sign, since otherwise the trimmed box would contain the point with both magnitudes $2\epsilon$ of an adjacent sign. Thus all four signed copies of $[2\epsilon,1-5\epsilon]^2$ are inside.
+
+\textbf{Direct corner test.} In the square of radius $0.4$ about the origin each of its corners can be reached from the corresponding central attachment through that polygon's interior, staying inside the reading square until the last point. To prove this reflect axes so the assigned corner is positive in both coordinates. Choose a vertical line $x=u$ and a horizontal line $y=v$ with $0.2<u,v<0.3$ on which the polygon's open slices are each single intervals. Such choices exist by the crossing estimate. Their intersection is in the guaranteed square. Start just inside the polygon from the midpoint of an edge of its central subarc. Follow an interior path to $(u,v)$ until first reaching either line. Prior to the hit both coordinates are bounded above by $0.3$ and below by $-3\epsilon$ by the box bounds. At the hit continue within the slice straight to $(u,v)$, then through the guaranteed square to the corner. This proves the test without any assumption about how a thin entrance winds.
+
+Return to units of $Z$. The four signed squares imply separation of distinct origins of radii $r,r'$ by at least $(1-5\epsilon)(r+r')$ in maximum norm. Indeed on either axis let $r\ge r'$ by swapping. For a positive displacement of the smaller origin, same-sign positive intervals overlap from displacement zero to $(1-5\epsilon)r-2\epsilon r'$. Opposite-sign intervals overlap from $2\epsilon(r+r')$ up to $(1-5\epsilon)(r+r')$. These ranges overlap since $1\le r',r\le75$. Use reflection for negative displacement and choose signs independently in each axis. This proof applies also to different lists.
+
+Between successive origins in one intact piece the central length is at most $r+r'+(5w+Nd)/Z<r+r'+\epsilon$. Hence the displacement has one main signed axis, with both the error on that axis and transverse drift at most $(5(r+r')+1)\epsilon\le441\epsilon$ for mobile pieces. At an interior origin both neighbors are outside its reading square of radius $0.4r$. The first hit toward either must be on the side facing its main displacement. A hit on a transverse side would need at least the main displacement plus $0.8r-441\epsilon$ of path, already too much. A hit on the opposite side costs even more.
+
+The portion of central walk between these two first hits cuts the reading square into two parts. The attachment subarcs are all on that portion because they stay within $Nd/Z$ of the origin. No continuation along this walk enters the polygon interiors, by the interval decomposition of part 2 of this section. By the direct corner test each side of the cut therefore has exactly two corners, from the two activations on that side. Neither hit can be a corner. The hits are on opposite sides. This gives the same signed forward direction on consecutive steps, as required. The two ends of a piece need no continuation property. This argument uses no assumed direction or first hit across a flexible interpiece movement.
+
+\proofstep{5. Can the mobile pieces escape the strip?}
+
+The two global brackets give the row 6 to row 18 polygon, using just these two rows as its longitudinal boundaries. The central mobile origins are between the brackets, hence inside by part 2 of this section. The polygon boundaries for every retained mobile activation lie in its interior. The corresponding subwalks are on intermediate rows, and the short column segments cannot cross the rail polygon or reach its end columns. Thus all guaranteed squares lie inside as well. The same argument for non-nesting in part 2 of this section keeps the rail activations separate from the large wall even if the two groups of rows are very far apart in space.
+
+For the quantitative confinement use the calculation in Appendix~\ref{detail:A.2}. Here are additional checks on its hypotheses and fine error margins.
+
+\begin{itemize}
+\item The large wall encloses at least $S^2-1$ sites. In $Z$ units its perimeter is at most $4P+(4Nd+4)/Z$. With $\eta=\rho/10^8$, the area missing from its box is less than $\eta^2/100$, the side errors from $P$ are below $\eta/10$, and perimeter excess is below $\eta^2/100$. These follow as in part 4 of this section, using $P<5000(m+1)$ and $(2Nd+2)/Z<1/B_0^2$. The trimmed box of margin $\eta$ is interior by the same slice argument.
+\item Ideal square corners have boundary representatives at Manhattan distance below $3\eta$ by starting at trimmed corners and going out to a box side. They must occur in cyclic order, as the other order costs at least $6P-24\eta$. The four successive arc lengths lie between $P-6\eta$ and $P+20\eta$ by the total length. For a point at arclength $a$ along one arc, distances to its ideal endpoints are bounded by $a+3\eta$ and $P-a+23\eta$. Thus the longitudinal position differs from $a$ by at most $23\eta$ and transverse distance is at most $13\eta$ by adding the bounds. Following the square perimeter at unit speed from the first corner gives error below $200\eta$ even with all preceding length errors. Row 2 has length $P$ up to $2Nd/Z$. The two bracket sites on each central rail are within another $20/Z$. This proves the endpoint estimates in Appendix~\ref{detail:A.2}, including the case when row 2 goes around a corner.
+\item At the last lower anchor, $x\ge P-500-\ell-25-e>0$. The lower length budget forbids also reaching $x\le-25+e$ anywhere, since reaching $y\ge25-e$ already consumes its vertical slack. After the first lower anchor bounds $\ell$, both middle upper anchors must be over the wall. Their horizontal errors of $50+2e$ are insufficient to separate them from the corresponding lower anchors by $100-e$. The required height follows. Total variation between the bracket sites then excludes dips between these two anchors on either rail. No bound on the \textbf{mobile} path length is used here.
+\item For either choice of traversal direction the end boxes used for discards have longitudinal extent below $3301$ and vertical extent below $3000$ in the wall coordinates. The shift to the second observed anchor costs at most $20e$ per coordinate. Two boxes tiled by $400^2$ cells each suffice. An origin not discarded has margin at least $99$ to the ends of the central region, more than the maximum mobile radius. Each of its ideal squares after straightening respects strip boundaries within $41e$ and pairwise separation within $3e$ since $30\cdot441/B_0<e$. Both are below $\rho$.
+\item Thus Appendix~\ref{detail:A.1} applies even with arbitrary reversals, unaccounted-for folded remnants and $4000$ extra width. The matching deficit is bounded by
+\[
+150(224s+10^6)+3(4001)<40000s+2\cdot10^8 .
+\]
+For the empty-matching fallback $40000s\ge40000M/672>q$. Every comparison can be made directly on integer lattice coordinates or rationals. The unknown corner parameter never has to be computed.
+\end{itemize}
+\proofstep{6. Are the prescribed lengths and end contacts realizable?}
+
+Here are explicit local details that allow checking the forward construction without the switch and turn gadgets in older notes. Use physical lattice units.
+
+\textbf{Activation.} On one side put the outer lane at height zero, the inner at $-1$, central at $-2$, and direct travel to the right. Write $W_0=z+1$. For the backward protrusion set $l=d-W_0$, for the forward one set $l=0$. The outer walk goes via
+\[
+(0,0),(0,h),(l,h),(l,h+W_0),(l+W_0,h+W_0),(l+W_0,h),(d,h),(d,0)
+\]
+with repeated consecutive points suppressed. Its length is $2h+4W_0-d$. On the inner lane replace the second eastward step by going up from $(1,-1)$ to $(1,h+1)$, visiting every site of
+\[
+[l+1,l+z]\times[h+1,h+z]
+\]
+once ending at $(2,h+1)$ and descending to $(2,-1)$. The total length is $d+2h+2+z^2$. Both abscissas belong to this rectangle even for the backward protrusion since $z>d$. For a rectangle of even width, traverse the nearest row and snake in vertical pairs of columns through the remaining rows, returning to the start. Delete the edge between the two specified sites on the nearest row of this cycle. Use backward then forward protrusions and reflect the pair for the other side. The two on one side extend away from each other. The central lane goes straight. Each projection beyond the activated spacer on the outer lane begins at height $h$ or above.
+
+\textbf{Numbered marks.} For width $V$, the outer walk goes up, across, down by $V$ each. On the inner lane the rectangle is $[1,V-2]\times[0,V-1]$, entered and left at $(1,0),(2,0)$ by replacing the second eastward edge. This gives length $V+(V-2)V=V^2-V$ and fits under any activation overhang. The central lane advances by $V$. Consecutive marks are separated by at least two ordinary spacers since $g'\ge3$. This matters as abutting marks would reuse a vertical segment. The four widths sum to $w$, and there are $19g'-5$ ordinary steps of length $d$ between the two movements of a block. A full group has $14g'-1$ internal spacers. Exactly $10g'-1$ initial and as many final ordinary spacers finish the rank count, since
+\[
+2(10g'-1)+(t'+1)(19g'+1)+t'(14g'-1)=g'(39+33t')-1 .
+\]
+A full group lies within its $rZ+2w$ box. Inside one piece successive origins are separated by $(r+r')Z+5w$ plus ordinary steps, so even with both overhangs the boxes clear. The same is true at the straight frame-to-frame gap. No prescribed turn occurs inside a group.
+
+\textbf{Wall and joins.} The outside guard ranks run horizontally from $-X$ to 0 and $S$ to $S+X$ on row $i$ at height $i$. Between them row 0 goes down by $S$, right by $S$, up by $S$. Rows 2 and 3 go straight. Row 1 goes straight except that the edge from $(1,1)$ to $(2,1)$ visits the rectangle $[1,S-1]\times[1-S,0]$ through the two adjacent sites at height zero. Traverse its top row, snake through the remaining rows except the left column and return up that column. The height is even, so this cycle works despite the odd width. Deleting the top edge gives the required path. The resulting length is $S+S(S-1)=S^2$.
+
+After translating by $X$, write $C=S+2X$. For $0\le i\le18$, put $u_i=R+20-i$. Route from $(C,i)$ to $(0,i+2)$ via
+\[
+(C+u_i,i),(C+u_i,20+u_i),(-u_i,20+u_i),(-u_i,i+2).
+\]
+Reverse odd routes. The length is $C+6u_i+38-2i$. The nested order is strict. The bar beyond the right ends of rows 20 and 19 extends by $R$ and returns one row below, of length $2R+1$. Straight westward tails from the left ends of rows 0 and 1 clear all joins. The programmed sections stay strictly inside the two end lines with height below the lowest overhead bar. These drawings join all rows into one open word. All guard columns attain both contacts at every B rank. Away from guards the only B ranks are the two inner lanes per programmed list. Every aligned five-lane column attains its four contacts.
+
+\textbf{Interpiece travel.} The two bridges in Appendix~\ref{detail:A.2} have no internal H ranks, so have no alignment obligation in the strip. For heights measured from the translated base of Appendix~\ref{detail:A.4}, their central portions are strictly below 0 and above $100Z$ respectively. The approach with center at $25Z$ and the last exit are straight at the two mobile ports. Within an object column, all passages around the object belong to the same mobile list. Each earlier pass dips below the object. Its depth and both its abscissas are nested with the next, so even the horizontal segments leading into later dips clear earlier verticals. The later straight passes go over the object. The movement adjustments are on the object's \textbf{own} eastern approach, strictly inward from all earlier verticals. This is why no permutation has to be encoded by crossings.
+
+At the end of an adjustment fan a lane offset $i$ incurs extra fixed length $2|i|(8d_0-1)$ for the two horizontal moves combined. The variable excursions use disjoint pairs of levels within each lane and transverse intervals of width at most $d_0$ separated by $8d_0$ between lane starts. Since $\lfloor Z/4\rfloor\ge \lceil Z/5\rceil$, the middle half has room for the required number of choices. Parity is automatic because endpoints of a movement have equal checkerboard color in a given lane. Reverse traversal on B arms reverses the whole adjusted path.
+
+\textbf{Labels of unequal length.} Only the internal H placements in a wrong token are forfeited. Its neighboring movement is geometrically longer or shorter by the original minus the drawn token length, computed separately in each lane. The combined segment spells the original word exactly. Even if an H moves into the geometric movement, the segment's two endpoints retain their ranks. In the formula for the squared radii, the coefficient linear in $t$ apart from $2\lambda t$ is $-26+506-480=0$. The remaining size correction fits in a single adjustment because $J/Z^2$ is between the squared-radius error scale and the available $\lambda/5000$. Each token spans exactly $5(14g)+4(19g)=438$ ranks, counting both endpoints. Giving up all four contacts on every one of them is conservative. Any incident accidental extra contact can only add to the count. The operation changes no prescribed distance in the word.
+
+\proofstep{Length of the word}
+
+For the fixed scale of Appendix~\ref{detail:A.4}, $N=O(m)$, $w=O(m^3)$, $Z=O(m^{43})$ and $S=O(m^{44})$. Activation lengths are $O(Z^2)$, as are the flexible movements since $(m+1)^2\tau^2<1$. Thus $E=O(m^{88})$ including the $S^2$ chamber. The fixed number of joins have length $O(m^{176})$ and the two tails give a total word bound $O(m^{352})$. The degree of this polynomial makes the construction impractical. The asymptotic argument uses an explicit word throughout. One can translate a fold to start at the origin without changing its score or imposing an end condition.
+
+\section{Routing the five lanes}\label{detail:A.4}\label{route:sq.4}
+We complete the mobile drawing of Appendix~\ref{detail:A.2}. There is no restriction on the permutation of the tokens relative to their places in the word. The key is to make many horizontal passes with \textbf{no intermediate H's needed for the turns of those passes}. At a prescribed rectangle all earlier passes go underneath it in nested order, the pass assigned to it traverses the piece, and later passes go over it.
+
+\proofstep{Realization bound}
+
+Fix the word of Appendix~\ref{detail:A.2} with the following choices. Write $J=10^5(m+1)^2\tau^2 Z^2$. Use $Z=100B_0^2w$ from Appendix~\ref{detail:A.2}, or any larger polynomial multiple of this value. Between consecutive frames use a straight block of nominal length $88+\lambda$. In every other block \textbf{between pieces}, and in the two outermost mobile blocks, give each of the two movements the common length $J$. Keep the internal blocks of each piece as in Appendix~\ref{detail:A.2}. These lengths are even integers. They depend only on the instance.
+
+Select any $q$ frames. Assign the $3q$ tokens bijectively to the $3q$ wells of these frames in any order, and assign the covers to the other frames. Let $b$ be the number of tokens assigned to a \textbf{different label}. There is a fold of the one word with score at least
+\[
+D-1800 b .                          \tag{A.4.1}\label{local:A.4.1}
+\]
+In particular a perfect matching realizes the full degree bound. In a disjoint union of matching instances we can use a perfect matching on every solvable part and arbitrary placements on the remaining parts, at a loss at most 5400 times the sum of their class sizes.
+
+The construction below uses ordinary nonconsecutive HH contacts. Part 6 of Appendix~\ref{detail:A.3} details the lane templates and joins.
+
+\proofstep{The coordinates and the spaces between them}
+
+Use $Z$ units until lane construction is discussed. Let $W=S/Z-2400$ be the mobile width, so $F+1600\le W<F+1601$. The rectangle has heights 0 to 100. Its left and right central ports have height 25, with the other lanes at spacings $1/Z$. Use the perfect-packing layout of Appendix~\ref{detail:A.1} starting at $x=800$. \textbf{For the drawing only} give each token the radii of its destination. Each object above a frame (token or cover) has a bounding rectangle $[l,r]\times[B,T]$ in this layout, with center height $h_c=(B+T)/2$. There are $k=m+2q\le3m$ such objects. Assign them indices $j=1,\ldots,k$ in mobile word order, regardless of physical position.
+
+\begin{itemize}
+\item The frames have center height $44+\lambda/4$ and successive gaps $\lambda$. Their eastern end is before $F+801$.
+\item For each token, $B=74+t+3\lambda/4$ where $t$ is its target parameter. Its top is $100-5\lambda/4$, and it has $2\lambda$ free on each side in its well. For a cover, $B=82.5$ and $T=99.5$, with at least one unit of horizontal clearance to either terminal.
+\item The columns $[l-\lambda,r+\lambda]$ are disjoint, with gaps at least one unit between columns since successive objects have at least a divider or a terminal between them. In each such column the highest frame point is at most $B-\lambda/2$. Below the frames there is clearance $\lambda/4$. In particular the strip from $B-3\lambda/8$ to $B$ in each object column is available for other passages.
+\item All top objects have center height strictly between 86 and 92. There is clearance over all of them at heights from $100-\lambda/2$ to 100.
+\end{itemize}
+The preceding coordinates are ideal. Set
+\[
+\delta=\lambda/(16(k+1)).
+\]
+In the actual drawing the accumulated error needed at an object is much smaller than $\delta/100$. For clarity, in a horizontal object use the straight F construction of Appendix~\ref{detail:A.3} with its own radii. Place the first reference point at the ideal center of the first square rounded to even physical coordinates. Along the whole row of frames, start this way just once and use the straight blocks between frames. Along each token or cover start anew on its eastern side and draw west, using a half turn of the straight five-lane template, with lane indices unchanged. The displacement of every reference point differs from its ideal value by at most
+\[
+(5w(t_{\rm mob}+1)+Nd+10)/Z ,
+\]
+where $t_{\rm mob}=40m-15q$ counts all mobile groups. This follows from summing the two $2w$ movement margins, the four widths summing to $w$ per block, and the ordinary lengths. Enlarge by $2w/Z$ for group overhangs. Even
+\[
+1000(t_{\rm mob}+1)w/Z < \delta/10^4           \tag{A.4.2}\label{local:A.4.2}
+\]
+by the parameters. Each member of the row clears the next by the positive movement margins of Appendix~\ref{detail:A.3}. When a movement neighboring a piece is flexible, the lanes simply extend axially through the ends of the piece before turning. The protrusions at a straight F have the clearance $h=w+4$ above their own outer lane. These axial portions therefore use the same local construction as for the straight movements.
+
+\proofstep{Order of traversal}
+
+Use the following plan for the axis of the mobile program. The turns here occur on pure P portions of movements. The centers of the pieces and their internal marks remain exactly as just constructed.
+
+\begin{enumerate}
+\item From $(0,25)$ go east to $x=400$, north to the frame center height, and east through all frames. At $x=F+1200$ go north to the first pass.
+\item Use $2k$ passes at increasing heights
+\[
+Y_i=100-\lambda/2+i\delta .
+\]
+The odd ones run west, the even ones east. At the left end connect a westward pass to the next eastward one by a vertical step at $x=400$. At the right end make the intervening turns at $x=F+1200$. Only pass $2k$ continues farther east, to $x=F+1400$.
+\item At the column of object $j$ replace part of each pass with index at most $a=2j-1$, as follows. For $i<a$ take the two vertical lines
+\[
+x=l-\lambda+i\delta,\qquad x=r+\lambda-i\delta .
+\]
+Descend from $Y_i$ to $B-3\lambda/8+i\delta$ on the first encountered line, proceed horizontally across, and rise to $Y_i$ on the other. For $i=a$ instead go south at $r+\lambda/2$ to $h_c$, west through the object, and north at $l-\lambda/2$ to $Y_a$. For $i>a$ leave the pass straight.
+\item From the end of pass $2k$ descend to height 25, then go east to $(W,25)$.
+\end{enumerate}
+\diagram{sweep}{One visit column, drawn with the five lanes collapsed to their common axis. Each earlier pass dips below the object. The two vertical sides of each new detour are closer to the object. A later pass runs straight above it.}
+
+\textbf{Disjointness.} Within a column each successive earlier passage is nested inside the previous one. Its verticals are closer to the object, its bottom is higher and its top portions are higher. In particular horizontal segments from outside the column never cut lower verticals. The object's own verticals are strictly farther in than all those of earlier passes. Its square boxes fit between these two verticals, above all the underpasses, with clearance also from the overhead straight passes. At every earlier pass the bottom still clears the frame by at least $\lambda/8$. Different columns are separated horizontally. The two sets of end turns are outside all columns. On each end line the successive intervals used vertically are disjoint, including the approach from the frames on the right. The final descent is still farther east. The initial rise on the left ends below all the left return turns.
+
+Nonincident straight segments in this description, excluding the interiors of the prescribed pieces, have clearance at least $\delta$ from one another. This follows also by reading the ordered horizontal levels and vertical abscissas within each column. The minimum separation between the two ends of any single straight run between turns is at least $\delta$. At the entries and exits of a horizontal piece the axial portion extends through the piece as in the local drawing above. Its first turn away from the piece is at least $\lambda/2$ away horizontally, up to \eqref{local:A.4.2}. Thus the plan survives the small coordinate rounding in \eqref{local:A.4.2}. Use the same rounded coordinate along each horizontal or vertical, and use the actual central height of the piece for its incident horizontal run. All other free coordinates can be rounded to even lattice integers with errors of at most $1/Z$. End heights and right endpoint $WZ$ are even already.
+
+\proofstep{Five lanes and the positions of the numbered marks}
+
+Return to lattice units. For travel in a cardinal direction put lane $i$, $10\le i\le14$, at offset $i-12$ in the direction to the left of travel. At a right-angle turn use the intersection of the two offset lines for that lane. This gives disjoint nested paths at the turn. For example at an east-to-north turn about the origin the intersections are $(-(i-12),i-12)$. The other turns follow by isometry and possibly reversing the order of offsets. The long runs between corners leave room for all offsets, even at the close end turns. The actual H sites at both ends of any flexible movement have lane parity $i-12$ modulo 2 by even central coordinates and all even straight lengths. Thus every base path between the two ends has even length.
+
+Each block with the two flexible movements $J$ has one specific vertical run reserved for it. Between the movements is a straight portion starting at the H just after the first movement and ending at the H just before the second. This portion has four numbered marks and ordinary spacers of total central length $w+(19g-5)d$. Use the same rotated mark templates as on the rails. The table gives heights in $Z$ units. Start the marked portion at the indicated height and advance vertically in the current direction. Use the two listed intervals for adjusting the first and second movement, respectively.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}\begin{tabular}{p{.19\linewidth}p{.23\linewidth}ccc}\toprule
+Block & Vertical run & Start height & First adjustment & Second adjustment\\
+\midrule
+Initial & At 400 going north & 35 & 28--29 & 39--40\\
+Before each token or cover & Its own eastern approach going south & 96 & 98--99 & 93--94\\
+Final & At $F+1400$ going south & 65 & 80--81 & 40--41\\
+\bottomrule\end{tabular}\end{center}
+Before the initial movement and after the final one, put the $10g-1$ ordinary spacers on the end horizontal portions. The movements between two visits may have many turns. Their \textbf{only} internal marks are the intervening straight portion just placed between the two pure P runs. In particular the complete trip from one object to the next need not have the same shape or minimum length across solutions.
+
+Each adjustment interval has room for a rectangle of width $\lambda Z/8$ centered on the vertical and height $Z$. For a top object the other verticals in its column are at least $3\lambda Z/8$ farther out, and the top and bottom horizontal passages lie outside both intervals. The same clearance holds at the two end runs, away from the close return turns. Each numbered portion also fits, by \eqref{local:A.4.2}, since its marks have transverse extent at most $0.251w+2$.
+
+\proofstep{Independent length adjustment}
+
+In any one of these rectangles write $d_0=\lfloor\lambda Z/1000\rfloor$. In local coordinates of increasing longitudinal travel let the five offsets, in transverse order, be $i=-2,-1,0,1,2$. Fan them to offsets $8d_0 i$ by horizontal moves, the outer two at longitudinal coordinate 10, the next two at 20 and the middle unchanged. Reverse the fan at the other end. The horizontal moves on opposite sides are disjoint, and those farther from the center have moved away before the inner ones need room. The fan leaves each lane at the original offset on exit.
+
+In the middle half of the rectangle, use at least $Z/5$ alternating longitudinal edges in each lane. Replace any such edge by a horizontal excursion of $v$ steps toward the positive transverse direction, one forward step, and $v$ back, independently for $0\le v\le d_0$. Even for the last lane these excursions lie within $17d_0$ of the central vertical. The five excursion regions are disjoint. The alternating edges have disjoint pairs of levels. Thus every even increase from zero through at least $\lambda Z^2/5000$ can be realized separately in each lane after the fixed fan lengths are counted.
+
+The length of any base movement including its fan is at most $10^6(m+1)^2 Z$. Indeed there are at most $6m$ passes of width below $700m+1700$ in $Z$ units, each with at most $3m$ descents and ascents of height at most 100. The entry, exit, end turns, offsets at the corners and the two fans fit within the displayed bound even if all are charged to one movement. This bound concerns the pure P portions only, excluding the lengths inside the numbered and activated spacers.
+
+Put $\sigma=J/Z^2=10^5(m+1)^2\tau^2$. The scale choices give
+\[
+10^6(m+1)^2Z < J/10,\qquad
+           \sigma/\lambda=10^{-5}(m+1)^{-4}<10^{-6}.
+\]
+The first inequality follows already from $Z\ge100B_0^2$ and $\tau=10^{-12}(m+1)^{-6}$. Each flexible movement can therefore be given any even length from $J/2$ to $2J$ independently on each lane. In particular all can be assigned their prescribed length $J$ in the case of a perfect matching.
+
+\proofstep{Paying for a wrong label without changing the word}
+
+For a mismatched token compare the \textbf{original} piece with the \textbf{drawn} one. In each lane measure from the first rank of its first F to the last rank of its last F. Include the four intervening straight blocks, but no neighboring flexible movements. Let $A_i$ be this length in the word and $B_i$ the length in the drawing at the destination radii. Both are even.
+
+For a radii list $r_1,\ldots,r_5$ the radius-dependent terms of this length are
+\[
+\begin{array}{c|l}
+ \text{all lanes}& Z\sum_{j=1}^4 (r_j+r_{j+1})\\
+ \text{additional on either outer lane}&8Z\sum_{j=1}^5r_j\\
+ \text{additional on either inner lane}&2Z^2\sum_{j=1}^5 r_j^2 .
+ \end{array}
+\]
+The first line comes from the two movements of each internal block. Each F uses two activations on each side. The numbered mark indices and all remaining terms agree. The identity of Appendix~\ref{detail:A.1} therefore gives
+\[
+|A_i-B_i|\le 10^4 m\tau Z+2\cdot10^4m^2\tau^2 Z^2 < J/2 .
+\]
+The linear coefficient bound follows by bounding the change of any radius by $60m\tau$. The cancellation of the linear variation of the \textbf{sum of squares} is what makes the narrow adjustment rectangles sufficient.
+
+Draw the second pure P movement just before this token with geometric length $J+A_i-B_i$ in lane $i$, within the range just proved. Between its starting H and the last H of the drawn token we now have exactly $J+A_i$ edges in that lane. On this whole portion read off the sites by the original HP word, ignoring the nominal H placements inside the replacement. In particular this operation does not alter any prescribed P run. It simply gives up the intended contacts internal to that portion. The two ends are at the required H ranks on every lane. This argument uses rank order, with the final word traversing odd rows in reverse.
+
+The five F groups and four internal blocks span at most $(5\cdot14+4\cdot19)g=438$ possibly lost columns. Each contributes at most four intended contacts in this five-row list. All other groups, all guards and all numbered marks outside the replaced portions keep their intended contacts. The replacements are disjoint even for consecutive wrong tokens. Thus the score loss is at most $1752b\le1800b$. This proves \eqref{local:A.4.1}.
+
+All lengths, including joins and tails, are polynomial in $m$. The drawing and reassignment take polynomial time.
+
+\proofstep{Both estimates}
+
+A matching of maximum size $\nu$ leaves at most $3(q-\nu)$ wrong labels after we choose any $q-\nu$ further frames. Together with the converse estimate this gives
+\[
+(q-\nu-2\cdot10^8)/40000\le D-\mathrm{OPT}
+                              \le5400(q-\nu).
+\]
+Section~\ref{detail:A.2} decodes every fold of the same word without knowing either optimum.

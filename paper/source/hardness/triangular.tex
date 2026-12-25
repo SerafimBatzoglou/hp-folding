@@ -1,0 +1,813 @@
+\clearpage
+\chapter{The triangular lattice reduction}\label{app:tri}
+\section{Strategy and the quantitative statement}\label{detail:B.1}\label{route:tri.1}
+
+The alphabet has only H and P. A long P interval can have a quadratic number of sites while contributing no contacts. We use its \textbf{area}. If a few contacts enclose the interval with sufficiently small perimeter, a fold must contain a nearly filled hexagon. Its position can then obstruct many different portions of the backbone at once.
+
+The reduction uses a large disk with a flat upper side, called the roof. Inside it the chain first deposits smaller disks, called gates, hanging from the roof. Each variable has one gate whose horizontal position encodes a bit. Next the chain runs back and forth in rows under the gates, with both ends of each row attached to the roof. A final row controls the available depth. A clause row carries much smaller disks at selected times along it. Passing a false literal forces a delay unless the row has already incurred enough delay. Further tests propagate this requirement to the next literal. Three false literals would require more time than the row has. Conversely, choosing a true literal specifies one of three routes of exactly the same spelling. The row of an unsatisfied clause can be drawn by giving up the score of just one small disk.
+
+All the contacts that hold this drawing together must be inferred anew in a competing fold. We protect the roof and the floor redundantly, index the rows by synchronization strings, and bound spurious pairings of local disks using planarity. This permits linear total H count even though the rows pass a quadratic number of columns in aggregate.
+
+\textbf{Clause reduction.} Fix positive integers $t,p$. Consider $f\ge1$ clauses on three distinct variables per clause, with occurrence bound $D_v\ge1$, divided into $t$ nonempty levels on disjoint variable sets. Write $f_j$ for the number at level $j$ and $f=\sum_j f_j$. There is a polynomial construction of a single explicit word with computable upper bound $U\le C_U f$ on its score, such that
+
+\begin{itemize}
+\item any assignment with $u$ failed clauses permits a fold of score at least $U-C_{\rm rel}u$,
+\item from \textbf{any} fold of score $S$ a polynomial algorithm finds one assignment with numbers $u_j$ of failed clauses satisfying simultaneously
+\[
+u_j\ \le\ 200D_v(U-S)+6000D_v f_j/p .
+                 \tag{B.1.1}\label{local:B.1.1}
+\]
+\end{itemize}
+The constants $C_U,C_{\rm rel}$ depend on $t,p$ alone. The period $p$ controls how often marker labels may be reused. The dependence on $f_j$ in the additive term is used in the weighting argument.
+
+Throughout, integer coordinates use basis vectors at $120^\circ$, and distances use
+\[
+\|(x,y)\|=\max(|x|,|y|,|x-y|).
+\]
+This is the graph distance on lattice points, extended to a norm on the plane. Lattice edges of unit length in the drawing meet only at shared endpoints. We use ``disk'' for the closed region of a simple polygonal cycle and ``ball'' for a norm ball.
+
+\paragraph{Following a lost contact.}
+Section~\ref{detail:B.8} constructs the word and the intended folds. In reverse, put $\Delta=U-S$. The block estimate holds for every fold. If $\Delta\ge f$, any assignment meets~\eqref{local:B.1.1}. Otherwise the surviving contacts locate enough of the construction to use the remaining steps.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Sections & Information recovered from a competing fold\\\midrule
+\ref{detail:B.2} & All but at most $22\Delta$ blocks fall into groups of six, restricting possible marker pairs.\\
+\ref{detail:B.3}--\ref{detail:B.4} & A path enclosing nearly as many sites as its perimeter permits follows a nearly regular hexagon.\\
+\ref{detail:B.5}--\ref{detail:B.6} & The roof locates rows and the smaller disks restrict their passage.\\
+\ref{detail:B.7} & If the tests survive, the transit times rule out three false literals.\\
+\ref{detail:B.9} & Rounding the variable columns gives one assignment for all surviving tests.\\\bottomrule
+\end{tabularx}
+\end{center}
+A level may be charged for all $30\Delta$ bad anchors, at most $2D_v$ clauses each. Its local disks cost at most $D_v(22\Delta+5808 f_j/p)$ by~\eqref{local:B.9.2}. The term involving marker reuse must scale with the size of the level itself.
+
+\section{Which contacts can survive?}\label{detail:B.2}\label{route:tri.2}
+
+We use the six steps $\pm(1,0),\pm(0,1),\pm(1,1)$ in $\mathbb Z^2$, with basis angle $120^\circ$. There is one open chain, no geometric restrictions and no turn bound. A contact is an unordered nonconsecutive HH adjacency. Consider the subfamily
+\[
+P^+ A(k_1) P^{q_1} A(k_2)\cdots P^{q_{r-1}} A(k_r) P^+,
+    \qquad A(k)=H(PH)^{k-1},\quad k_i\ge1,\quad q_i\ge2.
+\]
+The two end runs are nonempty. Thus all $h=\sum k_i$ H sites are isolated in the sequence. We call the $r$ occurrences of $A(k_i)$ blocks, and $k_i$ their sizes. Here $r$ denotes the block count $b$ of Section~\ref{sec:tri}. We reserve $b$ for exterior sites below. All H-site adjacencies score. The assertions hold for \textbf{every} self-avoiding fold of these words.
+
+\textbf{Block lemma.} The score $S$ satisfies
+\[
+S\le U=2h-r/2 .
+\]
+Write $\Delta=U-S$. All but at most $22\Delta$ blocks can be grouped in disjoint sextuples. Each sextuple occupies one connected component of adjacent H sites. In circular order around that component, the sizes are
+\[
+(1,1,x,1,1,y), \qquad |x-y|\le1.          \tag{B.2.1}\label{local:B.2.1}
+\]
+\proofstep{Counting exterior neighbors}
+
+Consider a finite connected set of $n$ lattice sites, with all $e$ induced edges. Let $b$ count distinct sites outside the set adjacent to it. Let $p$ be the number of bounded faces of the drawing that are not unit triangles. Let $z$ count outside sites with all six neighbors in the set. Then
+\[
+b\le 3n+3-e-3p+z .                     \tag{B.2.2}\label{local:B.2.2}
+\]
+This is Lemma~\ref{lem:outer}, which also gives $z\le p$. We keep the face correction in this application.
+
+\proofstep{Two bounds on a connected H component}
+
+Apply this to a connected component of H sites. Let $a$ count the P letters whose two covalent H neighbors both lie in that component. Put $t=n-a$. This counts pieces of alternating blocks in the component after splitting each block wherever its adjacent H letters across a P lie in different components. In particular $t\ge1$. Each H requires two distinct covalent P neighbors, hence $b\ge2n-a$. Substitution in \eqref{local:B.2.2} gives
+\[
+e\le 2n-t+3-3p+z.
+\]
+Define the local loss $D=2n-t/2-e$. We have $D\ge t/2-3$.
+
+If $3p-z\ge3$, then $D\ge t/2>0$. It remains to consider $p=0$ and $p=z=1$. In both cases \textbf{every H lies on the outer face}. Otherwise both of its P neighbors must sit in bounded nontriangular faces of this component, as the interiors of the edges to those neighbors avoid all component edges. Such faces together contain at most one available site in the cases under consideration.
+
+When $n\ge2$, the outer facial walk has length $l_0\ge n$. If the nontriangular bounded face lengths are $l_j$, the edge count satisfies
+\[
+e=3n-3-l_0-\sum_{j=1}^p(l_j-3)\le 2n-3 .
+\]
+The inequality is strict if $p>0$. Thus $D\ge 3-t/2$ in these remaining cases. The two bounds give $D\ge0$ and force $t=6$, $p=0$, $e=2n-3$, $l_0=n$ and $b=2n-a$ in case of equality. A single H has positive loss directly.
+
+\proofstep{Summing and removing damage}
+
+Let $E$ count single P gaps within blocks that join different H components. Then $\sum t=r+E$ and
+\[
+\Delta=\sum D+E/2 .
+\]
+Retain components of loss zero that touch no one of these $E$ gaps. They consist of complete blocks. Each positive loss is at least $1/2$, so its component has $t\le 2D+6\le14D$. The additional zero-loss components removed because of the split gaps number at most $2E$, with six pieces each. As splitting created $E$ extra pieces in the removed components, the number of omitted whole blocks is at most
+\[
+14\sum D+12E-E\le22\Delta .
+\]
+\proofstep{Equality shapes}
+
+In a retained component $n\ge6$, and the outer walk is a simple cycle through all vertices. The interior is triangulated by occupied unit faces. At a vertex the angle is $(\deg-1)60^\circ\le180^\circ$ since each H has at least two neighbors outside the component. Thus its polygon is convex. Every lattice site in it is occupied and there are no interior lattice sites.
+
+Here is an elementary classification. After translation the polygon is specified by its tight lattice bounds
+\[
+0\le i\le u,\qquad 0\le j\le v,\qquad c\le i-j\le d,
+\]
+because all sides have one of the three lattice slopes. In particular $c\le0\le d$, $c\ge-v$, $d\le u$. If all three widths are at least two, the integer intervals $[2-v,u-2]$ and $[c+1,d-1]$ must be disjoint, or we would have an interior site. Hence $u=2,c=0$ or $v=2,d=0$. In the former case $d=v=2$ by the width and tightness conditions. In the latter case the same conclusion holds with the coordinates interchanged. This is the six-site triangle.
+
+Otherwise, after lattice symmetry the component consists of two rows. Write their abscissas as $0,\ldots,u-1$ on row zero and $l,\ldots,s$ on row one, reusing $u$ for the lower row length. The tight inequalities imply $l\in\{0,1\}$ and $s\in\{u-1,u\}$. The lengths differ by at most one and are both at least three since $n\ge6$.
+
+\proofstep{Forced blocks and their cyclic order}
+
+All $b$ outside neighbors of a retained component are occupied by P letters joined covalently to this component, by equality in the incidence bound. In the triangle $n=t=6$, so the six blocks are single H's. For two rows inspect the left pair of corners. If $l=0$, the upper left H at $(0,1)$ has two private outside neighbors $(-1,1),(0,2)$. Both must be used by that H. The lower left H at $(0,0)$ must use its private site $(-1,-1)$ and also the common site $(-1,0)$ since the upper H has no remaining port. Neither corner can use a P with another H in the component. For $l=1$ the left pair is the reflected configuration (apply $(i,j)\mapsto(i-j,1-j)$ to the configuration with $l=1$). The other end follows by a half-turn.
+
+Every noncorner H has degree four and must use both remaining neighbors. Consecutive noncorner H's in either row must therefore share their common outside P covalently. These form exactly one block on each row with sizes the row lengths minus two. This proves \eqref{local:B.2.1}, including the cases of only one noncorner on a row.
+
+We use only blocks of size one and odd sizes at least three. Call those of size $2j+1$ with $j\ge1$ \textbf{markers} of label $j$. Hence in the retained components each marker is paired with a marker of identical label. They have an actual HH contact between them. In the two-row description, take the first noncorner of each row from the left. Their displacement is $(0,1)$ or $(1,1)$. This gives a matching with at most $22\Delta$ omitted markers. All choices can be made deterministically by scanning the H components and their contacts. $\square$
+
+\proofstep{A page restriction forced by the exterior face}
+
+Consider a subchain of $s$ letters in an injective lattice walk. Add any matching of straight unit contact edges between interior letters of this subchain. This drawing is plane, since the lattice edges do not cross. Suppose the immediately preceding and immediately following portions each have more than $(2s+1)^2$ letters. Both ends of the subchain must be incident to the unbounded face of this drawing.
+
+Indeed the drawing lies inside a coordinate box of side $2s$ centered at the first site. Every bounded face lies in that box. The preceding and following portions cannot cross the drawing or use any of its vertices. An outside portion entering a bounded face could therefore never leave it and would run out of sites. It follows that we can add a simple exterior curve joining the ends, with its interior disjoint from the drawing. For instance leave each end along its incident exterior sector, connect inside the open face and remove loops. Together with the subchain this is a Jordan curve. All the matching edges now lie on two pages in ordinary subchain order. Within either page alternating ends are impossible.
+
+This is stronger than the doubled-slot condition on an open backbone. In particular it forbids three pairwise alternating matching edges. Adding a single long tail would not by itself justify the closure argument.
+
+\proofstep{A periodic counting bound}
+
+In a linearly ordered list of $t$ positions labeled cyclically $1,2,\ldots,p,1,2,\ldots$ with $p\ge2$, a noncrossing matching of equal labels has at most $t/p$ edges. For a matched interval with $a$ immediate children in the nesting forest, let $g$ count positions strictly inside it but outside all child intervals, including their ends in the excluded intervals. All $g$ are unused. Every matched interval has length congruent to $1$ modulo $p$ when both endpoints are counted. Hence
+\[
+2+a+g\equiv1\pmod p,\qquad a+g\ge p-1.
+\]
+The $g$ sets are disjoint and the sum of the child counts is at most the number of edges. If there are $e$ edges, then $t-2e\ge(p-2)e$. This proves the bound, which remains true for arbitrary omissions. Two pages together can cover at most $4t/p$ positions because the estimate applies to each page on the original list.
+
+In all constructions take as \textbf{core} the word from its first through its last H, of length $s$. Put $(2s+1)^2+1$ extra P letters on each end. All marker blocks are internal to the core. Use the two pages for the \textbf{whole} matching, and select edges from it as needed. No competing fold is required to place the tails straight.
+
+\proofstep{Protecting the order of two copies}
+
+Use a fixed $\epsilon=1/8$ synchronization string $s$ of length $n$ with alphabet of constant size $b$. The external existence and algorithmic input here is Haeupler and Shahrasbi~\cite[Definition 3.4 and Theorem 4.7]{sync}. For our purposes this supplies a deterministic polynomial algorithm and the property that any two adjacent disjoint intervals of combined length $l$ have longest common subsequence of length less than $\epsilon l/2$. Indeed a common subsequence of length $a$ gives an insertion-deletion transformation of length $l-2a$.
+
+We give the needed deletion estimate. In an increasing partial matching between two copies of $s$, match only equal symbols and let $u$ positions on the first copy be unmatched. Then at most $u/(1-2\epsilon)$ positions on the first copy fail to match \textbf{their identical indices}.
+
+First restrict to a gap of $l$ positions between consecutive identical-index pairs, including the two end gaps. By monotonicity this gap matches into the same gap. Consider its pairs $(i,j)$ with $i<j$. Take the first such pair, split at its second index $j$, and include in this group all successive forward pairs whose first index is less than $j$. They give a common subsequence on the adjacent intervals from the first left index through $j-1$ and from $j$ through the last right index. Repeat. The spans of groups two apart are disjoint, since the next group's split is beyond this group's last right index, and the following group starts at or beyond that split. Thus total span length is at most $2l$, giving at most $\epsilon l$ forward pairs. Interchange copies for the backward ones. No fixed pair remains in the gap, so it has at least $(1-2\epsilon)l$ unmatched positions. Sum over gaps. This argument loses no additive fraction of the word when $u=0$.
+
+\section{Metric control of a nearly full disk}\label{detail:B.3}\label{route:tri.3}
+
+\textbf{Lemma.} Let $E,R$ be positive integers with $E\ge10$ and $R\ge10^{18}E$. Put $d=\lceil\sqrt{ER}\rceil$. Let a simple unit lattice cycle of perimeter $P\le6R+E$ contain at least $3R^2-ER$ lattice sites in its closed disk. There exists an integral center $o$ such that
+
+\begin{enumerate}
+\item the disk contains the ball of radius $R-10000d$ about $o$ and lies in the ball of radius $R+16d$,
+\item traversing the entire cycle in either orientation, we encounter vertices within $120d$ of the six radius-$R$ corners in cyclic order,
+\item measured from \textbf{any} starting point, the unit-speed traversal differs by at most $20000d$ in norm from a unit-speed traversal of that regular hexagon, with a suitable initial phase and orientation. Compare the two at equal elapsed times on $[0,P]$ using periodic continuation of the ideal path.
+\end{enumerate}
+In particular $d/R\le2\cdot10^{-9}$. Constants have been rounded upwards.
+
+\proofstep{Widths and exact deficit}
+
+After translation take the minimum first and second coordinates to be zero. Write the tight six bounds as
+\[
+0\le x\le u,\qquad 0\le y\le v,\qquad -v+c\le x-y\le u-f .
+\]
+Here $0\le c,f\le\min(u,v)$ by tightness. Write $w=u+v-c-f$ for the third width and $S=u+v+w$. The sum of the variations of $x,y,x-y$ around the cycle is $2P$ because a unit step changes two of these quantities by one each. Every variation is at least twice its width, hence $S\le P$.
+
+The number $B$ of integral sites in the bounding hexagon is exactly
+\[
+\begin{aligned}
+ B&=(u+1)(v+1)-c(c+1)/2-f(f+1)/2\\
+ &= S^2/12+S/2+1
+ -\tfrac12\sum_{z\in(u,v,w)}(z-S/3)^2
+ -(c-f)^2/4 .
+\end{aligned}
+\]
+The first identity removes two disjoint triangular corners of a rectangle. In the second, sum over the three entries with multiplicity. This formula uses no convexity of the original cycle.
+
+The polynomial $S^2/12+S/2+1$ is at most $3R^2+3ER$ at $6R+E$ and strictly less than $3R^2-ER$ at $6R-4E$. It follows that $6R-4E<S\le6R+E$. The two nonnegative corrections and the number of sites of the bounding hexagon missed by the disk sum to at most $4ER$. In particular
+\[
+|z-2R|\le5d\quad(z=u,v,w),\qquad |c-f|\le4d,
+        \qquad |c-R|,|f-R|\le10d .
+\]
+For the last estimates use $c+f=u+v-w$. At $o=(R,R)$ the bounding hexagon therefore lies between the concentric balls of radii $R-16d$ and $R+16d$. At most $4d^2$ sites of the smaller ball are missing from the disk.
+
+\proofstep{Finding and ordering the corners}
+
+At each corner of the smaller ball take all integer combinations of the two unit directions leading along its sides, with coefficients from 0 through $3d$, starting at the corner. This parallelogram lies in the smaller ball and has $(3d+1)^2$ sites. At least one is inside or on the cycle. Each of the two signed axial forms attaining $R-16d$ at the corner relative to $o$ has value at least $R-19d$ at that site. Indeed each such form is constant on one incident side and decreases by one per step along the other.
+
+Maximize the sum of these two forms on the disk. A maximum is attained at a cycle vertex. Both forms there are at most $R+16d$, so each is at least $R-54d$. Since the remaining axial form is a signed difference of the two active forms, the vertex is within $108d$, hence $120d$, of the corresponding radius-$R$ corner.
+
+The six witnesses are distinct. Between nonneighboring ideal corners the norm distance is $2R$, versus $R$ for neighbors. Any cyclic order other than the two boundary orders uses a nonneighbor step. Its perimeter would be at least $7R-6\cdot240d>6R+E$. This proves the asserted cyclic order.
+
+\proofstep{Tracking arclength}
+
+Break the actual cycle at the six witnesses. Let $p_j$ be the number of steps in part $j$, and $e_j$ the unit direction of the corresponding ideal side. Each $p_j$ is at least $R-240d$, so
+\[
+\sum_j |p_j-R|\le E+12\cdot240d<3000d .
+\]
+For each $e_j$ use the average of the two signed axial forms equal to 1 on that unit direction. This functional is norm-bounded by 1 and takes value at most $1/2$ on every other unit step. The projection of part $j$ is at least $R-240d$. Consequently the total number of steps in all six parts that disagree with their ideal directions is at most
+\[
+2(P-6R+6\cdot240d)<3000d .
+\]
+Compare each actual part to its ideal side by linear rescaling of time from $[0,p_j]$ to $[0,R]$. Starting error is at most $120d$, wrong steps cost at most $6000d$ in total, and rescaling on one part costs at most $E+5\cdot240d<1500d$. Thus the two closed curves under this correspondence are within $8000d$. Straight-line interpolation avoids any point of the radius-$(R-10000d)$ ball, so both curves have the same nonzero winding number about every such point. This proves the inner containment for the \textbf{actual} disk.
+
+Finally the ideal arclength change under the correspondence differs from actual elapsed time by at most $\sum_j|p_j-R|$ over any single lap, including a start in the middle of a part. This follows by integrating the absolute speed discrepancy. Start the ideal unit-speed path at the corresponding point. It introduces at most $3000d$ extra error, proving the claimed bound with room to spare. $\square$
+
+\proofstep{How many nearly full disks can share an attachment region?}
+
+Suppose such cycles have disjoint open interiors, possibly with different radii $R_i$ and error parameters $E_i$. Assume each boundary comes within distance $D$ of one point $p$. Set
+\[
+b=D+10000\max_i\lceil\sqrt{E_iR_i}\rceil,\qquad
+             \min_i R_i>100 b .
+\]
+Then there are at most \textbf{three} cycles. In the case of three, there are alternating unit lattice directions $u_i$ such that
+\[
+\|o_i-p-R_i u_i\|\le 10 b.
+\]
+In particular even their phases are pinned near the common attachment. The corner of cycle $i$ facing $p$ is within $10b$ of $p$ in the ideal hexagon.
+
+Indeed $\|o_i-p\|\le R_i+b$ by the outer bound. Disjoint inscribed balls give $\|o_i-o_j\|\ge R_i+R_j-2b$. Write a vector as the three coordinates $(x,-y,y-x)$ with sum zero, whose maximum absolute value is the norm. Relative to $p$, some coordinate of $o_i$ differs from that of $o_j$ by at least $R_i+R_j-2b$. Thus along this coordinate they are at opposite extremes to tolerance $3b$. After normalizing $o_i-p$ by $R_i$ all coordinates are in $[-1.01,1.01]$ and a witnessing pair reaches at least $0.97$ and at most $-0.97$.
+
+At a fixed center no coordinate can witness two other centers. Those two would have the same extreme sign in this coordinate. If both were positive there, their remaining normalized coordinates would lie in $[-1.01,0.04]$ by the zero sum. If negative, use the sign reversal. They could not witness opposite extremes against each other. Moreover no center can be extreme on all three coordinates, since their sum is zero. Its degree in the complete graph of pairs is consequently at most two.
+
+In a triple, two coordinates of each center attain opposite extremes to tolerance $3b$ before normalization, and the last is within $6b$ of zero. This gives the asserted proximity to a corner direction. Two chosen directions cannot coincide or be neighbors. For neighbors the ideal center distance is at most $\max(R_i,R_j)$ by the norm and the unit distance between adjacent directions. Even after allowing $20b$ error this contradicts the lower bound. Hence the directions alternate. $\square$
+
+\proofstep{A central arc estimate}
+
+Use a simple unit lattice cycle as in Appendix~\ref{detail:B.3}, of perimeter $P\le 6R+F$ enclosing at least $3R^2-FR$ sites including the boundary, with $F\ge 10$ and $R\ge 10^{18}F$. Write $d=\lceil\sqrt{FR}\rceil$. Use the center, corner witnesses and \textbf{piecewise linear rescaling of arclength} to the six ideal sides in that proof. For a parameter $0<\alpha\le 1/100$ assume
+\[
+\alpha R\ge 10^6 d .
+\]
+On each side take the central portion of rescaled parameters in $[(1/2-\alpha)R,(1/2+\alpha)R]$, measured from its initial corner. Choose any family of subarcs there with vertex endpoints and disjoint step interiors. Let $S$ be the sum of the three axial widths and $M$ the number of sites of the tight bounding hexagon missing from the closed disk. Then
+\[
+\boxed{\displaystyle
+  \sum_I \big(|I|-\|\mathrm{end}(I)-\mathrm{start}(I)\|\big)
+             \ \le\ P-S+\frac{M}{(1-8\alpha)R}.}                 \tag{B.3.1}\label{local:B.3.1}
+\]
+The sum extends over all chosen subarcs on all sides, and $|I|$ counts steps. No convexity or monotonicity of the actual path is needed.
+
+We need the stronger form of this estimate in which the summand for each subarc with ideal direction $e$ is its length minus the \textbf{projection} of its displacement onto the linear functional $L_e$ defined below. We prove this form directly.
+
+\proofstep{Finding two high points on each side}
+
+Use lattice symmetries and translation by the center to discuss one side from $(0,R)$ to $(R,R)$. Its supporting coordinate in the bounding hexagon is $Y=\max y$, within $16d$ of $R$. Use two bands of integer abscissas
+\[
+[\alpha R,(1/2-2\alpha)R],\qquad [(1/2+2\alpha)R,(1-\alpha)R] .
+\]
+In each column take the sites with $Y-\lfloor\alpha R/4\rfloor\le y\le Y$. They all lie in the bounding hexagon. Indeed the other two forms $x,x-y$ have absolute value at most $R-\alpha R+16d$ there, and all signed supports are at least $R-16d$. The twelve resulting regions on the six sides are disjoint. The active signed form in each is at least $R-16d-\alpha R/4$, strictly above the bound on the other forms, and the opposite form is negative.
+
+Each region has at least $(1/2-4\alpha)R$ columns. If $m$ of its sites are missing, choose a column with at most $m/((1/2-4\alpha)R)$ missing sites. This is strictly less than $\alpha R/4$ since $M\le4FR\le4d^2$. So the column contains a site of the disk at height at least
+\[
+Y-\frac{m}{(1/2-4\alpha)R}.
+\]
+Continue vertically upwards to the highest point of the disk in that column. This is a cycle vertex because every edge is a lattice unit step. Denote its drop from $Y$ by $\delta$. Using the $8000d$ error under the rescaled correspondence, the vertex corresponds to this ideal side, outside its central portion on the specified end. In detail, its first coordinate stays at least $\alpha R$ from both ends of $[0,R]$ and its second is above $R-16d-\alpha R/4$. Within $8000d$ the ideal boundary at these coordinates can only be the top side, and the horizontal error is smaller than the band margin $\alpha R$ from the central portion.
+
+We have proved that the two vertices bracket the whole central portion on each side. Their order around the cycle agrees with the order of the twelve bands. Summing over the disjoint regions gives
+\[
+\tfrac12\sum\delta\le\frac{M}{(1-8\alpha)R}.     \tag{B.3.3}\label{local:B.3.3}
+\]
+\proofstep{A simultaneous account of all variations}
+
+For an oriented ideal side with step $e$, let $L_e$ be the average of the two signed axial forms which take value 1 on $e$. Each is chosen from $\pm x,\pm y,\pm(x-y)$. For example $L_{(1,0)}=x-y/2$. This average is bounded above by the norm. Since a unit step changes exactly two of the three forms by a unit, the quantity $1-L_e$ on that step is the sum of the following three costs, one per unsigned form.
+
+\begin{itemize}
+\item For a form constant on the ideal side, charge half the absolute change.
+\item For a form increasing on the ideal side, charge its total decrease on the step.
+\item For a form decreasing on the ideal side, charge its total increase on the step.
+\end{itemize}
+All charges are nonnegative. The sum of these step costs over an arc dominates its length minus the norm distance between its endpoints.
+
+Fix one form $f$. It is constant on two opposite sides, one at its ideal maximum and one at its ideal minimum. Use the four bracketing vertices already found there. On each of the two bracketed arcs pay half the full variation of $f$. On the intervening descent pay all upward motion, and on the intervening ascent pay all downward motion. This pays for all chosen subarcs on the six sides, since the two sides between successive flat sides have the indicated common sign. The total payment is exactly
+\[
+\tfrac12\mathrm{TV}(f)-\mathrm{width}(f)
+                              +\tfrac12\sum_{\text{four ends}}\delta .
+\]
+Indeed on a descent the upward motion equals half the variation minus half the net drop, with the analogous formula on ascent. Each net change in the intended direction equals the actual width minus the two endpoint drops from the respective supports. This identity does not require the true extrema to occur in the bracketed arcs.
+
+Summing over the three forms uses $\sum\mathrm{TV}(f)=2P$, and counts each vertex drop just once. The drop estimate \eqref{local:B.3.3} proves the projection bound and thus \eqref{local:B.3.1}. $\square$
+
+\section{A protected hexagon with two nearby openings}\label{detail:B.4}\label{route:tri.4}
+
+\proofstep{Contact strips}
+
+A triple of label $j$ consists of the three blocks of sizes $(1,l,1)$ with $l=2j+1$, with two P letters in each internal gap. All inter-triple gaps have at least two P letters. We realize two copies together as a strip of $2(l+2)$ H sites. Set $u=l+2$. Use both rows of sites $0,\ldots,u-1$ at heights 0 and 1. There are $2(u-1)$ horizontal edges and $2u-1$ edges across the rows, giving $4l+5$, exactly the contribution of the two triples to $U$.
+
+On the bottom row, including the P sites just before and after the triple, use in order
+
+\begin{itemize}
+\item the left socket $(-1,0)$, H at $(0,0)$, then $(-1,-1),(0,-1)$,
+\item H at $(i,0)$ followed by P at $(i,-1)$ for $i=1,\ldots,u-2$,
+\item P at $(u-1,-1)$, H at $(u-1,0)$, then the right socket $(u,0)$.
+\end{itemize}
+The top row uses the half-turn of this visit around $((u-1)/2,1/2)$. Either visit can be reversed. These are disjoint unit paths. Both right sockets have abscissa $u$, both left ones have abscissa $-1$. The socket span is $l+3$, and the step count exceeds the span by $l+3$. The lower visit has no internal excursion below its right socket. The upper visit has none above its left socket.
+
+\proofstep{Banks and a forced cycle}
+
+In a frame unit take a multiple $k$ of eight. A bank contains $k$ triples with a set of eight consecutive labels repeated in increasing order $k/8$ times. Reserve these labels exclusively for that bank and its mate, which reverses the list and is denoted by a bar. When $\Delta<k/44$, every bank is linked to its mate by a retained marker contact. Indeed at most $k/2$ of its markers can pair within it by the periodic estimate on the two pages in Appendix~\ref{detail:B.2}. Fewer than $k/2$ are missing.
+
+Use the order
+\[
+C\ A\ D\ \bar C\ B\ \bar D\ [G]\ \bar B\ [L]\ \bar A .
+\]
+Here $G,L$ are long portions of P, their lengths measured between the surrounding H letters. All other portions are short. We also use this construction for a local unit with $k=1$ and one distinct label per bank pair. In that case we will require that the four links are present, and separately account for local units where this fails.
+
+Choose a retained marker edge from each bank to its mate. For the four edges the interleaving graph is the path $A,C,D,B$. Thus the edges for $A,B$ are on opposite pages. Take the simple cycle formed by the $A,B$ edges, the backbone between the first $A,B$ endpoints, and the backbone between the second $B,A$ endpoints. It contains $L$ on its boundary. Its interior contains the open interval between the two $B$ endpoints, including every internal letter of $G$.
+
+Indeed on the sphere use the Jordan curve of Appendix~\ref{detail:B.2} obtained by closing the core. Each of the $A,B$ edges cuts off a disk on its page along its own interval, away from the exterior closing arc. Glue the two disks along the $B$ interval. The result has the stated boundary and excludes both core ends. The ends have access to the exterior by the long tails, so this disk is the bounded one. This argument applies equally under reversal. Cycles from disjoint such units have disjoint interiors. They are disjoint as curves, and neither can surround the other since the earlier one has access to the prefix and the later one to the suffix without meeting the other cycle.
+
+\proofstep{Explicit short connections}
+
+Set
+\[
+v=8k,\qquad T=100(256+100),\qquad J=1000T(v+1),\qquad K=100J .
+\]
+The frame units below use labels at most 88. Local units use the same rules with $k=1$ and with $T$ changed in Appendix~\ref{detail:B.6}. In each case $T$ exceeds the step count of a triple and the strip width by a factor greater than ten.
+
+Match bank visits in reverse index order with their mates. Index strips in a bank from $0$ through $k-1$ by first visit. Name the incoming and outgoing sockets $a,b$ on the first visit and $c,d$ on the second, using these letters just for this paragraph and the slot list. Go along the bottom visit to the right and along the upper one to the left for families $A,D$, reversing both visits for $B,C$. The counterclockwise socket orders are $abcd$ and $adcb$ respectively.
+
+Here is the full order of the $16k$ slots from left to right. A string of letters after a subscript prescribes those sockets in order, repeating the whole string separately for each index.
+\[
+\begin{array}{ll}
+ C_0:ad,\quad B_{0,\ldots,k-1}:adcb,\quad C_0:cb,\quad
+ C_{1,\ldots,k-1}:adcb,\\
+ A_{0,\ldots,k-1}:ab,\quad D_{0,\ldots,k-1}:ab,\quad
+ D_{k-1,\ldots,0}:cd,\quad A_{k-1,\ldots,0}:cd .
+\end{array}
+\]
+An empty range is omitted. The list has the required cyclic order at each strip. Number slots from zero. The two free stubs are first and last. The two pairs of slots for $L,G$ are respectively
+\[
+(3,14k),\qquad(4k,14k-1).
+\]
+Every short join is disjoint from or nested with every other join in this order, and no short join encloses one of these four slots. To check this directly, the joins $b_i$ to $a_{i+1}$ are adjacent. In $A,D$ so are $d_{i+1}$ to $c_i$. In $B,C$ the latter enclose just the corresponding adjacent pair. Of the five short transitions between banks, three are adjacent, from $C$ to $A$, $A$ to $D$ and $\bar C$ to $B$. The join from the end of $D$ to the start of $\bar C$ spans from $C_{k-1}$'s $c$ to $D_{k-1}$'s $b$. It lies inside the one from the end of $B$ to the start of $\bar D$, spanning from $B_{k-1}$'s $b$ to $D_{k-1}$'s $c$. These two enclose whole intervening joins and lie strictly inside the $G$ pair. The check includes $k=1$.
+
+Use slot spacing $10T$ at height $-2K$, translating horizontally so the four long slots are at
+\[
+0,\quad a=10T(4k-3),\quad c=10T(14k-4),\quad w=10T(14k-3).
+\]
+In particular $0<a<c<w<J$. For each short join between slots $i<j$ descend $j-i$ steps, go horizontally and ascend. The nesting gives disjoint routes. The four long slots and two stubs have clear descents.
+
+Here are details for the region above that line. Strip spans in the slot list are disjoint or nested, with no socket of a containing strip inside a contained span. This follows immediately from the list, where $C_0$ surrounds the $B$ strips and the $A,D$ strips form one nested sequence. Order strips with contained ones first, breaking ties deterministically. Use heights $20T$ times their ranks starting at one, above the slot line.
+
+For each strip before translation send the two left sockets horizontally left and the other two right to the perimeter of $[-T,T]^2$. Move the ends to four consecutive bottom sites starting at abscissa $T/5$ as follows. On each fresh square of radius one greater extend all four ends normally. Take the next occupied site counterclockwise after the target interval and move that end clockwise on the new perimeter to the leftmost unfilled target. This arc contains no other end. The other ends stay in place on the new perimeter. Normal extensions preserve the filled bottom abscissas. After four moves rotate the order if necessary. On another fresh layer send the last end the long way counterclockwise to the site immediately before the first, repeating at most three times. All parked sites are noncorners. The paths are disjoint because only one end travels along each fresh perimeter.
+
+Translate the first exit directly above its slot with the strip's local origin at its prescribed height. From the four exits, indexed $i=0,1,2,3$ left to right, go down $4-i$ steps, right to the target abscissa, and down to the slot. The rightmost routes turn first and have farther right targets, so these paths do not meet. Disjoint spans have clearance because each drawing extends by less than $3T$ on each side. A containing strip and its horizontal legs are above all strips it contains. Its final vertical legs are outside the contained spans with the same clearance.
+
+Every H-to-slot arm has length less than $J/4$, using at most $2T$ initial steps, seven moves costing at most $8(T+7)+1$ each, and horizontal and vertical distances each at most $20Tv+4$. Thus each short join between triples has length below $J$. The short drawing is within $|x|<J$, $|y+2K|<J$.
+
+\proofstep{A nearly filled hexagon}
+
+Place a regular hexagon of radius $R$ at center $(0,-3K-R)$. Its top side goes from $(0,-3K)$ to $(R,-3K)$. For $L$ descend from its two slots to that side. Connect the two bottom ends of these legs by the \textbf{long} boundary arc, omitting the segment between abscissas 0 and $w$. Including the upper arms, this gives between $6R$ and $6R+4K$ steps since $w<J<K$.
+
+For $G$ descend from $a,c$ to height $-3K-1$. Inside the concentric radius-$r$ hexagon with $r=R-1$, write heights $z$ relative to the center. At height $z$ the integer row is
+\[
+[\,\max(-r,z-r),\ \min(r,z+r)\,] .
+\]
+Reserve the leftmost site of each row as a return path. Starting at abscissa $c$ of the top row, go right to its end. Sweep the rows at heights $r,r-1,\ldots,-r+1$ in alternating directions, omitting their reserved sites and traversing the full nonreserved part after the first row. The successive row ends on either side differ in abscissa by zero or minus one so all downward transitions are legal. There are $2r$ rows, so the last sweep ends at the second site from the left. Step to the reserved site. Follow the reserved sites back up, then go right along the top row as far as $a$. This meets the other descending leg. Read either path in reverse if the backbone order requires it.
+
+This visits all $3r^2+3r+1$ inner sites except the bottom row and the open top gap between $a,c$, so at least $3R^2-ER$ P letters are internal to $G$ for the $E$ of Appendix~\ref{detail:B.5}. The two downward legs enter through the omitted part of the outer top side. There is no overlap with $L$ or with any short join.
+
+\proofstep{Three consecutive sectors}
+
+All details here are in lattice coordinates. Let $d_j$ be the six directions in counterclockwise order starting at $(1,0)$, so
+\[
+(1,0),(1,1),(0,1),(-1,0),(-1,-1),(0,-1).
+\]
+The base unit occupies the sector from $d_4$ to $d_0$ around $d_5$. Put $e=K/4$. From each stub slot go down $J$ and then horizontally outward to abscissa $-e$ on the left and $e$ on the right. These moves occur below the short joins and outside all four long legs. Go up at these abscissas to the ports $(-e,-K)$ and $(e,e-K)$ respectively. Both ports lie on the radius-$K$ hexagon about the origin. These extensions are P throughout.
+
+The entire unit except the two ports lies strictly outside that radius-$K$ ball and strictly within the indicated sector. For example its long hexagon satisfies $y\le-3K$, $x-y\ge3K$. The upper part and leads satisfy $-y\ge K-e$ and $x-y\ge K-e$, as follows from the two terminal columns and the bounds on the short drawing. Along the columns the norm first reaches $K$ at the final port. Thus there is clearance from either sector boundary even after adding the leads.
+
+\proofstep{Length and access bounds}
+
+The completed frame unit has $L$ length between $6R$ and $6R+4K$, and costs at most $2vJ+20K$ away from $G,L$ including the two port connections and an allowance of $2K$ for a bridge. These are lengths of specified \textbf{word intervals}. In an arbitrary fold with the four links, the $A$ edge bypasses both long portions, so the same short budget plus a step suffices to move between the ends. This will allow us to locate three large cycles near a common point.
+
+\section{A common roof with indexed contacts}\label{detail:B.5}\label{route:tri.5}
+
+Two frame units as in Appendix~\ref{detail:B.4} will pin a corner of a third disk. Its special feature is a slit near the middle of one side. Its interior path touches the boundary at prescribed places on both sides of this slit. It has room for a rectangular insert that will hold the gates and rows. In this section $m$ denotes the midpoint abscissa and is local to this construction.
+
+\proofstep{Parameters and interface}
+
+Let $k$ be a multiple of eight, and let $v=8k,T,J,K$ be as in Appendix~\ref{detail:B.4}. Take an upper bound $B_0\ge1$ on the number of H letters in all nonguard portions combined, including the anchor triples on both sides of each comparison. Use
+\[
+E=10^6(v+1)(K+B_0),\qquad R\text{ even},\qquad R\ge10^{30} E,\qquad
+ d=\lceil\sqrt{ER}\rceil .
+\]
+Use the same conventions for bank triples, isolated H letters, and long terminal tails as in Appendices~\ref{detail:B.2} and~\ref{detail:B.4}. Only straight stretches contribute long spacings along the reference boundary. More precisely the positions along the wall are specified by finitely many paired strip windows as below. There is no restriction on the P lengths of the inserted subword except the need for a positive drawing when proving completeness. Choose all integer dimensions polynomial in the source size.
+
+Use the following limits on the rectangular region in reference coordinates before translating the center of the large hexagon.
+\[
+\begin{gathered}
+ r=R-1,\qquad m=R/2,\qquad m-R/10^4<l<m-2K,\qquad
+ m+2K<b<m+R/10^4,\\
+ \mathcal N=[l,b]\times [r-H+1,r],\qquad
+        H\text{ even},\quad 2\le H<R/10^4,\quad H(b-l+1)\le ER/10 .
+ \end{gathered}
+\]
+The notation $H$ here is a height. The parameters of the region relative to $m,r$ can be chosen first, and $R$ increased afterwards.
+
+In near-to-far reading, which reverses the word order on the interior path $G$, prescribe a unit walk in $\mathcal N$ from $(m+c_A,r)$ to $(b,r)$. The offset $c_A$ below is positive and less than $J$. This walk is the insert. All its data must be isolated H letters in alternating blocks, with at least two P letters separating blocks and the same separation from the rest of the construction. Its first and last letters are P. Reserve for the anchor markers odd block sizes at least 179, with disjoint sets for left and right and all sizes at distance at least two from all other nonsingleton types outside their intended families. The guard labels are 1 through 88, so their marker sizes are at most 177. No other internal data may act as a partner for a guard or anchor marker in the retained components of Appendix~\ref{detail:B.2}.
+
+Place left wall anchors in $[l,m-2K]$ and right wall anchors in $[m+2K,b]$. All anchor windows fit in those intervals. Their reference starting abscissas differ from one another by at least $200E$. Read the left list towards decreasing $x$ and the right one towards increasing $x$. On each use a synchronization string of the prescribed length as in Appendix~\ref{detail:B.2}. The insert has a copy of each anchor list as a subsequence, in near-to-far reading. Its two lists may be interleaved arbitrarily. There are no other markers with these labels. In a positive drawing each prescribed anchor is an equal-row strip of the selected length, the upper visit on the wall at height $R$ with the lower visit in the insert at height $r$. The upper visit replaces the straight interval between its external sockets and the remaining wall stays straight. The two wall visits in each pair of matching lists (wall and insert) are read in the same horizontal direction in these auxiliary orders. An insert must be injective in a positive drawing. No other part of the construction visits $\mathcal N$.
+
+\proofstep{Three patches and the core}
+
+Take two frame units of Appendix~\ref{detail:B.4} with separate eight-label ranges covering labels 1 through 64. The third unit is now
+\[
+P_*\quad A\quad [X]\quad B\quad [G]\quad
+             \overline A\quad [Y_1]\quad \overline {P_*}\quad
+             [Y_2]\quad \overline B .
+\]
+Here $P_*$ denotes a bank, distinct from the polar letter. Use consecutive eight-label ranges beginning at 65, 73, 81 respectively for $A,B,P_*$. The connection between $P_*$ and $A$ is long. We give coordinates to specify the P gaps.
+
+At each patch use the two rows of paired strips of Appendix~\ref{detail:B.4}, starting at left socket abscissa 10, with ten units between a right socket and the next left one. Let $c_D$ be the rightmost socket abscissa and $w_D=c_D+10$ for bank $D$. We use the subscript $P$ for $P_*$. All $w_D<J$. The two rows are at local heights $K,K-1$, upper facing right. Place $P_*$ at the top left corner $(0,R)$ and $A$ at $(m,R)$.
+
+The ordinary connections in patch coordinates measured from its placement point are these. Extend the upper left socket left to $(-e,K)$ then up to $(-e,2K)$ with $e=K/4$. Extend the upper right socket right to $(w_D,K)$ then down to $(w_D,0)$. Extend the lower left socket left to $(0,K-1)$ then down to $(0,0)$. Extend the lower right socket straight down to $(c_D,-1)$. Connect successive strips horizontally on each row. The upper list uses the increasing periodic order from left to right and the lower list the same physical order.
+
+\begin{itemize}
+\item Use the ordinary near left incoming lead to the $P_*$ upper row, and \textbf{continue horizontally} from its right socket at height $R+K$ to the first upper socket of $A$.
+\item From the right end of the upper row of $A$ follow the usual connection to $(m+w_A,R)$ and then take $X$ rightwards to $(R,R)$, down to $(R,0)$ and diagonally to $(0,-R)$. Use the right anchors on the first of these three segments.
+\item Use the rotated, reversed $B$ patch at $(0,-R)$ obtained by a half-turn of the ordinary patch and reversal of its path, so the rotated lower list spells $B$ along the backbone and the rotated upper one spells $\bar B$. Its lower-row connection meets $X$, its upper one meets $Y_2$, and its inner connection is at $(-c_B,-r)$. Continue its free lead downwards. The other end of the inner path is at $(m+c_A,r)$, joined by the ordinary downward connection from the right end of the lower row of $A$.
+\item The left end of the lower row of $A$ reaches $(m,R)$ by the usual left connection. Go horizontally leftwards through the left anchors to $(w_P,R)$. Ascend at $w_P$ to height $R+K-1$ and go left to the right socket of the lower row of $P_*$. Follow that row to the left, descending at abscissa 0 as usual to $(0,R)$. This starts $Y_2$ which follows the hexagon via $(-R,0),(-R,-R)$ to $(-w_B,-R)$.
+\end{itemize}
+In particular the long connection \textbf{above} the left anchors is outside the intended hexagon. Only the lower visit of $P_*$ lies on its closure through $A,B$. The upper row of each horizontal wall anchor reaches height at most $R+1$ and stays clear of the lead at $R+K$. At the right socket column of the lower row of $A$ there is no internal excursion below that socket. The three descending legs at $m,m+c_A,m+w_A$ are disjoint. Translate the new center to $(0,-3K-R)$ so its incoming port is $(-e,-K)$. Its near part, apart from this port, has $y<-K$ and $x-y\ge K-e$, while the hexagon and far patch have $y\le-3K+1,\ x-y\ge3K-1$. The inverted far port has abscissa $e$ and the final ray goes down. Thus this unit stays in the open sector of Appendix~\ref{detail:B.4} and outside the small radius-$K$ ball except at entry.
+
+Rotate the two earlier units by $120^\circ$ and $240^\circ$ respectively, using the map $(x,y)\mapsto(-y,x-y)$ for one such turn. Their sectors are disjoint from each other and the new one. On the radius-$K$ hexagon about the origin, connect the right port of each to the left port of the next counterclockwise across the shared sector boundary, a path of $2(K-e)$ steps. For the initial tail, in the first unit's unrotated coordinates, continue from its left port along the small hexagon to $(-K+1,-K)$, then out along $(-1,-1)$. After rotation this is a horizontal ray going right at height $+1$ and starting at $(K,1)$. It misses the first unit by the sector clearance in Appendix~\ref{detail:B.4}, the second by its sector, and the new one by height. Set the two terminal lengths as in Appendix~\ref{detail:B.2} for the whole core, counting the outgoing and incoming P leads as part of those runs. Both lengths cover the leads since they are quadratic in the core size.
+
+\proofstep{Filling outside the rectangle}
+
+Starting at $(b,r)$ after the insert, fill the following parts of the inner hexagon. At depth $i$ below its top, for $0\le i\le H+2$ the full row is $[-i,r]$.
+
+\begin{enumerate}
+\item Sweep the right intervals $[b+1,r]$ for $i=0,\ldots,H-1$, alternately to the right and left. Since $H$ is even this finishes at $(b+1,r-H+1)$.
+\item Descend one step then go left at depth $H$ as far as $l-1$. Climb that column back to height $r$. Sweep the left intervals $[-i,l-2]$ on the same $H$ rows, first left then right. Each left endpoint moves left by one on the next row. Finish at $(l-2,r-H+1)$.
+\item Descend and complete the left part of the row at depth $H$ by going left to $-H$. Take two steps in direction $(-1,-1)$ to the leftmost site of row $H+2$. The intervening row has no other visits. Sweep full rows from there to the bottom, using the row bounds of Appendix~\ref{detail:B.4}. Begin towards the right. Because $H+2$ and $2r$ are even, the last sweep goes right. End it early at $(-c_B,-r)$.
+\end{enumerate}
+All the described steps are unit, and the only omitted sites outside $\mathcal N$ are the right end of row $H$ beyond $b+1$, the intervening row except its leftmost site, and the final bottom interval. These total $(r-b-1)+(r+H+1)+c_B<4R$. The full inner hexagon has $3R^2-3R+1$ sites. Thus even \textbf{ignoring the entire insert}, the interior portion of $G$ has more than $3R^2-ER$ letters. Reverse the specified path where required by the actual backbone. This completes the prescription of the word and preserves every intended contact in the insert. If a family of choices realizes the same insert spelling with the same terminals, it realizes the same overall word. In the absence of any anchors a straight horizontal insert gives one example.
+
+\proofstep{Extraction from every near-saturating fold}
+
+Write $\Delta=U-S$ as in Appendix~\ref{detail:B.2}. When $\Delta<k/44$, every guard bank has a surviving edge to its reverse by the periodic two-page argument. Use one edge for each bank. The $A,B$ contacts interleave. For endpoints $a,b,a',b'$ in order, glue the two page disks along the interval $b$ to $a'$, as in Appendix~\ref{detail:B.4}. The boundary goes from $a$ to $b$ on the backbone, across to $b'$, backwards to $a'$ and across to $a$. Again the disk excludes both ends of the core, so is bounded and encloses the open interval $b$ to $a'$, including the interior path $G$. The cycle traverses the lower $P_*$ bank and omits the long upper lead. It has perimeter at most $6R+E$. Indeed in the reference coordinates the long portions of the two boundary halves follow their ideal times except for the three short patches, the slots omitted at the openings and the anchor lengths. The short parts of a patch use less than $20K$ steps, and a triple with central length $j$ adds $j+3$ to the straight socket span. All such changes, the closing contacts and the earlier two units' short approaches are bounded in total by $E$.
+
+The point to register for the three-center lemma is now in the lower $P_*$ bank. Reach its chosen edge endpoint by jumping the two earlier units by their $A$ edges, following their short bridges and taking the $P_*$ contact. This costs at most $E$ from the first core H. In particular the long upper lead is immaterial. The three disks have disjoint interiors by their exterior access in backbone order. All three satisfy the perimeter and site hypotheses of Appendix~\ref{detail:B.3}. For the first two this follows from Appendix~\ref{detail:B.4}, with their first $A$ endpoints also within $E$ of the initial H. Apply Appendix~\ref{detail:B.3} at the common initial H. To see the resulting phase precision, write $b'=E+10000d$. Replace the ideal third center by the initial H plus $R$ times the given unit direction, a shift at most $10b'$. The ideal point corresponding to the lower $P_*$ endpoint is now within $20000d+10b'+E$ of the corner at the initial H. This is less than $R$, so the point is on an incident side and the phase shift along it to the corner is at most this distance. Starting at the corner costs at most this additional error throughout. Orient the ideal top side towards $A$, following the cycle backwards through $Y_1$ and then forwards through $X$. This orientation can be found algorithmically by trying the twelve lattice symmetries and testing the coarse comparison, since the initial H is fixed and the start point of the traversal is known. For definiteness test both the forward and backward traversals from the same starting point. At elapsed time $R/2$ each identifies its own incident direction uniquely since distinct unit directions scaled by $R/2$ are separated by at least $R/2$. These two directions fix the symmetry. Up to a common symmetry, the actual boundary traversal, parametrized from the $P_*$ point, has error below $300000d$ from the ideal traversal starting at the top left corner. All reference times on the roof differ from their nominal abscissas by at most $E$. This is true along the whole roof, including the short detour through the $A$ contact. More explicitly compare every step inside a patch with the patch's nominal corner or slit location, and every step inside a window with its starting abscissa.
+
+\textbf{Fine registration.} Take the contiguous cycle arc with elapsed times from $m-R/1000$ to $m+R/1000$ rounded inwards. Orient it rightward in the ideal coordinates. This includes the insert's whole reference range on the roof and contains the $A$ contact. By the phase and time-rescaling bounds it lies on the central $\alpha=1/100$ arc of Appendix~\ref{detail:B.3}. The parameter hypotheses follow from $R\ge10^{30}E$. Its total projection loss is at most
+\[
+5E+\frac{4E}{1-8/100}<10E
+\]
+by the variation estimate of Appendix~\ref{detail:B.3}. Thus there are fewer than $20E$ non-rightward steps on this arc. Relative to the point at elapsed time $m$, which we register at $(m,0)$, any point of the arc is within $40E$ in norm of its elapsed-time position on $y=0$. In particular \textbf{each wall anchor H is within $50E$ of its specified starting abscissa on this line}, including its own within-window shift and the total time error. The whole intervening roof has $|y|\le40E$.
+
+In the vertical range $|x-m|<R/5000$ the entire disk lies below $y=50E$ in this registration. To see this, if the disk had a higher point on such a vertical line, the highest one would be on the boundary. The coarse comparison after the extra translation has error at most $600000d$. In those coordinates the ideal roof is at height zero and all other ideal sides at the specified horizontal range have height below $-R/2$. A higher point must therefore be near the ideal roof, with elapsed time within $R/1000$ of $m$, so the fine bound applies. The same argument holds in the continuous plane, by linear interpolation.
+
+\textbf{Anchor recovery.} Distinct wall markers are too far apart to touch. Each retained one must therefore have an edge to a marker in the insert. A link from $X$ to $G$ interleaves the chosen $B$ edge and a link from $G$ to $Y_1$ interleaves the chosen $A$ edge. Each class is therefore on a single page, so its arcs are nested. Both wall lists are read in backbone order, whereas the insert is read backwards. This gives increasing matchings of their respective synchronization strings in the stated readings. At most $22\Delta$ wall markers are unretained. By the ordering estimate in Appendix~\ref{detail:B.2} at most $30\Delta$ wall indices fail to pair to exactly their intended insert markers. This estimate is for the two lists together. If the budget $k/44$ is exceeded the entire conclusion can be abandoned at a corresponding loss.
+
+\proofstep{Which side contains the inserted obstacles?}
+
+Suppose two surviving wall contacts are on different sides of the slit. Their edges and the intervening $G$ subarc constitute a simple chord of the large disk. Its ends are distinct and its open part is inside. The roof interval between these endpoints through the $A$ edge bounds a subdisk with the chord. \textbf{Everything earlier on $G$ in near-to-far order lies on this roof side}, since the path comes from the $A$ end of the opening. The remaining later portion lies on the other side by its access to the $B$ end. Formally the path between the closing $A,B$ edges, including any bank remainders, is inside the large cycle except at the two ends. The initial and terminal open parts cannot cross the chord. At the two ends of the path the boundary sectors incident to the interior lie in the specified components. Unit lattice edges have no interior crossings. The same proof holds after shortcutting disjoint internal intervals of the chord by actual unit contact edges.
+
+Consequently an earlier obstacle bounded by a simple cycle of insert vertices and unit contacts, disjoint from this chord and internal to the large disk, is inside the roof subdisk if its boundary is connected to the earlier portion there. In particular its enclosed disk is there too, since the subdisk is simply connected. The conclusion does not require a straight chord. We will use an outermost protected chord to enforce the lower barrier in Appendix~\ref{detail:B.9}. $\square$
+
+\section{Local disks, with alternative placements and a release}\label{detail:B.6}\label{route:tri.6}
+
+We now use the $k=1$ unit twice in different roles, for a large gate suspended by its top side and for a much smaller test carried by a row. Either size can be realized without any boundary pinning in the input. The parameters in this section are local. The variable $s$ below is a horizontal coordinate in the normalized plane of Appendix~\ref{detail:B.7}.
+
+\textbf{Coordinate convention.} In Appendix~\ref{detail:B.7} the horizontal test coordinate is $s$. The gate's point of attachment must be placed near \textbf{$s+1$} in those units. The top side of the unit ball centered at $(x_0,y_0)$ is $[x_0,x_0+1]$ at height $y_0+1$. Its bottom side covers $[x_0-1,x_0]$. Hence a fixed point at abscissa $s+1$ on the top side allows $x_0\in[s,s+1]$. The large-disk labels and row test times should use this one-unit offset consistently.
+
+\proofstep{Constructing the word and the scored placements}
+
+Let $b$ bound the positive marker labels in the four pairs, with the four labels distinct. Set
+\[
+T=100(2b+100),\quad J=9000T,\quad K=100J,\quad
+ e=K/4,\qquad E_*=10^3 K .
+\]
+Take an integer radius $m\ge10^{18}E_*$. The H count depends only on the labels. Use the order
+\[
+C\ A\ D\ C\ B\ D\ [G]\ B\ [L]\ A
+\]
+of Appendix~\ref{detail:B.4} with one triple per occurrence. For the short part use the construction in Appendix~\ref{detail:B.4} with one occurrence per bank, ignoring the eight-label condition which is only used for the survival of large banks. In particular the slot scan places the left and right stubs outside the four openings $0,a,c,w$ with $0<a<c<w<J$ at height $-2K$. Use the explicit slot list there. For these eight visits the relative offsets are $a=10T,c=100T,w=110T$. The perimeter-and-fan proof in Appendix~\ref{detail:B.4} uses only the bound on the strip widths, so the short drawing lies in $|x|<J, |y+2K|<J$ with each short join of length less than $J$. Extend the two stubs down $J$ steps, horizontally outward to $x=-e,e$ respectively and vertically up to height zero. These leads avoid all short joins and the four openings. Their endpoints are the two P terminals of this subword.
+
+For any integer $z$ satisfying
+\[
+w+2-m\le z\le0 ,
+\]
+place the large hexagon at center $(z,-3K-m)$. Its top side goes from $(z,-3K)$ to $(z+m,-3K)$. Keep the $L$ openings fixed and descend from 0 and $w$ to this level. Take the long boundary arc of length $6m-w$. At the $G$ openings descend to the level one below this, at $a$ and $c$. Use the filling sweep in Appendix~\ref{detail:B.4} of radius $m-1$ with the leftmost site of each row reserved for the return. Relative to the center the two top-row endpoints are now $a-z,c-z$. Both are positive and $c-z<m-1$. The same path proof applies, with exactly
+\[
+3(m-1)^2+3(m-1)+1-m-(c-a-1)
+\]
+sites in that inner sweep. In particular the \emph{sum} of the first outward and final return stretches on the top row is independent of $z$. All four legs, $G,L$ and the short joins have fixed lengths. Read off one HP word, including the two terminal P letters. It is the same for every $z$. Its total length $\lambda$ in steps satisfies $2m^2<\lambda<4m^2$.
+
+All four strips attain their exact contributions to $U$. The only two sites of this drawing on $y=0$ are the terminals. The other sites lie strictly below. Outside the large hexagon the drawing is within $|x|\le e$, $-3K\le y\le0$. In particular a horizontal path at the terminal level can approach from the left and exit to the right without meeting the drawing elsewhere. It can be placed in a downward opening in a narrow layer below a roof.
+
+For an \textbf{upward} opening rotate by 180 degrees and reverse the order of the resulting path, thus prescribing the reverse subword for that occurrence if it is read left to right. For any fixed reading convention all placements use the same spelling. The full upward drawing fits within $|x|\le 2m$, $0\le y\le 2m+3K$ and again meets the baseline only at the terminals.
+
+\proofstep{What survives under adversarial folding}
+
+Use the word in a core with long tails as in Appendix~\ref{detail:B.2}. Assume its four local marker pairs $A,B,C,D$ are retained and paired as prescribed, with an HH edge between each pair of markers. No assumptions on any surrounding positions are needed. The crossing path of Appendix~\ref{detail:B.4} forces $A$ and $B$ on opposite pages, so the backbone intervals and those edges enclose the open $B$ interval. The same holds under reversal of the whole subword. The cycle length is at most $6m+E_*$, and the enclosed count is at least $3m^2-E_*m$ by the fixed $G$ length. Indeed the total steps outside $G,L$ are at most $100K$ by the arm and lead bounds, and the legs add less than $4K$ to $L$ including the short upper arms. These estimates allow choosing any surviving edge of the indicated types.
+
+By Appendix~\ref{detail:B.3}, for $d_*=\lceil\sqrt{E_*m}\rceil$ the closed disk contains a ball of radius $m-10000d_*$ and is contained in the concentric ball of radius $m+16d_*$. Replacing the subpath between the endpoints of the $A$ edge by that edge gives a simple path through the two terminals of length at most $E_*$. The first $A$ endpoint lies on the disk boundary. From \textbf{either} terminal the entire disk is within norm distance $E_*+2(m+16d_*)<3m$. These bounds use the actual shortcut, even if the P portions of this module have wandered far in the unshortened fold.
+
+Two such disks from disjoint local intervals have disjoint interiors. Their cycles are disjoint. For each cycle the other interval has access to a core end along the backbone without meeting that cycle, and the core ends are exterior. This excludes nesting. The same access argument places short portions of other subwords and their unit contact shortcuts outside the disk.
+
+Here is the precise conversion for a gate. Take $m=M$ and divide all lattice lengths by $M$. Suppose $\delta>0$ is small, $10000d_*/M\le\delta$, and there is a point of the disk within $\delta$ in norm of $(s+1,0)$. Suppose also the disk is contained in $-2-\delta\le y\le\delta$. If $(x_0,y_0)$ is its center, the inner ball forces $|y_0+1|\le2\delta$. The outer bound and the nearby point give
+\[
+|s+1-x_0|\le1+2\delta,\qquad
+             |s+1-x_0+y_0|\le1+2\delta .
+\]
+Thus $s-2\delta\le x_0\le s+1+4\delta$. With $4\delta\le\epsilon$ this is the gate hypothesis of Appendix~\ref{detail:B.7}, including its inner radius. The proximity is intended to follow from a wall contact next to the module and the short approach to the $A$ endpoint.
+
+In a positive reference drawing translated so its terminal midpoint is at $(s+1,0)$ in normalized units, choosing $z=w+2-M$ or $z=0$ gives $\gamma=(w+2)/M$ or $1$. The top side is below the terminal line by $3K/M$. A further small downward shift for the connecting path can be allowed in the budgets.
+
+For a row test use $m=cM$ integral with $10000d_*\le m/20$. Then its interior contains a ball of radius $0.9c$ in normalized units, inside $3c$ of its entry terminal. This gives the local object in the test condition. Keeping it in the prescribed strip requires the separate floor argument. When computing the time of a later test one may use the terminal-to-terminal shortcut length anywhere in $[0,E_*]$, paying this uncertainty once for each previous module.
+
+\proofstep{Releasing the disk while preserving both terminals}
+
+For any even height $H\ge4$ with $H\le m$ set
+\[
+W=\lceil 4m^2/H\rceil+2 .
+\]
+There is an injective drawing of all $\lambda$ steps with the same two terminal positions, otherwise inside
+\[
+[-e-1,e+W]\times[1,H] .
+\]
+Only the terminal positions and total length are used, so this works for either spelling. No score is required.
+
+From $(-e,0)$ rise to $(-e,H)$ and go right to $(e,H)$. At level pairs $(H,H-1),(H-2,H-3),\ldots,(2,1)$ start at abscissa $e$ on the upper level. Go right by $w_i$, down one, and left by $w_i$. Descend one more at $e$ to begin the next pair or finish at $(e,0)$. Each $w_i$ can be an integer from zero through $W$. To add one step replace the second upward step by a step left and a diagonal step up and right. Explicitly replace $(-e,1),(-e,2)$ by $(-e,1),(-e-1,1),(-e,2)$. This uses one additional site and keeps the base clear. All level pairs occupy separate rows, with no interference with the initial column or the first top stretch.
+
+The length is $2e+2H+2\sum_i w_i$ plus the optional unit. The base is below $\lambda$, and $HW\ge4m^2>\lambda$. All required lengths are therefore obtained. For a lower release use the rotated and reversed path. This costs at most the contribution of the module to $U$, bounded solely in terms of its four marker sizes. It never needs a change to its P lengths, neighbor times in the word or the spatial distance between its terminals.
+
+For example if the available thickness is $m/Q$ with an integer $Q\ge2$ and $m\ge8Q$, take the largest even $H\le m/Q$. Then $W\le8mQ+3$. A small disk with $m/M$ sufficiently small compared with $1/Q$ can be released in a layer much thinner than its radius, still using a small fraction of one column width. Appendix~\ref{detail:B.8} reserves such a layer for unsatisfied clauses. $\square$
+
+\section{Testing a clause by transit times}\label{detail:B.7}\label{route:tri.7}
+
+The next lemma is purely geometric. We specify conditions on a path and certain disks, prove the logical implication, and give clearances for the converse construction. Appendices~\ref{detail:B.8} and~\ref{detail:B.9} will implement and enforce the conditions.
+
+\proofstep{Normalization and columns}
+
+Use the triangular norm of Appendix~\ref{detail:B.3}, in real coordinates. Let
+\[
+0<c\le10^{-6},\qquad 0<\epsilon\le c/100,\qquad \tau=10^{-5} .
+\]
+The floor and the obstacles need the fine tolerance $\epsilon$. Travel times need only the coarser tolerance $\tau$, allowing a path to rise repeatedly over small disks. Think of $c$ as a small disk radius relative to a large one. The intended roof has height zero, the floor height $-2$. Every column has a horizontal coordinate $s$. Different columns are spaced at least 40 apart in a common order.
+
+A working column has a closed obstacle containing the norm ball of radius $1-\epsilon$ centered at
+\[
+(s+\gamma,-1+\beta),\qquad
+           -\epsilon\le\gamma\le 1+\epsilon,\quad |\beta|\le\epsilon .
+\]
+There are three uses for columns, all with this same shape.
+
+\begin{itemize}
+\item One variable column per variable. Round it to false for $\gamma\le1/2$ and true otherwise.
+\item Additional columns for advancing a lower bound on elapsed delay. We force $\gamma>0.98$ there by a separate short-budget row per column.
+\item Auxiliary columns for which any allowed $\gamma$ is acceptable. They force a passage close to the floor.
+\end{itemize}
+The columns are arranged in increasing variable order. Use three different variables per clause and put its literals in this same order. For each clause, immediately after its first variable and immediately after its second variable, add a private sequence of 23 advancing columns. When several sequences use the same gap, put them consecutively in any fixed order. Thus all 23 positions occur after the preceding variable and before the following one. Put an auxiliary column before and after each variable or advancing column, using distinct columns. This is a linear total number, including the case of many nonincident rows sharing a column.
+
+\diagram{gates}{The two intended positions of one variable disk in the triangular coordinate chart. The attachment stays fixed. The highlighted lower side moves from the interval $[s-1,s]$ to $[s,s+1]$. Competing folds may use intermediate positions.}
+
+\proofstep{Geometric hypotheses on a row}
+
+A row is read from left to right, even if its physical orientation in the word is reversed. Use its path after taking shortcuts at specified small disk attachments. Parametrize by arclength $t$ so the coordinates $x,y$ are 1-Lipschitz in the norm. Set $x_L=x(0)$ and
+\[
+a(t)=t-(x(t)-x_L)-2 .
+\]
+Its total length is at most $x_{\rm end}-x_L+2+B+\tau$. Use $B=4$ for a clause and $B=0$ for a short-budget row. Its endpoints are more than 20 units to the left and right of the columns. We require the following only for the columns tested by this row and their adjacent auxiliary columns.
+
+\begin{enumerate}
+\item The row passes each required auxiliary column at some point with $|x-s|\le 2$ and $y\le-2+3\epsilon$. Its initial height is at least $-\epsilon$.
+\item Each prescribed test has a particular point $P$ along the row at time within $\tau$ of $s-x_L+2+u$, where $u$ is a specified input offset. A connected small disk within distance $4c$ of $P$ (every point of it) contains a norm ball of radius at least $0.9c$. It lies in $y\ge-2-\epsilon$ and its open interior avoids the large obstacle interiors. The ball can be taken in the disk's interior by a negligible reduction of radius.
+\end{enumerate}
+These conditions are invariant under the common registration of the drawing. In particular the row need not be a graph over $x$, its path between columns is unknown, and a test need not touch any part of a large obstacle.
+
+\proofstep{The delay test}
+
+The delay $a$ is nondecreasing. It lies between $-2$ and $B+\tau$, and after the first required passage it is at least $-4\epsilon$. Indeed on every interval from $p$ to $q$
+\[
+a(q)-a(p)\ge y(p)-y(q),
+\]
+because the form $x-y$ is bounded by the norm. An auxiliary passage therefore imposes a lower bound as well as an upper bound on the possible height of earlier points.
+
+The passages and tests of this row occur in column order for the offsets below. This follows just from their times. At a passage the time is within $2+2+B+\tau$ of $s-x_L$ by the delay bounds. All offsets have absolute value less than 5. The spacing 40 suffices even for a path revisiting a column. Fix any of the required passages in each auxiliary column.
+
+Suppose $a$ is already at least $l$ by the test point and at most $h$ at the \textbf{following} auxiliary passage, with $0\le h-l\le0.17$. Then the test point satisfies
+\[
+x(P)-s\in[u-h-\tau,u-l+\tau],
+       \qquad y(P)\le-2+3\epsilon+h-l .
+\]
+The following inequalities suffice for an obstruction.
+\[
+\boxed{\quad -0.986\le u-h-\gamma,\qquad
+                         u-l-\gamma\le -0.014 .\quad}                \tag{B.7.1}\label{local:B.7.1}
+\]
+In fact the small disk has an interior point with height greater than $-2+c$. Its contained ball has vertical diameter at least $1.8c$ and its bottom lies above $-2-\epsilon$. This high point has height at most $-2+3\epsilon+0.17+4c$. Its first coordinate relative to the large center lies in $[-0.987,-0.013]$. Its second relative coordinate lies strictly between $-1+\epsilon$ and $-0.82$. Their difference has absolute value less than $1-\epsilon$ as well. The high point is in the open large ball, a contradiction. Thus under \eqref{local:B.7.1}, delay at least $l$ on entry forces delay \textbf{greater than} $h$ at the next passage. The interval need only be narrow during this one test.
+
+\proofstep{Making the advancing columns reliable}
+
+For each advancing column use a separate $B=0$ row with a single test of offset $u=-0.01$. If $\gamma\le0.98$, the left bound in \eqref{local:B.7.1} would fail at the upper endpoint, since $-0.01-0.98=-0.99$. We use the following slightly more precise constants for this test alone. With $l=-4\epsilon$ and $h=\tau$, the relative first coordinate of the high point is strictly between $-0.991$ and $-0.009$. Its relative second coordinate is strictly above $-1+\epsilon$ and below $-0.99$. The same norm calculation gives a contradiction. Thus every working short-budget row with its auxiliary passages forces $\gamma>0.98$. Its desired placement in a positive drawing will have $\gamma=1$.
+
+\proofstep{The clause test}
+
+For the $j$th literal of a clause put $p=2(j-1)$, so $p$ is 0, 2 or 4. The clause row has a test at the variable column with
+\[
+u=p-1/4\quad\text{for a positive literal},\qquad
+ u=p+1/4\quad\text{for a negative literal}.
+\]
+If the rounded bit makes the literal false, apply \eqref{local:B.7.1} on $[p-0.08,p+0.08]$. For a false positive literal $\gamma\in[-\epsilon,1/2]$, and for a false negative literal $\gamma\in(1/2,1+\epsilon]$. In both cases the interval of offsets relative to the center is contained in $[-0.831,-0.169]$. Thus entry delay at least $p-0.08$ forces exit delay greater than $p+0.08$.
+
+For the 23 advancing tests following that literal ($j=1,2$), use $k=0,\ldots,22$ and put
+\[
+\begin{aligned}
+       l_k&=0.08+0.08k,\qquad h_k=l_k+0.08,\\
+       u_k&=\min(1.96,\max(1.04,(l_k+h_k)/2+0.5)).
+ \end{aligned}
+\]
+Their test offsets on this row are $p+u_k$. Since $0.04\le u_k-h_k\le u_k-l_k\le0.96$ and $\gamma\in(0.98,1+\epsilon]$, \eqref{local:B.7.1} applies on $[p+l_k,p+h_k]$. Induction forces delay greater than $p+1.92$, precisely the needed lower bound at the next literal. Other intervening columns can only increase delay.
+
+If all three literals are false, the first auxiliary passage starts the induction. After the last literal the delay exceeds $4.08$, contrary to the total length bound. We obtain the following conclusion.
+
+\textbf{Clause lemma.} Every clause with a working row and working required columns, including their short-budget rows and auxiliary passages, is true under a \textbf{single} rounding of the variable columns. A variable column with unverified conditions can affect at most its occurrence count of clauses. A failed advancing column or its associated short-budget row affects only the clause owning it. A failure of an auxiliary column can be charged to the variable or advancing column it accompanies. No charging to every row physically passing an unsuccessful nonincident column is needed. This last property is important when the number of columns grows.
+
+\proofstep{Margins for positive drawings}
+
+For a satisfying assignment take $\gamma=0$ on false variables and $\gamma=1$ on true ones, with $\gamma=1$ on the advancing columns. Choose a true literal $j$ in each clause and give its row delay close to the constant $p=2(j-1)$ throughout the test region. For the following checks use the nominal horizontal interval $[s+\gamma-1,s+\gamma]$ of the bottom side of the large ball.
+
+\begin{itemize}
+\item At the chosen literal the test abscissa is outside this interval by $1/4$. At the other literals the phase difference has magnitude at least 2, giving clearance at least $3/4$.
+\item At an advancing column the test abscissa relative to $s$ is either in $[1.04,1.96]$ or differs from such a value by a nonzero multiple of 2. Its clearance from $[0,1]$ is at least $0.04$.
+\item The short-budget row has clearance $0.01$ at its own test.
+\end{itemize}
+These are \textbf{numerical clearances}, leaving room to route sufficiently small disks and other rows. They do not alone establish simultaneous injective drawings of HP words. An unsatisfied clause can be given an arbitrary phase matching the first literal's index. Only that literal's disk then risks an obstruction in its own row. We pay for this test by a local release.
+
+\section{Constructing the word and simultaneous folds}\label{detail:B.8}\label{route:tri.8}
+
+\proofstep{Input and quantitative conclusion}
+
+Use a nonempty list of $f$ clauses on three distinct variables each. Drop variables that do not occur and order the others. Use the columns in Appendix~\ref{detail:B.7}. There is one variable column per variable, 46 private advancing columns per clause, and two auxiliary columns around each variable or advancing column. Let $N$ be the resulting number of columns. There are $f$ clause rows, $46f$ short-budget rows, and one dummy row if this total is even. Call the resulting odd number $q$. Thus $N\le 147f$ and $47f\le q\le47f+1$. Add one more row, the floor.
+
+Put columns in the specified order at normalized abscissas $s_j=100j$ for $1\le j\le N$. Each clause row has its 49 tests, each short-budget row its single test, the dummy none. The order of the rows may be fixed arbitrarily before layout. Give each of the $N$ columns and each of the $95f$ tests its own local disk subword of Appendix~\ref{detail:B.6}. The four labels of each disk must be distinct. They may be reused on different disks. For the intended linear H count use a bounded alphabet, with bounds independent of $f$. Reserve separate palettes for the frame, wall anchors and local disks.
+
+Take $k=200f$ in Appendices~\ref{detail:B.4} and~\ref{detail:B.5}, and $b_0=100f$ anchors per floor end. The label assignment is given at the start of Appendix~\ref{detail:B.9} and uses only the combinatorial order of these lists. Then the HP word has $O(f)$ H letters, explicit polynomial length and isolated-H bound $U$. If $u$ clauses fail under a given assignment, there is a fold of score at least
+\[
+U-C_{\rm rel} u ,
+\]
+where $C_{\rm rel}$ can be taken as the largest total contribution of one test disk to $U$. In particular a satisfying assignment attains $U$. All constants here are for fixed alphabets and fixed linear replication factors. Appendix~\ref{detail:B.9} proves soundness for arbitrary competing folds.
+
+\proofstep{Parameters and coordinates}
+
+Use $q+2$ turns numbered $0,\ldots,q+1$. Even turns are on the right, odd on the left. Put one anchor at each turn except the final two, where there are $b_0$ anchors each. The top supply path has one anchor per column on the right. This determines the list lengths and hence the synchronization strings in Appendix~\ref{detail:B.5}. They can be chosen before the metric parameters. Use the actual total nonguard H count for $B_0$, and hence $E$ of Appendix~\ref{detail:B.5}. Use a common upper bound for the local labels, giving common $K_*,e_*,E_*$ (called $K,e,E_*$ in Appendix~\ref{detail:B.6}). The lengths of the local subwords in steps, including their P terminals, depend on the radius and labels but never the assignment.
+
+Use the scales below. Require $m$ divisible by $10^8(q+1)$ and define
+\[
+\begin{aligned}
+ S_c&=10^{24}(q+1)^6,\qquad c=1/S_c,\qquad M=S_c m,\\
+ T_0&=m/(10^6(q+1)),\qquad \epsilon=c/1000,\qquad \tau=10^{-5}.
+\end{aligned}
+\]
+Here $T_0$ is a vertical spacing, divisible by 100. Use $M$ for each large disk radius and $m=cM$ for each small one. Take $m$ large enough that
+\[
+\begin{gathered}
+ m\ge10^{18}E_*,\qquad
+ T_0>10^6\big((b_0+1)(E+E_*+1)+K_{\rm frame}\big),\\
+                  10^5\lceil\sqrt{E_*M}\rceil<T_0 .
+ \end{gathered}
+\]
+Here $K_{\rm frame}$ is $K$ in Appendix~\ref{detail:B.5}. The last requirement also controls the small radius. These are polynomial lower bounds, since $T_0$ is linear in $m$ and $M=S_c m$. Doubling successive admissible values until they hold is sufficient.
+
+In reference coordinates take $(R/2,R)$ of Appendix~\ref{detail:B.5} as $(0,0)$, keeping exact integer lattice units. The roof is on $y=0$ and the insert lies at $y\le-1$. Use
+\[
+Z=100(N+2)M,\qquad
+                    l'=-(100+20q)M,\qquad b'=Z+(100+20q)M.
+\]
+Take $l,b$ of Appendix~\ref{detail:B.5} by adding $R/2$ to $l',b'$. Use notch height $4M$. Choose $R$ last, even and large enough for all the inequalities of Appendix~\ref{detail:B.5}. There is ample space at both ends of this rectangle.
+
+\proofstep{Turns, leads and the upper supply path}
+
+A turn group consists of the lower visits of paired wall strips at height $-1$, with intervening horizontal P stretches. Each individual window has horizontal span $j+3$ for marker size $j$, and between its two sockets its path length exceeds that span by $j+3$ steps. At each turn number $i$, put the first outer socket encountered on the lower level at
+\[
+Z+(30+10i)M\quad(i\text{ even}),\qquad
+                      -(30+10i)M\quad(i\text{ odd}) .
+\]
+Traverse the sockets on the right going right, and on the left going left. For the two multi-anchor groups space successive first sockets by $1000E$. Thus each group extends outward by much less than $T_0/100$. Use an additional 10 straight horizontal steps before entering and after leaving each group. Denote the resulting two lead feet at height $-1$ by the inner and outer feet, in that order. External sockets are the leftmost and rightmost sites of the respective visits, allowing ties in abscissa. The ten-step margins avoid their internal P excursions.
+
+For each column let $x_j=(s_j+1)M$. Place the large downward disk with midpoint of its two terminals at $(x_j,-T_0)$. Its left and right terminal abscissas are $x_j-e_*,x_j+e_*$. Put the rightmost lower socket of its roof anchor at $x_j-e_*-20$, and let $v_j$ be the leftmost one. The supply path starts at $(c_A,-1)$ at the slit, descends to $-T_0$ and proceeds right at that level. Before column $j$ it rises at $v_j-10$ to $-1$, crosses the lower visit left to right, descends at $x_j-e_*-10$ back to $-T_0$ and reaches the disk's left terminal. Insert the disk with the chosen extreme placement. Resume horizontally at its right terminal. After the last disk rise to $-1$ at $Z+28M$ and proceed to turn 0. The whole supply path is therefore fixed in spelling and uses every anchor on $X$ before the first turn. Spacings on $X,Y_1$ exceed $200E$, with each window inside its allotted interval, well away from the slit. All large disks are mutually disjoint since their centers have horizontal separation at least $98M$. They are below their terminal line except at the terminals. The upper approach segments and anchor visits are clear of them.
+
+Row $i=1,\ldots,q+1$ joins the outer foot of turn $i-1$ to the inner foot of turn $i$. In the following description always read a row left to right. Reverse its whole subword in the insert if necessary. Let its left and right foot abscissas be $x_L,x_R$ and set
+\[
+y_i=-2M-(20+i)T_0 .
+\]
+Descend vertically at $x_L$ to $y_i$. Return from $(x_R+y_i+1,y_i)$ diagonally by $(1,1)$ steps to $(x_R,-1)$. Between the two base points the row runs horizontally except for the modifications below. Before modifications its length is exactly
+\[
+x_R-x_L+2M+(20+i)T_0-1 .
+\]
+The floor $i=q+1$ has \textbf{no} modifications. After the last turn group the insert goes right at $-1$ to $(b',-1)$, its exit to the outer sweep.
+
+These approaches are disjoint. On the left the descending lines occur in strictly decreasing order of $x$ as row number increases. On the right the rising lines occur in strictly increasing order of $x-y$. On the same turn their separation is the positive group span plus the margins. At different turns the groups are separated by much more than the depths. At the height of an earlier row, the later lead lies outside the earlier horizontal segment. The two families of leads are confined to opposite ends. At the initial turn the supply rise finishes to the left of the group, at $Z+28M$, and terminates far above the first row. Its line cannot meet the first descending diagonal from the outer foot of turn 0, which throughout the height of the supply rise is farther right. The final extension is outside all these intervals. The complete insert stays between $l'$ and $b'$ and above $-4M$.
+
+\proofstep{Phases and horizontal positions}
+
+Use left placement ($\gamma$ nominally zero) for false variables, and right placement ($\gamma=1$) for true variables and every other large disk. The actual left position has offset $(w+2)/M$ as in Appendix~\ref{detail:B.6}. Each satisfied clause chooses any true literal and takes $p=0,2,4$ for the first, second or third respectively. Each unsatisfied clause chooses $p=0$. Short-budget and dummy rows have $p=0$. Use $B=4$ for clause rows and zero otherwise.
+
+The phase $p$ here is local to a row and independent of the marker period of \eqref{local:B.1.1}. The actual abscissa of a test of offset $u$ in column $s$ on this row will be
+\[
+(s+u-p)M .
+\]
+All these positions are integer multiples of $d_0=M/100$. Use one equal-width cell at every abscissa $j d_0$, $1\le j\le J_0=Z/d_0-1$, with half-width $d_0/4$. These cells are separated and the number $J_0$ is less than $10^5(q+1)$. Tests on a row are strictly ordered in their input order by column spacing, at most one per cell. An unsatisfied clause releases just its first literal's test. All other tests use their full upward disks. By the positive margins of Appendix~\ref{detail:B.7} each full test center has horizontal clearance at least $0.01M$ from the nominal bottom interval of the large disk in its column. The release center is within that interval by $0.25M$ from the nearest end. These statements use that a false literal with $p=0$ at its own phase is on the blocked side. Nonincident columns are far away.
+
+Use a \textbf{raised} cell whenever any full test is assigned there. No release shares such a cell. All other cells are low. This rule applies simultaneously to all rows $1,\ldots,q$.
+
+\proofstep{Routing in a cell}
+
+For row $i$ write
+\[
+b_i=6(q+1-i)m .
+\]
+In a raised cell the row rises vertically $b_i$ steps and descends by the same amount. Use the ascending column at
+\[
+x_{\rm cell}-d_0/4+10i
+\]
+and its reflection about the cell center for the descent. Run horizontally in between, replacing the central $2e_*$ steps with an upward full disk subword at the test if one is assigned. Top rows rise first and descend last. At the ascending column of row $i$ all higher rows are already above it and all lower rows are still below it. At descent the argument reverses. The raised levels have spacing $6m+T_0$, more than the disk heights. Each disk lies within $2m$ horizontally of the center, so it misses the legs. All other rows continue horizontally at their own raised levels. Below these excursions the floor remains clear.
+
+No large disk meets a raised cell's occupied sites. Their heights are at most $-2M+(6q+3)m$. A large disk reaches down to $-2M-T_0-3K_*$, and within this low band its horizontal extension beyond its nominal bottom interval is at most $(6q+3)m+T_0+3K_*+w+2$. This follows directly from the horizontal sections of a norm ball and the shifted extreme. The short patch and leads are far above the band. The extension is below $0.001M$, and the half-width of the cell is $0.0025M$. This leaves strict clearance. Along all the low levels the highest unraised row is more than $10T_0$ below the lowest large disk.
+
+In a low cell use the base height $y_i$. If there is a released test replace its central $2e_*$ steps by the thin release of Appendix~\ref{detail:B.6}, of even thickness $T_0/2$. Its half-span is at most $e_*+1+\lceil8m^2/T_0\rceil+2<d_0/20$. All other centers are unchanged. Add $b_i$ steps on each side of the central portion by replacing $b_i/2$ separated horizontal edges by three sides of unit parallelograms, detouring one level up. Use the portions at distances between $d_0/8$ and $d_0/5$ from the center. The width exceeds $2b_i+10$. This leaves the release clear and stays strictly below the layer of the row above. Both the raised and low routes have now added exactly $b_i$ steps \textbf{before} and \textbf{after} the test socket interval, or the same cost on each side of the center when there is no test.
+
+\proofstep{Keeping the spelling unchanged}
+
+In the left approach interval $[-25M,-5M]$ add
+\[
+pM+200p b_i
+\]
+steps. In the right interval $[Z+5M,Z+25M]$ add $(B-p)M+200(B-p)b_i$. Each is a nonnegative even integer below $5M$. Use the same separated two-step increases as for low cells. Both stretches are clear of all leads, and these detours are separated vertically by the spacing of the row heights.
+
+Without the disk replacements, the elapsed time from the left foot to the center of cell $j$ is exactly
+\[
+2M+(20+i)T_0-1 + jd_0-x_L
+                      + pM+200p b_i +(2j-1)b_i .
+\]
+At a prescribed test $j=100(s+u-p)$ so this expression is \textbf{independent of $p$}. Subtract $e_*$ for the time of entry to the subword, and add $\lambda-2e_*$ for every earlier test with subword length $\lambda$. Every term remains independent of the assignment, including releases. Since the total extra length on the two approaches is also fixed, the row has exactly the same binary spelling and length for every choice. All changes of height are made with P letters. No condition that the fold actually use these approaches is placed on the input. One can generate the word using the all-false assignment.
+
+All contact strips of the frame, wall and large disks, and all unreleased small disks, realize their full contributions. A release costs at most $C_{\rm rel}$ even if none of its H sites make contacts. Hence the stated bound on $U-S$ follows. The final tails are recomputed from the fixed core. $\square$
+
+\proofstep{Index estimates for soundness}
+
+The same fixed lengths give the following useful statements in any fold. Consider a row whose two turn contacts survive at their correct indices and whose local disks have all four marker pairs. Measure the row between its two contacted H letters on the insert, in left-to-right order. Replace each disk by its shortcut through $A$ as in Appendix~\ref{detail:B.6}. This changes the effective length of its interval of horizontal span $2e_*$ to some value in $[0,E_*]$. It adds an error of at most $2E_*$ relative to simply using those horizontal steps. The statement applies whether or not the drawing being analyzed used any of the prescribed spatial routes.
+
+For each ordinary row use the anchor adjacent to its lead at both ends. In particular if its left end is in a floor group, require that \textbf{specific} anchor. For the floor itself allow any surviving anchor in each of its end groups. Register the roof as in Appendix~\ref{detail:B.5} and divide distances by $M$. Writing $x_L',x_R'$ for the actual abscissas of the contacted insert letters after scaling, the error in replacing $x_L/M,x_R/M$ by these is less than $T_0/M$ at each end, including the floor case. Each endpoint lies within $\epsilon/2$ of height zero. The portions through the groups from the contacted letters to the feet cost less than $T_0$ per end, even on the floor.
+
+The shortcut length on a working ordinary row is at most
+\[
+x_R'-x_L'+2+B+\tau
+\]
+in scaled units, and its test entry times differ from $s-x_L'+2+u$ by at most $\tau$. Indeed an upper bound for all absolute errors in lattice units is
+\[
+(30+q)T_0+(2J_0+800)b_i+100 E_* < 10^{-5} M .
+\]
+Here there are at most 49 test disks per row, and the cell count, approach costs and conditional shortcut estimates have all been included. The floor has no cells or tests. Its length is at most $x_R'-x_L'+2+\epsilon/2$, since $(30+q)T_0<\epsilon M/2$. Notice the different tolerances. Raised rows require time to make excursions, while the floor does not. The estimates concern word lengths after shortening and use no unproved regularity of the rows.
+
+\section{Soundness for all folds}\label{detail:B.9}\label{route:tri.9}
+
+We now finish the clause reduction of Appendix~\ref{detail:B.1}. The period $p$ again denotes the positive integer in that statement. Columns, rows and all their disk occurrences are known before the lengths of the P runs are chosen. The level of a variable column is the level containing its variable. The level of an advancing column is that of its clause. Give each auxiliary column the same level as its associated column. Give each small test the level of its row.
+
+\proofstep{Labels and scoring}
+
+Use the two wall alphabets of Appendix~\ref{detail:B.5}, followed by disjoint sets of local disk labels. On each level list all its local disk words in \textbf{actual backbone order}, both large and small. Number them periodically from 1 through $p$. For each level and each residue use a fresh set of four labels for the four different pairs of Appendix~\ref{detail:B.6}. No level shares labels for these pairs with another level. Use their common upper size bound throughout the drawing, also when an individual set has smaller labels.
+
+For explicit constants write $b$ for the largest possible positive label in these palettes including guards. With synchronization alphabet size $b_s$ one can take $b=88+2b_s+4pt$. A triple contributes at most $4b+6$ to $U$. The first two units and the three new patch pairs have $22k$ guard triples. There are $N+q+2b_0$ wall anchors, each using two triples. Each local disk has eight triples and there are $N+95f\le242 f$ of these disks. Thus one may take $C_U=8000(4b+6)$ and $C_{\rm rel}=8(4b+6)$. Here $22k+2(N+q+2b_0)+8(N+95f)\le8000 f$. The forward assertion follows from Appendix~\ref{detail:B.8}. These coefficients include the terminal closures and require no inference that a small fraction of P sites implies a small fraction of score.
+
+\proofstep{Damaged anchors and disks}
+
+If $\Delta\ge f$, return any assignment, since \eqref{local:B.1.1} is then automatic. Otherwise $\Delta<k/44$. All frame closures exist and Appendix~\ref{detail:B.5} gives a registered roof. Call a wall anchor good if one of the marker links retained by Appendix~\ref{detail:B.2} joins it to its prescribed indexed partner. Choose one actual contact in the two markers for each good anchor. At most $30\Delta$ anchors are bad, so each of the two floor groups has a good anchor. All uses of the frame argument are simultaneous, since the chosen links are a matching.
+
+Call a local disk good when all four prescribed marker pairs are present in the retained matching. On each level, at most $22\Delta$ of its disks can have an unretained marker. We bound further failures due to partners in other disks. Group the level list into periods of $p$ disks, allowing the last to be incomplete. Inter-disk links can only join the same residue in different periods. Restrict the ordinary two-page matching of Appendix~\ref{detail:B.2} to the markers in this level list. Deleting other positions preserves the linear order and noncrossing on each page. The simple graph of interacting periods is planar by contraction on that restricted spine. For a fixed pair of periods and one page the residue is constant on all links, since different residues would interleave. Thus at most four disks are incident to such links for each pair of periods over the two pages. With $m_j$ local disks on this level there are no inter-period repairs if $m_j\le p$. Otherwise at most $12\lceil m_j/p\rceil\le24m_j/p$ disks participate. Since $m_j\le242 f_j$, at most
+\[
+22\Delta+5808 f_j/p                        \tag{B.9.2}\label{local:B.9.2}
+\]
+local disks on level $j$ are bad. This estimate does not charge a smaller level for a fraction of the much larger ones.
+
+All good disk units have actual enclosing cycles, by Appendix~\ref{detail:B.6} and the two terminal tails on the complete word. They are mutually disjoint with disjoint interiors. Each lies inside the large frame cycle since it belongs to its open filling path and the extra unit contacts cannot cross that cycle.
+
+\proofstep{Common bounds on the vertical region}
+
+Use the registration of Appendix~\ref{detail:B.5} with its midpoint translated to the origin. In this paragraph use lattice units. The good floor contacts, one from each group, close a chord of the frame disk. Together with the central roof arc through the slit it encloses the entire earlier insert, including all disk cycles. This follows from the order lemma of Appendix~\ref{detail:B.5}, regardless of how many earlier turn edges or gate anchors were lost. The chord consists of the floor subpath between the two contacted letters and the two contact edges. It contains \textbf{no long test subwords}. The unused earlier part of the left group and later part of the right group are irrelevant.
+
+The roof has $|y|\le40E$ on this arc. The two floor contacts on the insert have height of absolute value at most $50E+1$. By the last estimates of Appendix~\ref{detail:B.8} the floor path length exceeds its horizontal span by at most $2M+(30+q)T_0$. The same estimates hold with an extra four units for the two contact edges. On a left-to-right path from $L$ to $R$ every descent from $L$ is at most length minus total horizontal displacement, by applying the $x-y$ bound on the prefix and the $x$ bound on the suffix. Therefore no point of the chord has height below
+\[
+-2M-(30+q)T_0-50E-5 .
+\]
+The upper bound on the floor chord itself requires care. A long chord can rise. Instead, use the upper bound on the \emph{frame} disk from Appendix~\ref{detail:B.5}. Every point of this chord has abscissa within $R/5000$ of the slit because the endpoints are within $R/10^4+50E+1$ and the chord cannot overshoot its horizontal span by more than its excess. The rectangle bounds and the choice of $R$ allow this margin. Thus $y\le50E$ along the chord as well. Both half-plane bounds hold throughout the enclosed subdisk by convexity of those half-planes.
+
+In the normalized units of Appendix~\ref{detail:B.7}, all good gate and test disks consequently lie in
+\[
+-2-\delta\le y\le\delta,\qquad
+                      \delta=\epsilon/10,\quad\epsilon M=m/1000 .
+\]
+Indeed $(30+q)T_0+50E+5<\delta M$, using $q\ge47$ and the inequalities of Appendix~\ref{detail:B.8}. Here $m$ denotes the small radius, independent of the notation $m_j$ in \eqref{local:B.9.2}.
+
+\proofstep{Recovering the obstacles and passage conditions}
+
+A column is working when both its anchor and its large disk are good. Its contacted insert H is within $50E+1$ of its specified roof location. The nominal socket offset to the terminal midpoint abscissa $(s+1)M$, the approach down to the gate, the local shortcut to the first $A$ endpoint and all within-anchor shifts together cost less than $4T_0$ including the $50E+1$. This estimate bounds \textbf{word length} from the anchor to the next disk and allows an arbitrary route. The large disk therefore contains a point within $\delta$ of $(s+1,0)$ in scaled norm. Since $10^5\lceil\sqrt{E_*M}\rceil<T_0$, Appendix~\ref{detail:B.6} gives exactly the working-column ball in Appendix~\ref{detail:B.7}. Find a center as in Appendix~\ref{detail:B.3}, by minima of its two coordinate forms after fixing the registration. This calculation does not require knowing an intended shape for any of its internal letters.
+
+An ordinary row is working if its two \textbf{adjacent} turn anchors are good and every small disk on it is good. Use the anchor closest in backbone order to the lead in each case, including when it belongs to a repeated group. Close a chord with these contacts and take all local $A$ shortcuts on that row. This leaves a simple path since each replaced subinterval has distinct endpoints, the shortcut edges are actual lattice units, and no other vertices are added. No intervening interval contains an unrelated test or a turn anchor used for this chord. In the left-to-right reading, the end positions, total length and entry times meet the hypotheses of Appendix~\ref{detail:B.7} by Appendix~\ref{detail:B.8}. In particular the first height is at least $-\epsilon$ and both ends are horizontally more than 20 units beyond every column. At a test, the small disk lies within $3c$ of its entry terminal and contains an interior ball of radius $0.9c$ by Appendix~\ref{detail:B.6}. It avoids every working large disk in its interior.
+
+Every working auxiliary disk is on the roof side of the shortened chord, by its earlier location on the insert and the topological conclusion of Appendix~\ref{detail:B.5}. The interior of the disk is disjoint from the shortened chord. On the vertical ray down from the interior point $(s+\gamma-1/2,-1+\beta)$, the first exit from this roof region must be on the chord, since the other boundary is the roof arc at height at least $-\epsilon$. In the auxiliary ball the ray stays in the interior down to height $-2+\beta+\epsilon$ exclusive. The exit point is thus at height at most $-2+2\epsilon$ and within two horizontal units of $s$. It cannot be on an endpoint contact, by the horizontal separation. This proves the auxiliary passage condition. This proof uses no contacts between the row and any of the gate disks.
+
+\proofstep{Decoding}
+
+Round each working variable column by the center rule of Appendix~\ref{detail:B.7}, using arbitrary bits on the others. A clause is satisfied if the following objects all work.
+
+\begin{itemize}
+\item Its clause row and its three variable columns.
+\item Its 46 private advancing columns and their 46 short-budget rows.
+\item The two auxiliary columns bordering each of those 49 tested columns.
+\end{itemize}
+Indeed the short-budget rows first force the 46 center inequalities. The clause lemma then rules out three false literals. The rows need not obey any constraints at nonincident columns in this argument. Even if an auxiliary or variable column is destroyed, losing the resulting obstruction changes the analysis only for the listed tests.
+
+For a fixed level, one bad disk there can invalidate the condition for at most $D_v$ clauses. A failed supply anchor has the same bound. One failed turn anchor affects at most two ordinary rows, hence at most two clauses. The two protected floor groups have already supplied their required contacts. Charging all $30\Delta$ bad anchors globally to this one level at cost $2D_v$ each, and adding \eqref{local:B.9.2} at cost $D_v$ per disk, gives
+\[
+ u_j\le D_v(60\Delta+22\Delta+5808 f_j/p)
+       \le 200 D_v\Delta + 6000D_v f_j/p ,
+\]
+as claimed in~\eqref{local:B.1.1}. All calculations use word indices, the retained components, unit edges and finite cycle coordinates. They are polynomial in the explicit word size. $\square$

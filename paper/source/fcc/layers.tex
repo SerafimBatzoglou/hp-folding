@@ -1,0 +1,159 @@
+\section{Layers with movable ends}\label{fc:sec:layers}
+
+For a set $S$ of credited H sites put $e(S)$ equal to the number of
+its unordered edges and $V(S)=2e(S)$. We may credit any subset of
+the H sites of an actual placement. At most $h-g$ edges join consecutive
+H's, so
+\begin{equation}\label{fc:eq:credit}
+                  \sco\ \ge\ e(S)-h+g .
+\end{equation}
+In what follows we can start a walk on its lowest level and end on
+its highest. A virtual upward step puts it strictly above height zero.
+The final polar tail can always go straight up. Occasionally we describe
+a piece including the first H of the next piece. The two copies at the
+join are one residue. Their containing regions must intersect only there.
+
+\subsection{Reserving space for polar gaps}
+A row consists of consecutive sites in the $x$ direction at ordinate
+$y\in\{0,1\}$ and level $z$. Set $u=2y-1$. To the step between $X$
+and $X+1$ assign the ray
+\[
+            (X+1-y,y+ju,z),\qquad j=1,2,\ldots .
+\]
+Its tip touches both H sites. We call this ray a \emph{slot}.
+A single P occupies just the tip. A gap of length $m\ge2$ uses its
+own slot and one of the adjacent slots. In either case one can order
+the two tips so each is adjacent to its respective H endpoint.
+For $m=2a$ take $a$ sites out and $a$ back with a unit crossover.
+For $m=2a+1$ extend one of the arms by one, choosing the available
+diagonal. Entry and exit included, this takes at most five straight runs.
+
+At the first or last step one can use the extra slot beyond that end.
+At an interior step borrow the slot of a matched zero. The partner
+lies on the same row. No tip belongs to two detours, since loans have
+distinct owners who require no detour themselves. The ray labels
+determine disjoint sets even across levels and faces.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.83cm,y=.54cm]
+\foreach \x in {0,...,5}{
+ \fill[ink] (\x,0) circle (2.6pt);
+ \node[above,font=\small] at (\x,.14) {$\x$};
+}
+\draw[very thick,ink] (1,0)--(2,0) (3,0)--(4,0);
+\draw[sea,very thick] (0,0)--(0,-2)--(1,-2)--(1,0)
+ (2,0)--(2,-3)--(3,-4)--(3,0)
+ (4,0)--(5,-1)--(5,0);
+\foreach \x/\n in {0/2,1/2,2/3,3/4,5/1}{
+ \foreach \j in {1,...,\n}{\fill[white] (\x,-\j) circle (2.1pt);
+ \draw[sea,thick] (\x,-\j) circle (2.1pt);}
+}
+\node[below,align=center,font=\small] at (.5,-2.25) {end slot};
+\node[right,sand,font=\small] at (3.13,-2.3) {own};
+\node[left,sand,font=\small] at (1.95,-3.55) {loan};
+\begin{scope}[shift={(8,-3)}]
+\foreach \x in {0,...,3} {\fill[ink] (\x,0) circle (2.6pt);}
+\foreach \x in {-1,...,3} {\fill[ink] (\x,2) circle (2.6pt);}
+\draw[very thick,sea,-Stealth] (0,0)--(3,0)--(3,2)--(-1,2)--(-1.65,2);
+\draw[very thick,sea,-Stealth] (-.65,0)--(0,0);
+\node[above,font=\small] at (1,2.25) {face 1};
+\node[below,font=\small] at (1,0) {face 0};
+\end{scope}
+\end{tikzpicture}
+\caption{Left, one row on face 0 with gaps $4,0,7,0,1$. The seven
+polar sites use the slot of the preceding zero and their own slot.
+The diagonal is $e_1-e_2$. Right, shape 4 in phase zero, drawn
+without detours. The two left ends can move independently of the
+right turn.}\label{fc:fig:slots}
+\end{figure}
+
+Stack two rows per level. Traverse one to the right and the other
+to the left. Start on face zero in phase zero and on face one in
+phase one, alternating phases on successive levels. At a right turn
+the endpoint on face one has abscissa equal to that on face zero or
+one less. A pair of rays extending right, one from each endpoint,
+serves the turn. For one P take the tip touching both endpoints.
+The same construction with rays extending left serves the join to
+the next level when the new abscissa is unchanged or one less.
+Indeed the two endpoints differ by $e_i$ or $e_i-e_1$ for $i=2,3$,
+so the same diagonal argument applies. These rays stay at $y=0,1$,
+beyond their respective row ends. Each row has just one end on each
+side. This proves disjointness for the entire stack.
+
+\pagebreak
+\subsection{Choosing the shape of a level}
+
+Two aligned rows of three always work. They have nine internal edges
+and thirteen edges to the next identical level, giving
+$Q\ge22/6-1+G$. To improve this, allow eight shapes. Mark the forward
+unmatched longs by ones, all other gaps by zeros. In a layer of $k$
+sites read $k$ bits, including the outgoing gap and putting the earliest
+gap in the low bit. The mask $m_p$ in the table marks precisely the
+interior steps on the two rows in phase $p$. A shape is allowed if
+the bitwise intersection with the mask is empty.
+\[
+\begin{array}{c|cc|rr|rr}
+ j& y=0&y=1&k_j&E_j&m_0&m_1\\\hline
+0 &[0,2]&[0,2]&6&9&0&0\\
+1 &[0,2]&[-1,2]&7&11&16&2\\
+2 &[0,3]&[0,2]&7&11&2&16\\
+3 &[0,3]&[0,3]&8&13&34&34\\
+4 &[0,3]&[-1,3]&9&15&98&70\\
+5 &[0,4]&[1,3]&8&12&6&48\\
+6 &[0,4]&[0,3]&9&15&70&98\\
+7 &[0,4]&[0,4]&10&17&198&198
+\end{array}
+\]
+Here $E_j$ counts internal edges. Let $X_{pij}$ be the larger crossing
+count for the two allowed left joins from shape $i$ to $j$ entering
+phase $p$. For each new $(x,y)$ look below at $(x,y),(x+1,y),(x,y+1)$.
+One can choose each shift independently, translating all later levels
+with it.
+
+\begin{checklem}[Shape prices]\label{fc:cert:layers}
+For either $(A',B',C')=(47,9,12)$ or $(199,60,50)$ there are integer
+prices $0\le P_{pi}\le511$ depending on the low $22-k_i$ bits of
+the unread word $m$. For every $(p,i,m)$ there is an allowed $j$
+such that, with $k=k_j$ and $d_k$ the number of ones among the next
+$k$ bits,
+\[
+ A'k+P_{1-p,j}(\floor{m/2^k})
+ \le P_{pi}(m)+C'(E_j+X_{pij})+B'd_k .
+\]
+\end{checklem}
+\begin{proof}
+The witnesses are the two price tables linked below. Here is the exact
+check, which also specifies the required part of each input. Write
+$m=x+1024z$, $0\le x<1024$, $0\le z<4096$. The destination needs
+only the shifted $22$ bits. For each low word pack all $4096$ cases
+as digits in base $8192$. An eligible choice gives the digit
+\[
+ P_{\rm source}+(511-P_{\rm destination})+
+           3585+C'(E_j+X_{pij})+B'd_k-A'k .
+\]
+The contribution $3585+C'(E_j+X_{pij})+B'd_k-A'k$ lies in $[0,6285]$,
+so there is no carry. The high bit is set exactly when the desired
+inequality holds. Give an ineligible choice digit zero. The bitwise
+union over the eight choices has every high bit set for each phase,
+predecessor and low word. This checks $2\cdot8\cdot2^{22}$ cases per
+table. The proof of the digit test includes the change of index
+between the two price tables at a shift.
+\end{proof}
+
+Choose a winning layer while at least ten sites remain. Append a
+straight bridge for the rest and pad the bit list by zeros for lookahead.
+Interior loans cannot cross any of the cuts. Summing the inequalities
+cancels the prices except for a loss of at most $511$. Charge $9A'$
+for the tail and $42C'$ for a fictitious first crossing. By
+\eqref{fc:eq:credit}, if $d'$ bits were set, the best score $S$ within
+five runs per site satisfies
+\[
+  C'S\ge(A'-C')h+C'g-B'd'-(511+9A'+42C').
+\]
+In the limit $d'/h\to x$, proving $A_{33}$ and $A_{34}$.
+
+\guide{\src{Placed}, \src{Ports}, \src{LanePair}, \src{Stations},
+\src{Loans}, \src{Row}, \src{Deck}, \src{Slab}, \src{Menu}, \src{Cross},
+\src{Layers0}, \src{Layers1}, \src{Rates}, \src{Borrow0}, \src{Borrow1},
+\src{Movable}, \src{LayerOffers}.}

@@ -1,0 +1,41 @@
+\section{Choosing a cut on the square and cubic lattices}\label{sec:cut}
+The square and cubic constructions both place two arms of a chain side by side. Their usable sites occur in an order fixed by the input. Where should the chain turn? The following averaging argument separates that choice from the geometry.
+
+\begin{lemma}[Cyclic cuts]\label{lem:cuts}
+Place $p$ objects of type X and $q$ of type Y around a circle, with $p,q>0$. Starting at each of the $p+q$ ranks in turn, read the X's in the next $q$ positions forward and the Y's in the complementary interval backward, both starting at the cut. The lists have equal length. Pair them in order. Every X--Y pair occurs exactly once. If the objects have signed weights with totals $W_X,W_Y$, the mean selected weight is $(qW_X+pW_Y)/(p+q)$.
+\end{lemma}
+\begin{proof}
+A window containing $b$ Y's selects $q-b$ objects of each type. Number the positions from zero. Let $A(i)$ count the X's strictly before $i$, extended to all integers by $A(i+p+q)=A(i)+p$. For an X at $i$, represent each cut selecting it by the unique start $i-q+1\le j\le i$. This representative may be negative when the window wraps around. The last Y before $j$ has Y-rank $j-A(j)-1$ modulo $q$. Skip the $A(i)-A(j)$ partners of earlier X's in the window. The partner of $i$ therefore has rank $j-1-A(i)$ modulo $q$. The $q$ starts give all $q$ partners. Each X is selected $q$ times and each Y $p$ times, giving the mean.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{.60\linewidth}
+\centering
+\begin{tikzpicture}[x=.86cm,y=.77cm,font=\small]
+\fill[mist,rounded corners=3pt](-.45,-.47) rectangle(2.45,1.98);
+\draw[grayink!45](-.5,0)--(7.45,0);
+\foreach \i in {0,...,7}\node[below,grayink,font=\scriptsize] at (\i,-.27){\i};
+\draw[sea,thick](0,0) to[out=90,in=90,looseness=.73] (6,0);
+\draw[sea,thick](2,0) to[out=90,in=90,looseness=.95] (4,0);
+\foreach \i/\k in {0/0,2/1,3/2,5/3,7/4}
+ \node[circle,fill=white,draw=sea,inner sep=1.5pt] at (\i,0){$X_{\k}$};
+\foreach \i/\k in {1/0,4/1,6/2}
+ \node[fill=white,draw=clay,inner sep=2.7pt] at (\i,0){$Y_{\k}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.36\linewidth}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+&$Y_0$&$Y_1$&$Y_2$\\\midrule
+$X_0$&6&7&\textcolor{sea}{\textbf{0}}\\
+$X_1$&2&\textcolor{sea}{\textbf{0}}&1\\
+$X_2$&3&1&2\\
+$X_3$&4&5&3\\
+$X_4$&5&6&7\\\bottomrule
+\end{tabular}
+\end{minipage}
+\captionsetup{type=figure,hypcap=false}\caption{The cut at rank zero selects $X_0,X_1$ inside the shaded window and $Y_2,Y_1$ outside. Each table entry gives the unique start matching its row to its column.}\label{fig:pairs}
+\end{center}
+The table also illustrates why averaging over cuts is useful. The 15 entries give $15/8$ pairs per cut on average. Some cut must realize at least two pairs, even without looking at the order of the letters.
+
+The square proof assigns a value to a \emph{pair}, so it uses the full table. The cubic proof prices each \emph{slot} separately and needs only the average.

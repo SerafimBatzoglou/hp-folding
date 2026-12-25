@@ -1,0 +1,25 @@
+\section{Eight statements and their scope}
+Two questions arise on each lattice. Does one polynomial-time machine achieve the stated ratio on every word? Can a good fold of one constructed word yield a good solution to an arbitrary problem in APX? The eight Lean~4.36.0 developments~\cite{lean} use the model of Chapter~\ref{sec:intro} with different encodings. The identifiers below record the original source revisions. The links open the corresponding files in the public archive~\cite{formal}.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\subsection{Approximation algorithms}
+Nanoda~\cite{Nanoda} independently checked the Lean proofs of all four guarantees in Theorem~\ref{thm:positive}. The source identifiers link to the theorems. The last column counts declarations in each accepted export. The counts include dependencies and overlap across exports.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule Lattice & Proof & Lean statement & Declarations\\ \midrule
+Square & \repo{SquareFold/Lean/SquareFold/FinalTheorem.lean}{6b3fc7cc} & \texttt{SquareFold.beyond\_one\_third} & 191,513\\
+Triangular & \repo{HP2DTri/Lean/Ratio/Final.lean}{6376bc05} & \texttt{Ratio.t13} & 244,261\\
+Simple cubic & \repo{HPCubic/Lean/CubicHP/Verified.lean}{4bde970b} & \texttt{CubicHP.Ratio.cubic\_199\_500\_optimum} & 31,651\\
+FCC & \repo{HP3D/Lean/HP3D/ThreeQuarters.lean}{d47acfb6} & \texttt{HP3D.three\_quarters\_optimum} & 555,567\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The solver and polynomial bound precede the quantifier over inputs. A step list gives a fold compared with the unrestricted optimum. The square proof uses its own verified interval calculations and compares against walks of bounded crossing number as an intermediate step (Section~\ref{sq:sec:row}). For the large square and FCC modules run \texttt{python3 restore.py both} from the repository root. The formal triangular solver achieves both inequalities simultaneously. Sections~\ref{tr:sec:lean}, \ref{cu:sec:verification} and~\ref{fc:sec:verify} describe the other solver constructions and the proof data.
+
+The supplement includes the acceptance records. The square and FCC receipts are at \repo{SquareFold/Lean/NANODA_RESULT.json}{3f09dc46} and \repo{HP3D/Lean/NANODA_ACCEPTED.json}{3b97c595}. The FCC export covers all four formulations of the $3/4$ guarantee and all 113,974 strip links. A custom driver used the unmodified Nanoda library. For twelve declarations it temporarily changed the order of unfolding transparent definitions. The proof terms and checking rules were unchanged.
+
+The checks cover the formal statements. External folding programs and illustrations are outside their scope. Proposition~\ref{prop:truncate} is a mathematical consequence of the two routing lemmas.
+
+\subsection{APX-hardness reductions}
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}

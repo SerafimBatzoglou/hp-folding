@@ -1,0 +1,115 @@
+\section{A PTAS-reduction from any problem in APX}\label{sec:threshold}
+We use binary encodings of NPO problems. Instances have a polynomial-time domain test, feasible witnesses have polynomially bounded length, and feasibility and a nonnegative integer value in binary are polynomial-time computable. Every instance has a feasible witness. An APX problem has a deterministic polynomial-time algorithm of some constant factor. A factor $\alpha\ge1$ means that every competing value is at most $\alpha$ times the returned value for maximization. For minimization the returned value must be at most $\alpha$ times every competing value. These inequalities include zero. For the folding target, a factor $1+\beta$ means $(1+\beta)S\ge\OPT$. In the convention of Chapter~\ref{sec:intro} this is the fraction $\rho=1/(1+\beta)$.
+
+We use the scheme-preserving reduction of~\cite{ct,compendium}. For each rational $\alpha>1$ we produce one target instance and convert any feasible target solution to a feasible source solution. A target factor $1+\beta>1$ must imply a source factor $\alpha$. Both maps are deterministic and polynomial for fixed $\alpha$. The tolerance $\beta$ depends only on the problem and $\alpha$. We also give a computable strictly increasing bijection of the rational factors with computable inverse.
+
+\subsection{Testing a candidate}
+Fix a source algorithm with integer factor $A\ge2$ and let its solution have value $V$. If $\alpha\ge A$ or $V=0$, output the fixed word $\mathtt{PHPPHP}$. Its H letters are isolated and both ends are P, as required in the planar cases. The decoder ignores the fold and returns the source algorithm's solution. When $V=0$ the factor inequality guarantees optimality. In the remaining cases take $t$ least with $\alpha^t>A$. For $0\le i<t$ make a circuit testing feasibility together with
+\[
+ \text{value}\ge V\alpha^i\quad\text{for maximization},\qquad
+ \text{value}\le V/\alpha^i\quad\text{for minimization}.
+\]
+A length field and padding allow witnesses of varying lengths. These tests use exact integer comparisons after clearing denominators. To obtain circuits, unroll the polynomially bounded machine computation, retaining the tape and head state at each time and padding halted computations. The number of gates and the time to list them are polynomial.
+
+Exactly a prefix $0,\ldots,k$ of the tests is feasible. Index zero works by construction, and the unprinted test $t$ would fail by the factor bound. Any witness at $k$ has the required quality by failure at $k+1$. The reduction must work without finding $k$.
+
+For example, take $A=2$, $V=100$ and $\alpha=5/4$ in a maximization problem. The four integer thresholds are
+\[
+             100,\qquad 125,\qquad 157,\qquad 196.
+\]
+If the optimum is 150, the last feasible index is 1. Recovering any witness of value at least 125 suffices. Requiring the decoder to meet all four thresholds would be impossible, and allowing it to choose just the easiest would give no improvement. The weights below protect the last feasible test even in the presence of the infeasible ones.
+
+\subsection{A common loss estimate}
+For a circuit we shall construct a finite system with a positive integer size $n$ and a number of \emph{misses} between zero and $n$. A solution need not have zero misses. Copies have disjoint names and misses add. Each satisfiable circuit has a zero-miss solution. From any solution with at most $\kappa n$ misses on such a circuit we can recover a witness, for a fixed rational $\kappa>0$. The decoder terminates on all inputs. We can always test its answer.
+
+\begin{lemma}[Weighting]\label{lem:weights}
+Suppose that for every fixed number $t$ of levels and all sufficiently large powers of two $r$ we can encode a union of such systems of total size $N\ge2^{2r}$ in one word. Suppose that whenever a solution with at most $yN$ misses exists, every fold of factor at most $1+\beta$ decodes to solutions with misses $d_i$ on levels of sizes $N_i$ satisfying
+\begin{equation}\label{eq:modulus}
+ d_i\ \le\ \tfrac14\kappa N_i+
+       C_t N r^{60}(2^{-r}+y+\beta)^{1/16}.
+\end{equation}
+The bound need only hold when $2^{-r}+y+\beta\le1$. Assume effective constants and polynomial time at fixed $r,t$. Then the target is APX-hard.
+\end{lemma}
+\begin{proof}
+Put $E_0=0$ and
+\[
+ E_{i+1}=16(E_i+64)\quad(0\le i<t),\qquad w_i=r^{-E_i}\quad(0\le i\le t).
+\]
+Write $n_i$ for the size of one system at level $i$. Choose
+$Z=2^{2r}r^{E_t}\prod_{i<t}n_i$ and make $Zw_i/n_i$ disjoint copies at that level. The counts are integers. Thus $N_i=Zw_i$ and $Z\le N\le2Z$. With zero misses through $k$ and arbitrary solutions later, we may take $y=2w_{k+1}$, since each successive weight is at most half its predecessor. This also bounds the empty tail.
+
+Choose $r$ so large that $2^{-r}\le w_t$ and $2 C_t 4^{1/16}r^{-4}<\kappa/2$. Take $\beta\le2^{-r}$. The second term of~\eqref{eq:modulus} divided by $N_k$ is at most
+\[
+  2 C_t 4^{1/16}r^{60+E_k-E_{k+1}/16}
+   =2 C_t 4^{1/16}r^{-4}<\kappa/2 .
+\]
+The choice of exponent is the key point. Taking a sixteenth root of $w_{k+1}$ leaves $w_k r^{-64}$. Even after the factor $r^{60}$ the error is small compared with $w_k$. Here $4w_{k+1}\le1$. Hence $d_k<\kappa N_k$ and one copy at $k$ must decode successfully. Try every copy on every level, verify the witnesses and keep the best feasible solution together with the original baseline. This works for every fold meeting the guarantee. It always returns a feasible answer. The potentially enormous exponents and the number of factors in the product for $Z$ are constant for fixed $\alpha$.
+\end{proof}
+
+\diagram{levels}{Four threshold tests with two feasible levels. The encoder prints all four. The tail can be charged in full to level 1, even after the sixteenth-root loss. Symbolic widths are shown on a compressed scale. The decoder tries every copy.}
+
+\paragraph{One accuracy map.} Write $\alpha-1$ for the source tolerance and $\beta$ for the target tolerance. At each source tolerance $2^{-j}$, $j\ge0$, choose a strictly increasing sequence of powers $r_j$ large enough for every test count needed at tolerances at least $2^{-j-1}$ and below $A-1$. This is a finite list. Associate target tolerance $2^{-r_j-1}$ to $2^{-j}$. Interpolate linearly on each dyadic interval and use $r_j$ on $[2^{-j-1},2^{-j}]$. On $[1,A-1]$ when nondegenerate interpolate to $2^{-r_0}$, using $r_0$. Continue from $A-1$ with slope one. These choices only shrink the allowed error where the reduction is needed. Adding one to both tolerances gives the asserted bijection. Locating the interval by enumeration works in either direction.
+
+\section{From witnesses to clauses, matchings and triangles}\label{sec:source}
+The triangular construction reads truth values. The square construction selects a matching. The spatial constructions assemble graph triangles. The following conversions let us use each geometry at its natural level. All losses here are constant factors.
+
+\begin{lemma}\label{lem:source}
+There are deterministic polynomial-time constructions of the following three systems from a verification circuit, with the recovery property of Section~\ref{sec:threshold} for a common $\kappa>0$.
+\begin{enumerate}
+\item A list of $f\ge1$ clauses, each on three distinct variables, with absolute occurrence bound $D$. Misses count failed clauses.
+\item A balanced three-dimensional matching instance, with $q=6f$ elements per part and $m=21f$ triples. A matching of size $q-a$ has $a$ misses.
+\item A simple tripartite graph of maximum degree at most $36$ with $g$ edges of each of the types $AB,BC,AC$. A packing of $g-j$ edge-disjoint triangles has $j$ misses.
+\end{enumerate}
+The respective sizes are $f,q,g$. There is also a fixed $\xi>0$ such that the distinction between zero misses and at least a $\xi$ fraction of misses is NP-hard for each family.
+\end{lemma}
+
+\begin{proof}
+\prooflead{Protecting the witness}
+A small fraction of wrong bits in a witness may invalidate it. To protect $\ell\ge1$ bits, take the least power $Q$ of two at least $8\ell$. Regard the bits as the coefficients of a polynomial $F$ over $\mathbb F_Q$ of degree below $\ell$. Evaluate it everywhere. Replace each value by all $Q$ binary inner products of its coordinate vector with binary vectors of dimension $\log_2 Q$. A field representation can be found by trial division on monic polynomials of logarithmic degree.
+
+Distinct inner words have distance $Q/2$. With at most $Q^2/64$ bit errors, nearest inner decoding makes at most $Q/16$ symbol errors. Put $e=Q/8$ and solve
+\[
+  N(z)=E(z)y_z\quad(z\in\mathbb F_Q),\qquad
+  \deg N<\ell+e,\quad E\text{ monic of degree }e
+\]
+for the decoded symbols $y_z$. A locator vanishing at all errors, padded to degree $e$, and $N=EF$ give a solution. In every solution $N-EF$ has more roots than its degree, so division recovers $F$. Check the coefficients and the original circuit. All operations take polynomial time.
+
+Make a circuit accepting exactly the encodings of accepting witnesses, using decoding and re-encoding. Apply Dinur's assignment tester~\cite[Definition 2.2 and Corollary 9.3]{dinur}. Each accepting input extends to a satisfying assignment. For a satisfiable circuit the fraction of violated tests bounds below a fixed positive constant times the relative distance of the designated input from the accepting inputs. Thus a sufficiently small fraction of violations permits exact witness recovery. This use of proximity is what a decision gap alone would not supply.
+
+\prooflead{Clauses with bounded occurrences}
+Represent each auxiliary symbol by a constant number of bits with a surjective interpretation. Forbid every rejecting tuple of a test by a clause. Split long clauses with fresh private bits using
+\[
+ (a_1\lor a_2\lor z_1),\quad
+ (\neg z_i\lor a_{i+2}\lor z_{i+1})\ (1\le i\le k-4),\quad
+ (\neg z_{k-3}\lor a_{k-1}\lor a_k).
+\]
+All false literals propagate a contradiction. Otherwise let $z_i$ mean that the first $i+1$ literals are false. Pad short clauses by repetition, replace an empty false clause by two contradictory units and add a tautology per test. Start with a nonempty tester. A violated test forces one failed clause in its own list of bounded size.
+
+Make one Boolean copy per occurrence, including repetitions. On the copies of each variable take a deterministic bounded-degree expander with edge expansion at least $h_0>0$~\cite[Lemma 2.1]{dinur}. Drop loops, keep multiplicity, and skip singletons. On each edge impose equality by two implications. Express each binary clause $a\lor b$ as the two clauses $a\lor b\lor z$, $a\lor b\lor\neg z$ with a private variable. All clauses now use three distinct variables. Each failed equality costs at least one failure. With $u$ failures, majority rounding changes at most $u/h_0$ occurrence bits by expansion of the minority sets. Each change threatens one original clause. Thus the violation fraction for the original tests is at most $C(1+1/h_0)u/f$, where $C$ bounds the final number of clauses per original test in aggregate. The occurrence bound $D$ is absolute. This proves the first assertion by taking the allowed fraction sufficiently small.
+
+\prooflead{Matching}
+For each literal position $i$ put $x_i,y_i$ in the first two parts and $z_i^+,z_i^-$ in the third. Cycle each variable's occurrences and denote the successor by $i'$. Include
+\[
+ (x_i,y_i,z_i^-),\qquad (x_i,y_{i'},z_i^+).
+\]
+Each clause gets three additional private first/second pairs. Its special pair can use any of the three tokens whose signs satisfy the corresponding literals. Each other pair can use any of the six tokens. This gives the stated sizes and maximum element degree six. Choose the first option throughout a true variable and the second throughout a false one. A satisfying assignment leaves the right free tokens to complete all clause pairs.
+
+Conversely, if all $x_i$ of a variable are covered then a successor choice forces the next choice also to be a successor. Read this uniform bit, resolving incomplete variables arbitrarily. With $a$ misses at most $a$ variables are incomplete and at most $a$ special pairs uncovered. All other clauses avoiding incomplete variables are true. There are at most $(D+1)a$ failures.
+
+\prooflead{Packing triangles}
+Use a punctured triangular torus, following the approach of Holyer~\cite{holyer} and the gluing construction discussed in~\cite{exchange}. On pairs modulo 18 take steps $\pm(1,0),\pm(0,1),\pm(1,-1)$ and color by $i+2j\bmod 3$. All triangles are translates of the two faces
+\[
+ U=\{(0,0),(1,0),(0,1)\},\qquad V=\{(1,0),(0,1),(1,1)\},
+\]
+since the neighbors of a vertex induce a six-cycle. At each of $(0,0),(6,0),(12,0)$ take the translate of $2U$ and remove the three edges joining its side midpoints to one another. Each hole removes three $U$ faces and one $V$ face, leaving an induced six-cycle whose edges belong only to surviving $V$ faces. Each cycle has two edges of each color pair. The other edges each belong to one face of each kind. Across these latter edges the surviving faces are connected. Indeed a path on the torus with the three open disks removed may avoid vertices and cross edges transversely.
+
+Make one torus per matching triple. Each of its holes represents the corresponding element in part order. Identify all copies of an element's boundary by translation, keeping each edge just once. Different holes of one torus have no edge between them. A triangle containing a nonboundary vertex must be in that vertex's torus since every edge between two boundary neighbors is already there. The shared boundaries alone contain no triangle. Hence each triangle has a unique torus. The degree is at most $6\cdot6$ and
+\[
+ g=(18^2-9)m+6q\le1896q .
+\]
+Indeed every torus loses three edges per color pair to deletions and contributes six per pair to the boundaries before identification. The $3q$ shared boundaries contribute two per pair each.
+
+Choose all $V$ faces for selected triples, all $U$ faces otherwise. A perfect matching partitions the edges. Conversely an intact torus, with every internal edge covered, must choose one entire class by connectedness and the exactly-one condition on adjacent faces. If $j$ triangles are missing, at most $3j$ tori can be damaged. The intact $V$ tori give a matching. Every missed element touches a damaged torus or has an uncovered boundary. Thus $a\le9j+3j$. This gives a fixed loss factor and a common rational recovery radius $\kappa$ by successive composition.
+
+Finally start instead with the fixed-alphabet, bounded-arity constraint gap in Dinur's PCP theorem~\cite[Theorem 1.2]{dinur}. Perfect satisfaction extends through all three conversions. The reverse estimates multiply unsatisfied fractions by only fixed factors, so a sufficiently small positive rational $\xi$ works for all three no cases. This last argument uses no witness correction.
+\end{proof}

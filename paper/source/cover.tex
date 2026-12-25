@@ -1,0 +1,29 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Approximability of HP folding on four lattices}{title}
+{\color{accent}\rule{\linewidth}{1.4pt}}\par
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{31}{33}\selectfont\color{ink}
+Approximability of HP Folding\\on Four Lattices\par}
+\vspace{5pt}
+{\sffamily\fontsize{18}{22}\selectfont\color{accent}
+Improved Algorithms and APX-Completeness\par}
+\vspace{17pt}
+{\large\bfseries Serafim Batzoglou\par}
+{\sffamily\small\color{grayink}
+Mathematical discovery, proofs and writing with \textbf{OpenAI Codex using GPT-6.3 Astra}\\
+Formal verification in \textbf{Lean 4}\enspace$\cdot$\enspace Scope and contributions in Appendix~\ref{sec:record}\\
+Paper, code and proof files at \href{\hpGit}{\texttt{github.com/SerafimBatzoglou/hp-folding}}\par}
+\vfill
+\input{seven}
+\vfill
+{\sffamily\large\bfseries\color{accent}Abstract\par}
+In the hydrophobic--polar model a binary word folds into a self-avoiding lattice walk. Its score counts pairs of hydrophobic residues that occupy neighboring sites and are nonconsecutive in the word. We give deterministic polynomial-time algorithms achieving at least $69/200$, $2/3$, $199/500$ and $3/4$ of the optimum on the square, triangular, simple cubic and face-centered cubic lattices, respectively. These guarantees hold for every finite word. On the triangular lattice the same fold also scores at least $(5\OPT-39)/7$.
+
+We prove that all four maximization problems are APX-complete under deterministic many-one PTAS-reductions. On both planar lattices hardness persists when all hydrophobic letters are isolated and the chain has polar ends. We give explicit constant gaps on each lattice.
+
+Polar residues earn no contacts, yet the space they occupy controls the score. Our algorithms reserve routes for polar runs of arbitrary length. Our reductions use the same spatial constraints to recover a witness from any sufficiently good fold. A common counting identity bounds both the attainable score and the number of sites at which local constraints can fail. Lean verifies all four algorithmic guarantees and all four APX-hardness reductions. The independent kernel Nanoda also checked the approximation proofs.
+\vfill
+{\color{ink}\rule{\linewidth}{.55pt}}\par
+{\sffamily\small\color{grayink}\hyperref[contentsanchor]{Contents}\hfill
+\hyperref[sec:intro]{Main results}\hfill\hyperref[ch:sq]{Approximation algorithms}\hfill
+\hyperref[ch:hard]{APX-completeness}\hfill\hyperref[sec:record]{Verification}}

@@ -1,0 +1,31 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1.35cm,font=\small,>=Stealth]
+\coordinate (X) at (0,0);
+\coordinate (Y) at (4,0);
+\coordinate (Z) at (2,{2*sqrt(3)});
+\coordinate (W) at (2.5,{1.5*sqrt(3)});
+\draw[ink,line width=1.15pt] (X)--(Y);
+\draw[very thick,sea] (X)--(Z) node[midway,above,sloped] {$q-r'$};
+\draw[very thick,sand] (Y)--(W) node[midway,above,sloped] {$p-r'$};
+\draw[thick,sand,dashed] (W)--(Z);
+\draw[->,gray,thick,densely dotted] (W)--(1,.04);
+\foreach \i in {0,...,4}{\fill[ink] (\i,0) circle (2pt);}
+\foreach \i in {1,2,3}{\fill[sea] ({.5*\i},{sqrt(3)*.5*\i}) circle (2pt);}
+\foreach \i in {1,2}{\fill[sand] ({4-.5*\i},{sqrt(3)*.5*\i}) circle (2pt);}
+\filldraw[draw=sand,fill=white,thick] (W) circle (2.8pt);
+\filldraw[draw=sea,fill=white,thick] (Z) circle (2.8pt);
+\node[left=3pt] at (X) {start $x$};
+\node[right=3pt] at (Y) {finish $y$};
+\node[above=4pt] at (Z) {$x+4(q-r')=y+4(p-r')$};
+\node[right=4pt] at (W) {$w$};
+\node[below=4pt] at (1,0) {$y-3(q-p)$};
+\draw[->,ink] (2.3,-.19)--(3.4,-.19) node[midway,below] {$q-p$};
+\end{tikzpicture}
+\caption{A short kept interval, with $i=4$. If both trails kept
+their respective crowns, the top site would have two different
+opposite sets. Here the right trail first loses its crown at $w$,
+where $t=2$. Subtracting $3(q-r')$ recovers a point of the original
+interval (dotted arrow).}
+\label{fc:fig:trails}
+\end{figure}
