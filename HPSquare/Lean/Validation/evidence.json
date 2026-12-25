@@ -1,0 +1,225 @@
+{
+  "exports": {
+    "challenge": "ea086041646826d9937c46ec74fb9a02d21aaf63dba8d956d01df390d4020c56",
+    "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+  },
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "packages": {
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "cubic_hp": "5140fbdf392b762d4fcb748cb49126cfa2de904e",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "np-complete": "72a959ca6179763ede06f869588fc400b659fc32",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+  },
+  "runs": {
+    "backbone": {
+      "challenge": "2028722851136f7e14a1cc874493caa0f277f0915dbd679bb699963a83442648",
+      "exit": 1,
+      "log": "f3b7c26e9114ba30b860223bcfe4b0c6cfaacbadce83afc64aff5bd9ebd1af8e",
+      "output": [
+        "WARNING: Sandbox disabled, this run is not trustworthy.",
+        "error: Const does not match between challenge and target 'SquareChallenge.contacts'"
+      ],
+      "seconds": 12.99,
+      "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+    },
+    "judge": {
+      "challenge": "ea086041646826d9937c46ec74fb9a02d21aaf63dba8d956d01df390d4020c56",
+      "exit": 0,
+      "log": "f370fe2e72d099649f95512e5bf3c37de78bea14f1cfce0e432cfc10a8a44e7d",
+      "output": [
+        "WARNING: Sandbox disabled, this run is not trustworthy.",
+        "Running con-ron kernel on solution",
+        "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "con-ron: parse done: 32437 fold records \u2014 32429 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.246s (parse 1.246s)",
+        "con-ron: install 0/32437 basis t=1.246s",
+        "con-ron: install 10000/32437 thm List.coe_toFinset t=4.889s",
+        "con-ron: install 20000/32437 thm SquareHP.Bridge.distinct t=6.662s",
+        "con-ron: install 30000/32437 thm _private.SquareHP.TimedPieces.0.SquareHP.Draw.Run.timed._proof_1_5 t=8.758s",
+        "con-ron: install done: 32437/32437 declarations installed, 31638 checks pending t=13.393s (install 12.147s)",
+        "con-ron: check 10000/31638 theorem Nat.min_eq_zero_iff t=18.976s",
+        "con-ron: check 20000/31638 theorem _private.SquareHP.MatchingLabels.0.SquareHP.Rails.Instance.numeric._proof_1_1 t=29.189s",
+        "con-ron: check 30000/31638 definition CubicHP.Machine.Stack.Scan.read t=83.802s",
+        "con-ron: check done: 31638/31638 t=88.068s (check 74.675s)",
+        "con-ron: done: parse 1.246s, install 12.147s, check 74.675s, 2 workers t=88.068s",
+        "con-ron: accepted 32407 declarations (--verified)",
+        "con-ron kernel accepts the solution",
+        "Running Lean default kernel on solution",
+        "Lean default kernel accepts the solution",
+        "Your solution is okay!"
+      ],
+      "seconds": 193.62,
+      "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+    },
+    "leche": {
+      "exit": 0,
+      "log": "3930c4ec1b34e67687a8406c24133091c739c8714dbf4a51f50801685d4f9231",
+      "output": [
+        "con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)",
+        "con-leche: parse done: 32437 fold records \u2014 32429 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.7s (parse 1.7s)",
+        "con-leche: install 0/32437 basis block ConLeche.BasisKind.eqK t=1.7s",
+        "con-leche: install 5000/32437 def SquareHP.Binary.instanceOf t=4.0s",
+        "con-leche: install 10000/32437 theorem List.coe_toFinset t=4.5s",
+        "con-leche: install 15000/32437 def ZMod.val t=4.8s",
+        "con-leche: install 20000/32437 theorem SquareHP.Bridge.distinct t=5.3s",
+        "con-leche: install 25000/32437 theorem SquareHP.Flux.Clear.at_left t=5.7s",
+        "con-leche: install 30000/32437 theorem _private.SquareHP.TimedPieces.0.SquareHP.Draw.Run.timed._proof_1_5 t=6.0s",
+        "con-leche: install done: 32437/32437 declarations installed, 31638 checks pending t=9.1s (install 7.3s)",
+        "con-leche: check 5000/31638 theorem Finset.instMax._proof_1 t=12.6s",
+        "con-leche: check 10000/31638 theorem _private.Init.Data.Nat.Lemmas.0.Nat.min_eq_zero_iff._proof_1_1 t=24.2s",
+        "con-leche: check 15000/31638 theorem invOf_nonneg t=34.0s",
+        "con-leche: check 20000/31638 theorem _private.SquareHP.MatchingLabels.0.SquareHP.Rails.Instance.numeric._proof_1_1 t=48.2s",
+        "con-leche: check 25000/31638 theorem SquareHP.Rails.Window.short t=79.3s",
+        "con-leche: check 30000/31638 definition CubicHP.Machine.Stack.Scan.step t=166.7s",
+        "con-leche: check done: 31638/31638 t=171.3s (check 162.2s)",
+        "con-leche: done: parse 1.7s, install 7.3s, check 162.2s, 1 worker t=171.3s",
+        "con-leche: accepted 32407 declarations (--verified)"
+      ],
+      "sampled_peak_rss_kib": 1768016,
+      "seconds": 172.44,
+      "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+    },
+    "placeholder": {
+      "challenge": "ea086041646826d9937c46ec74fb9a02d21aaf63dba8d956d01df390d4020c56",
+      "exit": 1,
+      "log": "f92af1651064174af2ddd537c7df77820b1bec2985886c34bb8b5a4838878700",
+      "output": [
+        "WARNING: Sandbox disabled, this run is not trustworthy.",
+        "error: Illegal axiom detected: 'sorryAx'"
+      ],
+      "seconds": 1.48,
+      "solution": "ea086041646826d9937c46ec74fb9a02d21aaf63dba8d956d01df390d4020c56"
+    },
+    "ratio": {
+      "challenge": "1085acf54c351caa58869ee1cebdca86320aa5c5c149d94d2dd9a52ff222eb9a",
+      "exit": 1,
+      "log": "741fd8d585eb3041852eab93e3632acbbbe8254b3b55cf41c335e1c371b55c79",
+      "output": [
+        "WARNING: Sandbox disabled, this run is not trustworthy.",
+        "error: Const does not match between challenge and target 'SquareChallenge.approximates'"
+      ],
+      "seconds": 12.64,
+      "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+    },
+    "source": {
+      "challenge": "fbad55e6b2a161aeb32dc547be96bd9e35c04de0bac4d0afe230c60fefa41f4f",
+      "exit": 1,
+      "log": "0914b5d0712a8c4adc47e9f2ab0f09c3f0aaab19f5d5669e0cc116bb5e8452cd",
+      "output": [
+        "WARNING: Sandbox disabled, this run is not trustworthy.",
+        "error: Const does not match between challenge and target 'SquareChallenge.Problem.APX'"
+      ],
+      "seconds": 12.28,
+      "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+    },
+    "timing": {
+      "challenge": "e5f8faa988cb0d19ac9e46e44ddbf4e91cbe2711c32e91f69bbf071457f27a3a",
+      "exit": 1,
+      "log": "12eafe79cc29133f0c9270edfc28055212e3af3fa61c7bf06ae1334af5c8763b",
+      "output": [
+        "WARNING: Sandbox disabled, this run is not trustworthy.",
+        "error: Const does not match between challenge and target 'SquareChallenge.Problem.reduces'"
+      ],
+      "seconds": 11.41,
+      "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+    },
+    "weaker": {
+      "challenge": "f0e128a03a405fa82b7f76cd24e15ecf0d981849ad5db46f85bffddc27404603",
+      "exit": 1,
+      "log": "ed0210184f40b16ae13fb96ae740dd30a0f77d48b116cea91d3bbc2ddf3633ce",
+      "output": [
+        "WARNING: Sandbox disabled, this run is not trustworthy.",
+        "error: Challenge and solution theorem statement do not match: 'SquareChallenge.squareHP'"
+      ],
+      "seconds": 12.73,
+      "solution": "1485218e44493016e5a55e5cab30c4d0a14a6bc21bdd3ce1a5244b01cff980cb"
+    }
+  },
+  "sources": {
+    "Scope.lean": "8768c0923bbddf9b05f5a77ab7344cc456449147ac13e95d14862b72ae00074f",
+    "Validation/Challenge.lean.in": "4cbba0db26844e7f4c1167fb9ffb0e5666dc94403438f4b18493112bbc44f779",
+    "Validation/Review.lean": "82e44951ee6b0d21d8e85d0cdabde30a33093a0fe23c515a922a91e99f265ffe",
+    "Validation/Solution.lean": "a58a598ce737c36c75b02857d5e9639670a3735c37947a7af3f1ec5a29d6ab0d",
+    "Validation/Spec.lean": "7cfb235859bb150b70a34c683654294184a8b8a4de0a0d24c9bc30b6792f5a08",
+    "Validation/comparator.json": "777756c03a6bad5160abe1ee89ab0971c7c156dfac03f6c80ea53ec210289252",
+    "Validation/compare.sb": "b522ee7767ed4d1587d6ed4d7c030e53d8bdd0450072cee872cba61a1b8a9d52",
+    "lake-manifest.json": "98458c5402e19ac082d3adbab32cc1d63c263999846886ae05f61e946243986e",
+    "lakefile.toml": "70b50c6d1d869356abd99203dfe6e30b5090ac4d2773be0493cdd6f6c9d0aabe",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "square_library": "72db51e9e5a66c6ed8d7c7bce7a2bcc698ec63e702f3bf1de7c62a1d904b56f6"
+  },
+  "streams": {
+    "challenge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "bytes": 19838050,
+      "metadata": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      },
+      "witnessed_theorems": [
+        "SquareChallenge.squareHP"
+      ]
+    },
+    "solution": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bytes": 396481591,
+      "metadata": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      },
+      "witnessed_theorems": [
+        "Scope.explicit",
+        "SquareChallenge.squareHP",
+        "SquareHP.Binary.IO.list_programs",
+        "SquareHP.square_hp_apx_hard",
+        "SquareHP.square_hp_reduction"
+      ]
+    }
+  },
+  "tool_sha256": {
+    "bin/con-leche": "58dec62973c706787b42834f720f00b969f9862948bfc2b7ae6582e5fcb36c63",
+    "bin/con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+    "bin/lake": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+    "bin/lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "bin/leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "bin/leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "lib/lean/libInit_shared.dylib": "4300bc6366c84125bc023412c01bdb5137068e1a1d12a2da372cfae95318facf",
+    "lib/lean/libLake_shared.dylib": "6257a9156bf38ac0135f8c27c28d355a007f37c81bd528d1419bb038af01c70b",
+    "lib/lean/libleanshared.dylib": "9fa4e429820684b59ff37740ca77744a2cd6de70e6e963ef0904760c6921aed5",
+    "lib/lean/libleanshared_1.dylib": "c84c9c6541060c298fed21d11707013c6e7553016982aac9ce1ccc10bee95279",
+    "lib/lean/libleanshared_2.dylib": "d0e4babfb805f778d7ef8dae13fa1bb90d2024cd41aa9a377155741b932b6c1f"
+  }
+}

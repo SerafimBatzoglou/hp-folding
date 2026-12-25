@@ -1,0 +1,1535 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.06in,top=1.02in,bottom=1.04in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newpxtext,newpxmath}
+\usepackage[scaled=.94]{inconsolata}
+\usepackage[final]{microtype}
+\usepackage{graphicx,xcolor,booktabs,tabularx,enumitem,caption,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{142F41}
+\definecolor{sea}{HTML}{00686C}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A two-thirds approximation for HP folding on the triangular lattice},
+pdfsubject={Combinatorial optimization and verified algorithms},pdfauthor={}}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}HP folding on the triangular lattice}
+\fancyhead[R]{\small\color{ink}\iffloatpage{Folds returned by the algorithm}{\nouppercase{\leftmark}}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{2.2ex plus .7ex minus .4ex}{.85ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .6ex minus .4ex}{.55ex}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period,skip=6pt}
+\setlist{leftmargin=*,itemsep=2pt,parsep=0pt,topsep=4pt}
+\setlength{\parindent}{1.18em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{computation}[theorem]{Finite check}
+\newtheorem{example}[theorem]{Example}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{example}{Example}{Examples}
+\crefname{computation}{Finite check}{Finite checks}
+\Crefname{computation}{Finite check}{Finite checks}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\HH}{\mathsf{H}}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\z}{\mathsf{0}}
+\newcommand{\sflag}{\mathsf{S}}
+\newcommand{\ellf}{\mathsf{L}}
+\newcommand{\word}[1]{\mathsf{#1}}
+\newcommand{\alphab}{\{\z,\sflag,\ellf\}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\emp}{\varepsilon}
+\newcommand{\rev}[1]{#1^{\mathrm{rev}}}
+\newcommand{\start}{i_\ast}
+\newcommand{\go}[2]{\xrightarrow{#1,#2}}
+\newcommand{\st}[1]{\texttt{#1}}
+\newcommand{\XX}{\mathcal{X}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\Uconf}{U_{\mathrm{tr}}}
+\newcommand{\Ucomp}{U_{\mathrm{co}}}
+\newcommand{\cprice}{\delta}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\nm}[1]{\textnormal{\textsc{#1}}}
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\dataref}{\href{https://github.com/SerafimBatzoglou/ai-math-papers/tree/6376bc051600267ed85fbf545baa9ecf1cd4c875/HP2DTri}{\texttt{HP2DTri} at revision \texttt{6376bc05}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A two-thirds approximation for HP folding\\[4pt]
+on the triangular lattice\par}
+\end{center}
+\vspace{.3em}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+In the hydrophobic--polar model, a fold is a self-avoiding walk and its
+score counts adjacent hydrophobic pairs that are not consecutive along the
+chain. We give a deterministic polynomial-time algorithm for the planar
+triangular lattice. On every finite input its score $S$ satisfies
+$3S\ge 2\OPT$ and $7S\ge 5\OPT-39$ simultaneously.
+The algorithm follows the most recently placed hydrophobic residue with a
+window of bounded size. It reserves rays for arbitrarily long polar runs,
+so the choices of hydrophobic positions depend on just three kinds of gap.
+We compare the resulting weighted graph with a geometric upper bound by
+induction on suffixes. A second, finite induction resolves the small
+instances for which the additive constant matters. The proof is
+computer-assisted. Both guarantees and polynomial running time have been
+formalized in Lean, and Nanoda has independently checked the exported proof.
+\end{quotation}
+
+\section{Introduction}\label{sec:intro}
+
+How much of the optimal score can we recover from a bounded amount of
+geometric information? The difficulty is illustrated by a run of polar
+residues between two hydrophobic ones. Bringing the two hydrophobic
+sites together can earn a contact immediately. But the intervening run
+must go somewhere, and routing it through a region needed later may
+cost several contacts or even prevent completion of the walk.
+
+We study the linear-chain HP model, motivated by Dill's treatment of
+hydrophobic interactions \cite{Dill}. The input $x=x_1\cdots x_n$ is a word
+over $\{\HH,\PP\}$. A fold assigns distinct sites of the triangular lattice
+to its letters, with successive sites adjacent. Both ends are free.
+A \emph{contact} is a pair $i<j$ with $j-i>1$, $x_i=x_j=\HH$, and the
+two sites adjacent. Write $\OPT(x)$ for the maximum number of contacts.
+The empty word is allowed. A straight walk is always available, and
+scores are bounded nonnegative integers, so the maximum exists.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic polynomial-time algorithm that, on every finite
+HP word $x$, outputs a fold of score $S$ satisfying
+\begin{equation}\label{eq:main}
+             3S\ \ge\ 2\OPT(x)
+       \qquad\text{and}\qquad
+             7S\ \ge\ 5\OPT(x)-39 .
+\end{equation}
+\end{theorem}
+
+The first bound has no additive loss. The second gives a ratio tending
+to at least $5/7$ as the optimum grows, and improves the real-valued
+lower bound once $\OPT(x)>117$. The distinction between length and
+optimum is essential. Appending a long polar tail can increase the
+length without creating a single new hydrophobic pair.
+
+\lead{Prior work}
+Hart and Istrail \cite{HI} introduced performance guarantees for HP
+folding on the square and cubic lattices. On those lattices the parity
+of the chain index restricts which pairs can meet. The triangular lattice
+has no such obstruction. Agarwala et al.\ \cite[Corollary~2.4]{Agarwala}
+obtained $6/11$ by improved arrow folding for large numbers of
+hydrophobic residues.
+We use their idea of counting unavailable contacts near letter
+changes, keeping the contributions at both ends. Islam and Rahman
+\cite{IR} studied an expected approximation ratio under probabilistic
+assumptions. Our inequalities hold separately for each input.
+
+A local construction therefore has to cope with words chosen
+adversarially. In particular, reducing each long polar run to two
+letters is useful only if one can later restore \emph{all} the runs
+simultaneously. The geometry of this extension will be our starting
+point for the algorithm.
+
+\lead{The strategy}
+We keep two different kinds of information about the past. For safety we may
+declare more sites occupied than the walk has used. For scoring we may
+remember fewer hydrophobic sites than it has placed. Both errors are
+harmless in these directions. This asymmetry makes it possible to forget
+almost all the geometry. The remaining state follows the last hydrophobic
+site, which can move between rows. A path in the resulting graph specifies
+a walk and a lower bound on its score.
+
+The graph solves a construction problem. The proof must also solve a
+comparison problem over \emph{all} strings. We bound the optimum by an
+expression whose increment on prepending a gap depends on a single bit
+of the suffix. We then propagate vectors of lower bounds on the excess
+of graph credit over this expression. A finite collection of vectors
+closed under the three prepending operations proves the second inequality
+in \eqref{eq:main}. It also proves the first for 73 or more hydrophobic
+residues.
+
+For the remaining lengths we need to recover losses of just a few
+contacts. A common lower bound can be too weak for a family even though
+each word in it has a good fold. We retain the construction history of
+each family, expose a prefix when necessary, and use exact prefix
+credits to test whole subfamilies. Only $41\,754$ individual comparisons
+remain. A geometric bound that counts the space required by polar sites,
+reversal of the chain, and a small collection of additional walks finish
+the proof.
+
+\lead{Reading the proof}
+\Cref{sec:upper} derives the comparison quantity.
+\Cref{sec:route,sec:graph} construct the folds and specify the algorithm.
+\Cref{sec:rate} proves the all-length estimate.
+\Cref{sec:components,sec:short} remove the additive loss.
+We state the finite computations separately, give generation and
+checking procedures in \cref{sec:reproduce}, and explain the scope of
+the formal verification in \cref{sec:lean}.
+
+\section{A bound that can be read one gap at a time}\label{sec:upper}
+
+In integer coordinates the six unit directions, in cyclic order, are
+\[
+ (D_0,\ldots,D_5)=
+ \big((1,0),(1,1),(0,1),(-1,0),(-1,-1),(0,-1)\big).
+\]
+Thus $p\sim q$ means that $q-p$ belongs to this list. For an equilateral
+drawing, send $(x,y)$ to $(x-y/2,\sqrt{3}\,y/2)$.
+An elementary triangle has three mutually adjacent sites.
+
+A word with $h<2$ letters $\HH$ has optimum zero and is folded straight.
+For $h\ge2$ put $N=h-1$ and uniquely write
+\[
+ x=\PP^{\lambda}\HH\PP^{n_1}\HH\cdots\PP^{n_N}\HH\PP^{\rho}.
+\]
+Its \emph{gap word} $w$ has $N$ flags in $\alphab$, denoting respectively
+$n_i=0$, $n_i=1$, and $n_i\ge2$. We keep the actual integers for
+constructing the output. For instance, the word
+$\word{PHH\,PH\,PPPH\,HP}$, with spaces for readability, has gap
+word $\word{0SL0}$ and tails of length one.
+Use the following statistics of $w$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$Z,\ R$ & number of zeros, number of maximal nonempty runs of zeros\\
+$g,\ L$ & number of positive gaps $N-Z$, number of long gaps\\
+$a,\ b$ & indicators that the first and last gaps, respectively, are positive\\
+$B$ & $4N-R-L$\\
+\bottomrule
+\end{tabular}
+\end{center}
+When $N=1$ both end indicators refer to the same gap. If the set of
+$\HH$ sites induces $E$ edges, the score is $E-Z$, since exactly $Z$
+of those edges are chain edges. Removing the two polar tails from
+any fold leaves the score unchanged. We can therefore use the trimmed
+chain for upper bounds. We must still construct both tails in the output.
+
+\begin{lemma}[Triangle count]\label[lemma]{lem:conflict}
+Every fold of score $T$ satisfies
+\begin{equation}\label{eq:bound}
+                      2T\le B+7-a-b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the $h$ hydrophobic sites of the trimmed chain, remove from the
+$6h$ neighbor incidences the two chain incidences per interior $\HH$
+and the one per end. Of the remaining $4h+2$ incidences, exactly $2T$
+lead to another $\HH$. Call each of the others a conflict. Its other
+endpoint may be polar or vacant.
+
+Consider a chain edge across which the letter changes. In each of its
+two incident elementary triangles there is a unique other edge between
+an $\HH$ site and a non-$\HH$ site. Mark that edge. This gives $4g$
+marks, since the trimmed chain has $2g$ changes. A mark on a chain edge
+requires two successive changes meeting at the middle of $\word{HPH}$
+or $\word{PHP}$. Each such center accounts for at most two marks,
+one in each order. Every other mark gives a conflict, and one conflict
+receives at most two marks, one from each incident triangle.
+
+There are $g-L$ centers of type $\word{HPH}$. Of the $g+1$ hydrophobic
+runs, exactly $R$ have length at least two. Exactly $a+b$ are singleton
+runs at the ends. Thus the total number of alternating centers is
+$c=(g-L)+(g+1-R-a-b)$. At least $(4g-2c)/2$ conflicts remain. It follows that
+\[
+      2T\le 4h+2-2g+c=4N-R-L+7-a-b .\qedhere
+\]
+\end{proof}
+
+For example, a long gap gets a discount of one because it contributes
+no $\word{HPH}$ center. Consecutive zero gaps share one discount for
+the entire run. What makes $B$ useful is that we can account for a
+run at its rightmost zero. Put $B(\emp)=b(\emp)=0$ for the empty word
+and define
+\[
+ p(t)=
+ \begin{cases}
+ 1 & t=\emp\text{ or }t\text{ begins with a positive flag},\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+For a flag $k$ and suffix $t$ we obtain the exact increment
+\begin{equation}\label{eq:cost}
+ B(kt)-B(t)=c(k,p(t)),\qquad
+ c(k,p)=4-\ind{k=\ellf}-p\ind{k=\z}.
+\end{equation}
+Here brackets denote indicators. Also $R+L\le Z+L\le N$, so $B\ge3N$.
+These two properties will allow us to pay for the whole word using
+only local inequalities.
+
+
+\section{One geometric plan for many strings}\label{sec:route}
+
+To obtain a lower bound it is enough to construct one
+\emph{plan} for each gap word. Replace every long gap by exactly two
+polar sites, remove the tails, and draw this representative chain. A
+plan specifies this walk together with enough space to expand every
+long gap and attach both tails. The hydrophobic sites will never move
+during expansion. In particular the score of the plan is the same
+for every choice of lengths consistent with its flags.
+
+\subsection{Reserving space for a long gap}
+
+Let $A,B'$ be the two adjacent polar sites of a representative long
+gap, in chain order. For a chosen direction $d=D_i$, let
+$Q^+=\{Q+jd:j\ge0\}$. The reservation consists of $A^+\cup(B')^+$
+and, in the parallel case below, a third ray.
+
+\begin{lemma}[Gap expansion]\label[lemma]{lem:expand}
+For each $m\ge2$ the reservation contains a simple path of exactly
+$m$ sites from $A$ to $B'$, endpoints included.
+\end{lemma}
+\begin{proof}
+Suppose first that the two lines parallel to $d$ are distinct.
+For $m=2s$, use the first $s$ sites of $A^+$ in increasing order
+of the ray parameter followed by the first $s$ sites of $(B')^+$ in
+decreasing order. The middle edge is a translate of the base edge.
+For $m=2s+1$, use one more site on the first ray if $A+d\sim B'$,
+and on the second otherwise. Exactly one of
+\[
+                    A+d\sim B',\qquad A\sim B'+d
+\]
+holds. Indeed, the step $B'-A$ makes an angle of either $60^\circ$ or
+$120^\circ$ with $d$. Respectively its difference from $d$ or its sum
+with $d$ is a unit step. The rays are disjoint, so the path is simple.
+
+If the base edge is parallel to $d$, order its ends as $U,V$ with
+$V=U+d$. Set $C=V+D_{i-2}$, taking indices modulo six. Then $C$ is
+adjacent to $V$ and to $U$ since $D_i+D_{i-2}=D_{i-1}$. Reserve $C^+$
+as well. For two sites use $U,V$. For $m\ge3$ start at $U$ and use
+the first construction for $m-1$ sites from $C$ to $V$. Neither ray
+in this construction contains $U$. Reverse the path if $A=V$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.91\linewidth]{figures/routes.pdf}
+\caption{A long gap uses the solid path. The arrows indicate the common
+ray direction. In the parallel case the dashed edge joins the original
+base sites. Starting with $U,C$ permits a return along the ray from $V$.}
+\label{fig:rays}
+\end{figure}
+
+\subsection{Checking a whole plan}\label{sec:plan}
+Assign a singleton reservation to each $\HH$ and to each polar site in
+a one-site gap. Assign the reservation of \cref{lem:expand} to each long
+gap. At each end choose a ray from the endpoint $\HH$, excluding its
+base site. Require the reservations of these different objects to be
+pairwise disjoint. Rays \emph{within} one long gap can overlap.
+
+\begin{lemma}\label[lemma]{lem:plan}
+A unit-step representative walk satisfying these tests gives a valid
+fold for arbitrary compatible gap lengths and tails, with the same score.
+The tests are finite.
+\end{lemma}
+\begin{proof}
+Use \cref{lem:expand} separately in each long gap. Its two endpoints
+are unchanged, so both chain edges to the flanking $\HH$ sites remain
+valid. Use the required number of sites of each tail ray, traversing
+the first tail inward. Disjointness proves self-avoidance. Both the
+hydrophobic adjacency graph and the number $Z$ are unchanged.
+
+For finiteness, start the representative walk at the origin and let $M$
+be its number of sites plus one. All singleton sites and ray bases have
+both coordinates bounded in absolute value by $M$, including the extra
+corners and the first sites of the tail rays. A ray reaching a singleton
+does so by parameter $2M$. For two nonparallel directions the determinant
+is $\pm1$. Solving the two linear equations for a meeting point gives
+parameters of absolute value at most $4M$, since each coordinate of the
+difference of the bases is bounded by $2M$. If parallel rays intersect,
+one contains the other's base, at parameter at most $2M$. Thus testing
+parameters $0$ through $4M$ inclusive suffices.
+\end{proof}
+
+This construction handles the quantifiers on polar lengths. Even when
+the proof below singles out one word of flags, that word can represent
+infinitely many different input strings.
+
+\section{A graph of realizable folds}\label{sec:graph}
+
+We now impose a particular discipline on the reservations. The walk
+advances across columns, but it may double back within a narrow window.
+All long-gap rays point in direction $D_2$ or $D_5$, so they stay in
+one column each. We call them vertical in the integer coordinates.
+The first tail extends to the left in direction $D_3$ and the last
+to the right in direction $D_0$.
+
+\subsection{The state}
+
+Use coordinates relative to the current $\HH$ site $O=(0,0)$. The
+\emph{frontier} is the rightmost column of any site used or reserved
+so far, including the first tail but excluding the future last tail.
+Call its relative coordinate $r$ and require $0\le r\le2$.
+The state consists of $r$ and two masks.
+\begin{enumerate}
+\item The \emph{occupancy mask} stores 15 bits, in columns $r-2,r-1,r$
+and row labels $\lambda_0(y)=\max(-2,\min(2,y))$. A set bit blocks
+every site with that column and label. Thus a bit at label $2$ blocks
+the whole half-line $y\ge2$. All columns to the left of $r-2$ are
+blocked, and all columns to the right of $r$ are free.
+\item The \emph{hydrophobic mask} $K$ stores exact sites in columns
+$r-3,\ldots,r$ and rows $-2,\ldots,2$. Here a bit in row $2$ means
+just one site. The extra column can earn contacts across the left
+boundary of the occupancy mask.
+\end{enumerate}
+The invariant is that every used or reserved site is blocked, and
+every member of $K$ is a real $\HH$ site, with $O\in K$.
+Initially $r=0$, $K=\{O\}$, and the occupancy bits are
+$(-2,0),(-1,0),(0,0)$. These bits and the blocked half-plane protect
+the entire first tail ray, independently of the length of that tail.
+
+For example, a bit at $(-1,2)$ in the occupancy mask might stand for
+a single polar site at height two or for an entire ray starting at that
+height. Future moves must avoid both possibilities. The same bit in
+$K$ would certify a hydrophobic site at height two, so a future move
+could count a contact with that specific site.
+
+\subsection{Transitions and credits}\label{sec:moves}
+
+For a flag $\z,\sflag,\ellf$, enumerate all sequences of one, two,
+or three unit steps, respectively, from $O$ to a proposed next $\HH$
+site $q$. For $\sflag$ reserve the intermediate site. For $\ellf$ use
+the two intermediate sites as the bases of \cref{lem:expand}, trying
+both vertical directions. Let $P'$ denote the new polar reservation,
+empty for $\z$. Keep the move precisely when the following tests pass.
+\begin{enumerate}
+\item $q\ne O$, $|q_y|\le1$, and $q\notin P'$.
+\item No site of $P'\cup\{q\}$ is blocked.
+\item If $f$ is the maximum of $r$ and the column coordinates in
+$P'\cup\{q\}$, then $q_x\ge f-2$.
+\end{enumerate}
+These tests only use the state. The polar bases are at most two steps
+from $O$. The extra corner for vertical rays is horizontally adjacent
+to a base, on the right for $D_2$ and on the left for $D_5$.
+One can mark the labels of each ray by following it until it leaves
+$[-2,2]$ in the row coordinate. The horizontal test uses just the
+columns of $q$ and the bases, including any extra corner.
+
+Set $r'=f-q_x$. First mark the labels of $P'\cup\{q\}$ in the
+\emph{old} coordinates, allowing temporary columns to the right.
+Adjoin the entire sets represented by these labels to the old
+blocked set. Translate this union by $-q$ and block the entire
+half-plane to the left of $r'-2$. In each of the three retained
+columns mark every label met by the translated union. Also
+mark all labels between the lowest and highest marked labels of that
+column, leaving an empty column empty.
+
+For example, when $q_y=1$
+the old upper half-line becomes $y\ge1$, so \emph{both} labels 1 and
+2 have to be marked. The new hydrophobic mask is
+\begin{equation}\label{eq:update}
+ K'=\big((K\cup\{q\})-q\big)\cap
+ \big([r'-3,r']\times[-2,2]\big).
+\end{equation}
+For this mask there is no rounding or filling. Give the move credit
+\begin{equation}\label{eq:credit}
+          v=|\{z\in K:z\sim q\}|-\ind{k=\z}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/window.pdf}
+\caption{The masks in integer coordinates. Start at $(0,0)$, put the
+first two polar sites at $(0,1),(1,1)$ with upward rays, and place
+$\HH_2$ at $(1,0)$. Then take a zero gap to $(2,1)$. Pale cells are
+blocked and the gray column belongs to the blocked half-plane. Dots
+are free. Numbered sites are exact hydrophobic positions. The axes
+recenter on each new $\HH$. The second move earns zero because its
+only remembered neighbor is its chain predecessor.}
+\label{fig:window}
+\end{figure}
+
+Finally, declare a state terminal if $(1,0)$ and $(2,0)$ are free.
+
+\begin{lemma}[Geometric realization]\label[lemma]{lem:realize}
+Each path from the initial state to a terminal state reading $w$
+gives a plan for $w$. Its score is at least the sum of the credits.
+\end{lemma}
+\begin{proof}
+The invariant holds initially. By the second move test the new
+reservations avoid every earlier one, and the first test separates
+the new $\HH$ from its own polar sites. The third test and the
+definition of $f$ give $0\le r'\le2$. The absolute frontier never
+retreats, so every column previously blocked by the left cutoff
+remains blocked. Translation followed by rounding and filling can
+only enlarge the set that must be blocked. No actual site or
+reservation can be to the right of the new frontier. Equation
+\eqref{eq:update} only discards old information and adds the new
+$\HH$ at the origin. This proves the invariant by induction.
+
+For a zero gap the old origin is a remembered neighbor of $q$, so
+the subtraction in \eqref{eq:credit} is possible and removes precisely
+the covalent edge. All other credited pairs are contacts, counted
+only upon placing their later endpoint. An unremembered $\HH$ can
+only increase the true score relative to the credit. At a terminal
+state the first two positions of the last tail are free, and all
+subsequent ones lie beyond the frontier. Apply \cref{lem:plan}.
+\end{proof}
+
+\subsection{Compression without losing the ability to continue}
+
+Explore all states reachable from the initial state. Separate terminal
+from nonterminal states. For each state, flag $k$ and class $j$,
+record the largest credit of a $k$-move into $j$ or $-\infty$ if none
+exists. Call this value an \emph{offer}.
+
+Split each class by its full list of offers. Recompute offers and
+repeat until no class splits. This terminates since each strict
+refinement increases the number of classes in a finite graph.
+
+Write $i\go{k}{v}j$ for a finite offer in the stable partition and
+$\start$ for the initial class. Store one witnessing move for every
+offer \emph{at each physical state} in its source class.
+This last requirement matters. For example, two moves into the same class
+may end in different physical states. It must be possible to continue
+from either of them. Otherwise the optimal continuation computed
+backwards could be unavailable during reconstruction.
+
+\begin{lemma}\label[lemma]{lem:lift}
+From any physical state in a class $i$, every path starting at $i$
+can be lifted with exactly the specified credits. A terminal class
+path lifts to a terminal physical path.
+\end{lemma}
+\begin{proof}
+Use a witnessing move at the current physical state, obtaining a
+member of the specified target class. Iterate. Terminal status was
+constant on every class of the initial partition and remains so.
+\end{proof}
+
+\begin{computation}[Graph]\label[computation]{chk:graph}
+There are $207\,909$ reachable states and $4\,779\,769$ physical edges.
+The stable graph has $7\,227$ classes and $247\,036$ finite offers.
+The terminal status and list of offers agree for all members of each
+class.
+\end{computation}
+For the proof it suffices to have verified witnesses for a graph with
+enough good paths. We will never need an assertion that every possible
+fold is expressible in the graph.
+
+\subsection{Choosing a path and returning a fold}\label{sec:solver}
+
+Let $G_i(w)$ be the maximum credit of a path from class $i$ to a terminal
+class reading $w$. Use $-\infty$ for an empty maximum, with addition of
+a finite number leaving $-\infty$ unchanged. The recursion is
+\begin{equation}\label{eq:bellman}
+ G_i(\emp)=\begin{cases}0&i\text{ terminal},\\-\infty&\text{otherwise},\end{cases}
+ \qquad
+ G_i(kt)=\max_{i\go{k}{v}j}\{v+G_j(t)\}.
+\end{equation}
+This is the usual path calculation for a weighted automaton over the
+max-plus semiring \cite{Mohri}. It follows directly by separating the
+first edge. A backward scan computes the values. A forward scan
+follows maximizing choices and lifts them by \cref{lem:lift}.
+\Cref{sec:rate} will show that $G_{\start}(w)$ is always finite.
+
+Maximizing the credit and maximizing the score are different tasks.
+The graph may forget an adjacency that will be visible in the final
+coordinates. Also, the window constrains how the chain can turn.
+We exploit two more opportunities to find a good fold.
+First, run the same calculation on $\rev w$, reversing the gap lengths
+and exchanging the tails. Reversing the resulting walk gives a fold
+of the original word of identical score, since adjacency and
+nonconsecutiveness are invariant under reversal.
+Second, consult a fixed catalogue of plans for some words of at most
+25 gaps. These plans may use all six ray directions. They obey
+\cref{lem:plan} without the window restrictions.
+
+\begin{computation}[Additional plans]\label[computation]{chk:catalogue}
+The catalogue contains 519 representative walks. Each passes the
+tests in \cref{sec:plan}. With reversals there are $1\,008$ distinct
+flag words of lengths 7 through 25. The score attached to each is
+its number of induced hydrophobic edges minus $Z$.
+\end{computation}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.93\linewidth]{figures/comparison.pdf}
+\caption{Two folds for $\word{LLLLLSS}$ with two polar sites in each
+long gap and no tails. The solid line follows the chain. Numbered
+disks are hydrophobic, open circles polar, and dashed edges contacts.
+The additional plan earns two more contacts. Each drawing extends to
+all compatible gap and tail lengths.}
+\label{fig:example}
+\end{figure}
+
+\lead{Output rule}
+For $h\ge2$ construct the forward graph fold, the reversed graph fold,
+and the catalogue fold if present. Return a candidate of largest
+actual score, resolving ties in that order. One can fix arbitrary
+orders on states and moves for the graph ties. If $C(w)$ is the
+catalogue score or $-\infty$ when absent, the output satisfies
+\begin{equation}\label{eq:dom}
+ S\ge \max\big\{G_{\start}(w), G_{\start}(\rev w), C(w)\big\}.
+\end{equation}
+The proof uses only \eqref{eq:dom} from the output rule. \Cref{fig:solverfolds} shows three examples.
+
+\pagebreak[3]
+\begin{figure}[p]
+\centering
+\includegraphics[width=.99\linewidth]{figures/folds.pdf}
+\caption{Three solver outputs. In A all twelve $\word{HPH}$ triples
+form triangles, and eight more contacts join letters farther apart along
+the chain. In B the solid edge between $\HH_3$ and $\HH_4$ is a chain
+edge, so it earns no contact. In C the gaps after $\HH_2$, $\HH_{11}$
+and $\HH_{15}$ contain twelve extra $\PP$ sites in total. All eighteen
+$\HH$ sites stay fixed. In both B and C the reverse fold scores 28,
+one more than the forward fold.}
+\label{fig:solverfolds}
+\end{figure}
+
+\lead{Running time}
+The graph and catalogue are independent of $x$. Each orientation
+uses $O(N)$ stages, each scanning at most the fixed graph. Reconstruction
+and expansion take $O(n)$ steps on a word RAM. Scores and coordinates
+use $O(\log(n+2))$ bits. Even inspecting all pairs to evaluate each
+candidate gives polynomial time. Alternatively, sort the hydrophobic
+coordinates and their six translates by the two integer coordinates,
+each in $[-n-1,n+1]$ when anchored at the first $\HH$. Two stable
+counting sorts suffice. Count matches of sites with translates, divide
+by two, and subtract $Z$. This gives linear word-RAM time with a large
+constant. The theorem requires only the polynomial bound, including
+the time to write the fold. No certificate search depends on the
+input to be folded.
+
+The backward table need not be kept in full. Divide the flag word into
+blocks of length $\lceil\sqrt{N}\rceil$, allowing a shorter last block.
+Save the suffix values at the right boundary of each block. During
+reconstruction, recompute the choices for just the current block
+from its saved values and discard them after traversing it. Each
+stage is computed at most twice. This reduces the working storage
+for the graph calculation to $O(|I|\sqrt{N})$ words, where $I$ is
+the class set. The input and the fold themselves take $O(n)$ words.
+
+
+\section{One induction for all lengths}\label{sec:rate}
+
+The upper and lower bounds now have compatible recursions.
+\Cref{eq:cost} charges a cost for prepending one flag.
+\Cref{eq:bellman} gives a choice of moves that earn credit for that
+same flag. The problem is that the best choice depends on the entire
+suffix. We keep lower bounds on the score attainable from
+\emph{each} starting class. An edge into an inconvenient class may
+earn a high immediate credit but leave too little credit available later.
+
+\subsection{Profiles and transfers}
+
+Let $I$ be the set of classes. A \emph{profile} consists of a tag
+$p\in\{0,1\}$ and a vector $V\in(\mathbb Z\cup\{-\infty\})^I$.
+A finite entry is a claim. A missing entry $-\infty$ makes no claim,
+even about feasibility. We order vectors coordinatewise, with
+$-\infty$ least. Comparisons of profiles always require equal tags.
+Let $V^0$ be zero on terminal classes and $-\infty$ elsewhere. Its
+tag is one.
+
+Here is a common rule for both parts of the proof. Let $D$ be an
+integer-valued function on gap words with $D(\emp)=0$, and let
+$\alpha$ be a positive integer. Say that $(p,V)$ is valid for $t$ if
+\begin{equation}\label{eq:valid}
+ p=p(t),\qquad V_i\le \alpha G_i(t)-D(t)\quad(i\in I).
+\end{equation}
+For a flag $k$, a vector $V$, and a fee $e$, write
+\begin{equation}\label{eq:transfer}
+  \mathcal T_{\alpha,k,e}(V)_i
+   =\max_{i\go{k}{v}j,\ V_j>-\infty}
+             \big(\alpha v+V_j-e\big).
+\end{equation}
+The tag of the result is $\ind{k\ne\z}$.
+
+\begin{lemma}[Transfer]\label[lemma]{lem:transfer}
+Suppose $V$ is valid for a suffix $t$ and $e=D(kt)-D(t)$. Any vector
+$W\le\mathcal T_{\alpha,k,e}(V)$ with the new tag is valid for $kt$.
+The assertion holds simultaneously for a family of suffixes if $V$
+is valid for each of them and the fee is common to the family.
+\end{lemma}
+\begin{proof}
+For any finite $W_i$, choose an edge witnessing \eqref{eq:transfer}.
+Its target $j$ has a finite claim and hence a terminal continuation
+on $t$. By \eqref{eq:valid} and \eqref{eq:bellman},
+\[
+ W_i\le\alpha v+V_j-e
+     \le\alpha(v+G_j(t))-D(kt)
+     \le\alpha G_i(kt)-D(kt).
+\]
+The same edge works for each suffix in the family. Its continuation
+can depend on the suffix. Different starting classes may use different
+edges, because only one starting class is needed for a particular walk.
+\end{proof}
+
+\subsection{A finite invariant}\label{sec:invariant}
+To get a ratio $5/7$ against an upper bound of about $B/2$, the
+quantity to control is $14G_i-5B$. Thus take $\alpha=14$, $D=5B$.
+The fee $5c(k,p)$ is determined by $k$ and the tag of the old profile.
+For instance, a long gap costs 15. A move of credit one falls short
+by one unit and must draw on its continuation. A move of credit two
+leaves 13 units to spare. The invariant below bounds how much can
+be lost over an arbitrary sequence of moves chosen with this information.
+
+\begin{computation}[Certificate A]\label[computation]{chk:rate}
+A collection $\mathcal A$ of $4\,442$ profiles has these properties.
+\begin{enumerate}
+\item It contains $(1,V^0)$.
+\item Every $(p,V)\in\mathcal A$ satisfies $V_{\start}\ge-43$.
+\item For every $(p,V)\in\mathcal A$ and $k\in\alphab$, some
+$(\ind{k\ne\z},W)\in\mathcal A$ satisfies
+\begin{equation}\label{eq:A}
+                  W\le\mathcal T_{14,k,5c(k,p)}(V).
+\end{equation}
+\end{enumerate}
+There are $13\,326$ transfer tests. Each tests all finite entries of
+one target vector against the corresponding maxima.
+\end{computation}
+
+A weaker vector can stand for more words. For example, if a candidate
+transfer produces $(5,2,-\infty)$ on three coordinates and a stored
+vector has $(4,2,-\infty)$ there, the latter suffices on those
+coordinates. If the comparison holds everywhere and the tags agree,
+one may reuse the stored vector. The danger is losing too much at
+$\start$. The second test in \cref{chk:rate} measures the worst loss
+after all such identifications. \Cref{sec:reproduce} specifies how
+to reconstruct the collection.
+
+\begin{proposition}\label[proposition]{prop:rate}
+For every gap word $w$, the forward graph has a terminal path and
+\begin{equation}\label{eq:Aresult}
+                  14G_{\start}(w)\ge 5B(w)-43 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The empty word has the valid profile $(1,V^0)$. Reading $w$ from
+right to left, at each step choose the target profile in
+\cref{chk:rate}. By \cref{lem:transfer} it is valid for the new
+suffix. At the end the claim at $\start$ is finite and at least
+$-43$, giving both conclusions.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:large}
+The algorithm satisfies $7S\ge 5\OPT-39$ on every input and
+$3S\ge2\OPT$ when $N\ge72$.
+\end{corollary}
+\begin{proof}
+The straight-line cases are immediate. For the rest, combine
+\eqref{eq:dom}, \eqref{eq:Aresult}, and \eqref{eq:bound} to get
+\[
+ 14S\ge 5B-43
+      \ge 10\OPT-78+5(a+b)
+      \ge 10\OPT-78 .
+\]
+For the ratio $2/3$, the same estimate gives
+\begin{equation}\label{eq:cut}
+ 14(3S-B)\ge B-129\ge3N-129 .
+\end{equation}
+At $N=72$ the last expression is 87, strictly greater than $14\cdot6$.
+Integrality now gives $3S-B\ge7$ for all $N\ge72$.
+Apply \cref{lem:conflict}.
+\end{proof}
+
+The strict inequality in this rounding step saves several lengths.
+At $N=71$ the last expression in \eqref{eq:cut} is exactly 84.
+That calculation alone would permit $3S-B=6$, one short of what is
+needed when both end gaps are zero.
+
+\section{The space required by polar sites}\label{sec:components}
+
+At small lengths the constant in the triangle count is expensive.
+For example, the one-flag word $\sflag$ has just two hydrophobic sites
+and the triangle count permits four contacts. We need a bound that
+detects small sets and also the space a fold must leave around them.
+
+The two restrictions pull in opposite directions. Many hydrophobic
+contacts require a small edge boundary. Many intervening polar
+residues require a large set of distinct sites on that boundary.
+We turn both restrictions into lower bounds on the same quantity,
+then optimize over the unknown sizes of the connected components.
+
+For a nonempty set $A$ of $t$ sites inducing $e$ lattice edges, let
+$u(A)=3t-e$. It equals half the number of lattice edges with just one
+endpoint in $A$. Define
+\[
+      d(t)=\left\lceil\sqrt{12t-3}\right\rceil,\qquad
+      j(t)=\min\{3,\,2t-d(t)\}.
+\]
+We use two facts about $u$. The first is the triangular-lattice case
+of Harborth's contact bound for equal disks \cite{Harborth}. We give
+a short line-counting proof to make the constants explicit.
+
+
+\begin{lemma}[Lines]\label[lemma]{lem:lines}
+Every nonempty set of $t$ sites satisfies $u\ge d(t)$.
+\end{lemma}
+\begin{proof}
+Count the distinct values of $x,y,x-y$ on the set. We may take these
+counts to be $a_1\le a_2\le a_3$, respectively. Swapping the coordinates
+and sending $(x,y)$ to $(x,x-y)$ preserve the lattice and generate all
+permutations of the three projections up to signs. In any one direction
+a line containing $s>0$ sites contributes at most $s-1$ edges. Summing
+over the three directions gives $u\ge a_1+a_2+a_3$.
+
+Form the rectangular array of the $a_1a_2$ possible pairs $(x,y)$,
+with $x$ increasing down the rows and $y$ decreasing along each row.
+Take the first row followed by the rest of the last column. Remove
+this path and repeat in the remaining rectangle. The path lengths
+are $a_1+a_2-1-2i$ for $0\le i<a_1$. Along each path $x-y$ strictly
+increases, so at most $a_3$ entries can belong to our set.
+
+If $m=a_1+a_2-a_3>0$, then $m\le a_1$. The sum of the positive
+terms in $m-1,m-3,\ldots$ is $\lfloor m^2/4\rfloor$. Consequently
+$t\le a_1a_2-\lfloor m^2/4\rfloor$. Now
+\[
+ (a_1+a_2+a_3)^2-12a_1a_2+3m^2
+ =2\big((a_1-a_2)^2+(a_2-a_3)^2+(a_3-a_1)^2\big).
+\]
+Since $4\lfloor m^2/4\rfloor\ge m^2-1$, we obtain
+$12t\le(a_1+a_2+a_3)^2+3$. If $m\le0$, the sum of the three counts
+is at least $2(a_1+a_2)$, so $t\le a_1a_2$ already suffices.
+The result follows since $u$ is an integer.
+\end{proof}
+
+\begin{lemma}[Exterior sites]\label[lemma]{lem:outside}
+If $A$ is connected, at most $u(A)+3$ distinct sites outside $A$
+are adjacent to it, including sites in holes.
+\end{lemma}
+\begin{proof}
+We first prove by induction that a connected set of size at least
+two has two distinct vertices of degree at most three, either of which
+can be removed while leaving the rest connected. This holds for a pair.
+In a set without a cut vertex take the two extremes of a linear
+functional taking distinct values on the sites and nonzero on all
+unit steps. At each extreme at most three of the six directions are
+possible. If there is a cut vertex $v$, take two different components
+of its deletion. Apply induction to each component together with $v$.
+Each gives a removable vertex other than $v$. Its degree in the original
+set is unchanged and its removal leaves the remaining pieces connected
+through $v$.
+
+For a singleton there are six exterior sites and $u=3$. For the
+inductive step restore a removed vertex after applying the lemma to the
+smaller connected set. Let $k$ be the number of neighbors already
+present, so $1\le k\le3$. The restored vertex ceases to be exterior.
+Among the $6-k$ vacant sites of its surrounding hexagon, at least two
+already touch a present neighbor along the hexagon. Indeed, a single
+vacant interval has distinct ends since it contains at least three
+sites, and distinct intervals each supply at least one such site.
+The exterior count therefore increases by at most
+$-1+(6-k)-2=3-k$, just the increase in $u$.
+\end{proof}
+
+\subsection{Combining the bounds}
+
+Exactly $P=g+L$ distinct polar sites on the trimmed chain have a
+hydrophobic chain neighbor. A singleton gap supplies one, a long gap
+two. Partition the hydrophobic set into connected components of its
+induced lattice graph, \emph{including} covalent edges. Write their
+sizes and deficits as $t_i,u_i$. Assign each of the $P$ polar sites
+to one component containing a chain neighbor. If $p_i$ sites are
+assigned to component $i$, then
+\[
+      p_i\le u_i+3,\qquad p_i\le2t_i,\qquad u_i\ge d(t_i).
+\]
+The first inequality is \cref{lem:outside}. For the second, charge
+each assigned site to one incident chain edge. A hydrophobic letter
+has at most two such edges. Thus $p_i-u_i\le j(t_i)$, even when
+$j(t_i)$ is negative.
+
+\begin{proposition}[Component bound]\label[proposition]{prop:component}
+Set
+\begin{align}
+ D_\ast(h,P)
+   &=\min_{\substack{\sum_i t_i=h\\t_i\ge1}}
+     \max\left\{\sum_i d(t_i),\; P-\sum_i j(t_i)\right\},\label{eq:partition}\\
+ \Ucomp(w)&=3h-Z-D_\ast(h,P),\qquad
+ \Uconf(w)=\left\lfloor\frac{B+7-a-b}{2}\right\rfloor .\label{eq:upper}
+\end{align}
+Then every compatible input satisfies
+$\OPT\le U(w):=\min\{\Uconf(w),\Ucomp(w)\}$.
+\end{proposition}
+\begin{proof}
+For the actual component sizes each argument of the maximum in
+\eqref{eq:partition} is at most $\sum_i u_i$. The score is
+$3h-Z-\sum_i u_i$, giving the component bound. The other bound follows
+from \cref{lem:conflict}.
+\end{proof}
+
+We evaluate \eqref{eq:partition} only when $h\le35$. For completeness,
+let $A(s,r)$ be the minimum sum of $d$ over partitions of $s$ with
+sum of $j(t_i)$ equal to $r$. Start with $A(0,0)=0$ and all other
+entries infinite. Appending a last part gives
+\[
+ A(s,r)=\min_{1\le t\le s}\big\{A(s-t,r-j(t))+d(t)\big\},\qquad
+ D_\ast(h,P)=\min_r\max\{A(h,r),P-r\}.
+\]
+It is enough to store finite entries. For fixed $r$ increasing the sum
+of $d$ cannot decrease the maximum, which explains the minimization
+inside the recurrence.
+
+\begin{example}\label[example]{ex:port}
+Take $w=\z\z\ellf^9$. There are 12 hydrophobic sites, two covalent
+hydrophobic edges and 18 polar sites requiring a place next to an
+$\HH$. The triangle count gives 20, and the line bound on all 12 sites
+alone gives $36-2-12=22$. A connected set needs $u\ge18-3=15$.
+A disconnected set also needs at least 15. Indeed,
+$\sum_i\sqrt{12t_i-3}$ for a partition into at least two parts is
+minimized at $1+11$ by concavity and the fact that merging two parts
+decreases the sum. This gives $3+\sqrt{129}>14$ before rounding.
+The one-part choice attains 15 in \eqref{eq:partition}, so $U=19$.
+The forward graph earns 13, enough since $39\ge38$. With the triangle
+bound alone it would have needed 14.
+\end{example}
+
+
+\section{Removing the additive loss}\label{sec:short}
+
+We must still prove $3S\ge2\OPT$ for $1\le N\le71$. There are more
+than $10^{33}$ gap words of length 71 alone. To handle these words,
+we first change the potential so that its target is exactly the desired
+inequality. We then keep enough information about each grouping of
+words to undo it selectively.
+
+\subsection{A partition by suffix length}
+
+Use \cref{lem:transfer} with $\alpha=3$ and $D(t)=B(t)-b(t)$. The
+right endpoint is determined as soon as the first flag is prepended
+to the empty word. Thereafter it never changes. Consequently the fee
+for a letter $k$ prepended to a suffix in a node $Y$ is
+\begin{equation}\label{eq:fee}
+ e(k,Y)=c(k,p_Y)-\ind{|Y|=0\ \text{and}\ k\ne\z}.
+\end{equation}
+Here $|Y|$ denotes the common length of the words at $Y$, and $p_Y$
+is their tag.
+
+Layer zero has a single node with profile $(1,V^0)$ and family
+$\{\emp\}$. For $m=1,\ldots,71$, each node $X$ in layer $m$ has a
+profile $(p_X,V(X))$ and a nonempty list of links $(k,Y)$ to nodes
+in layer $m-1$. Define its family by
+\[
+       \FF(X)=\bigcup_{(k,Y)\text{ at }X}
+                   \{kt:t\in\FF(Y)\}.
+\]
+We require each pair $(k,Y)$ to occur at exactly one $X$ in layer $m$,
+and there only once. For each link require
+\begin{equation}\label{eq:B}
+      p_X=\ind{k\ne\z},\qquad
+      V(X)\le\mathcal T_{3,k,e(k,Y)}(V(Y)).
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:partition}
+If these tests pass, the families in a layer partition all gap words
+of that length. For each $t\in\FF(X)$ and class $i$,
+\begin{equation}\label{eq:scoreB}
+               3G_i(t)\ge V_i(X)+B(t)-b(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every nonempty word has a unique first flag and shorter suffix. By
+induction that suffix has a unique node. The requirement on pairs
+then gives exactly one parent. The empty profile gives the base case
+of the inequality and \cref{lem:transfer} gives the step for each link.
+\end{proof}
+
+For example, the first two layers contain three and nine nodes.
+At length three, $\word{L00},\word{L0S},\word{L0L}$ belong to the
+same node, with three links labelled $\ellf$. Those links remember
+which two-flag families were joined. The graph credits from $\start$
+for these three words are $3,4,4$. A common lower bound need not give
+the best estimate for each of them.
+
+For a nonempty word at $X$ the tag $p_X$ is its left endpoint
+indicator $a$. By \eqref{eq:scoreB} the single test
+\begin{equation}\label{eq:root}
+                         V_{\start}(X)+p_X\ge7
+\end{equation}
+certifies the whole family. Indeed, $3G_{\start}(t)\ge
+B(t)+7-a(t)-b(t)\ge2\OPT$ for every input represented there.
+
+\begin{computation}[Certificate B, layers]\label[computation]{chk:layers}
+The 71 nonempty layers have $138\,580$ nodes and $407\,055$ links.
+The partition tests and \eqref{eq:B} hold. Every node at lengths
+35 through 71 passes \eqref{eq:root}. At the shorter lengths precisely
+$4\,762$ nodes fail this sufficient test.
+\end{computation}
+
+\subsection{When a common estimate fails}
+
+Suppose a root $X_0$ fails \eqref{eq:root}. Instead of seeking a
+better profile for the whole family, expose the beginning of the word.
+A subproblem has the form
+\[
+                   u\,\FF(X)=\{ut:t\in\FF(X)\}.
+\]
+Here $u$ is an exposed prefix, and $X$ holds all suffixes still
+possible in this subproblem. Maintain
+\[
+ F_i(u)=3\max\{\text{credit of a path from }\start\text{ to }i
+                                      \text{ reading }u\}.
+\]
+The path need not be terminal. Initially $F_{\start}(\emp)=0$ and
+all other entries are $-\infty$. The forward recurrence is
+\begin{equation}\label{eq:forward}
+              F_j(uk)=\max_{i\go{k}{v}j}\{F_i(u)+3v\}.
+\end{equation}
+Set $T_0=7-p_{X_0}$. Each time we follow a link $(k,Y)$ out of $X$,
+replace $(u,X,T)$ by $(uk,Y,T+e(k,Y))$.
+
+\begin{lemma}[Joining a prefix to a family]\label[lemma]{lem:join}
+If, for some class $i$, both entries are finite and
+\begin{equation}\label{eq:join}
+                         F_i(u)+V_i(X)\ge T,
+\end{equation}
+then the forward graph alone certifies $3S\ge2\OPT$ throughout
+$u\,\FF(X)$.
+\end{lemma}
+\begin{proof}
+Fix $t\in\FF(X)$ and write $w=ut$. The threshold is exactly
+\begin{equation}\label{eq:telescope}
+       T=7-a(w)+D(w)-D(t),\qquad D=B-b .
+\end{equation}
+It has this value at the root. Upon following $(k,Y)$, the suffix
+$kt'$ becomes $t'$ and the fee is precisely $D(kt')-D(t')$,
+so the identity persists. The left indicator $a(w)$ is that of
+the original word and is never reset.
+
+Concatenate a path attaining $F_i(u)$ with a terminal continuation
+attaining $G_i(t)$. The continuation exists by the finite claim in
+\eqref{eq:scoreB}. It can be taken from the actual endpoint of the
+prefix by \cref{lem:lift}. Thus
+\[
+\begin{aligned}
+ 3G_{\start}(w)&\ge F_i(u)+3G_i(t)\\
+                &\ge F_i(u)+V_i(X)+D(t)\\
+                &\ge T+D(t)=B(w)+7-a(w)-b(w).
+\end{aligned}
+\]
+Use \eqref{eq:dom} and \cref{lem:conflict}.
+\end{proof}
+
+\lead{A join in layer six}
+The node containing $\word{0L00SS}$ represents 25 words through
+nine links. Its initial entry is zero, and $T_0=7$. One link exposes
+a zero gap and leaves the two suffixes
+$\word{L00SS}$ and $\word{L00LS}$ together at $Y$.
+Their first flag is positive, so the fee is three and the threshold
+rises to ten. A step from the origin to $(1,0)$ puts us in class 1
+with no credit. But $V_1(Y)=10$, exactly what is needed to join.
+Here the two values of $B(w)+7-a(w)-b(w)$ are 27 and 26.
+The join proves a credit of at least nine in both cases, using a
+single suffix entry even though the two continuations can differ.
+
+\lead{The individual test}
+If no join works and $|X|>0$, visit \emph{every} link of $X$.
+The resulting subproblems partition the old one. If $|X|=0$, only
+$w=u$ remains. Here the threshold is $B(w)+7-a(w)-b(w)$, which can
+be recomputed directly as a consistency check. Use the sharper
+comparison
+\begin{equation}\label{eq:leaf}
+   \max\left\{\max_{i\ {\rm terminal}} F_i(w),\
+         3G_{\start}(\rev w),\ 3C(w)\right\}\ \ge\ 2U(w).
+\end{equation}
+In particular, a catalogue score can only be used for the specific
+flag word under test, in one of its two orientations.
+
+\begin{example}\label[example]{ex:layout}
+For the word $\word{LLLLLSS}$ of \cref{fig:example}, we have $h=8$,
+$B=23$, $a=b=1$ and $P=12$. The triangle bound gives 14. The one-part
+choice in \eqref{eq:partition} gives a deficit of 10, so the component
+bound cannot lower 14. Both orientations of the graph earn credit 9.
+This falls short since $3\cdot9<2\cdot14$. The plan on the right of
+\cref{fig:example} scores 11. The same $11$ contacts are present if,
+for instance, the five long gaps have lengths $2,3,2,5,6$.
+\end{example}
+
+\begin{computation}[Certificate B, refinement]\label[computation]{chk:prefix}
+Starting at the $4\,762$ roots that fail \eqref{eq:root}, the recursion
+visits $3\,037\,579$ subproblems. Of these, $41\,754$ require the
+individual test \eqref{eq:leaf}. The first term suffices in $40\,426$
+cases. Of the remaining $1\,328$, the second term suffices in 320
+and the catalogue settles all $1\,008$ others. No subproblem remains.
+\end{computation}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Finite coverage by gap length. A root is counted as opened
+when \eqref{eq:root} fails. Leaves count individual comparisons, and
+the last column counts uses of the catalogue. A link belongs to the
+layer containing its longer word.}
+\label{tab:layers}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Gaps & Nodes & Links & Opened roots & Leaves & Catalogue\\
+\midrule
+1--6    & 410 & 609 & 303 & 504 & 0\\
+7--12   & $4\,502$ & $10\,860$ & $1\,729$ & $7\,252$ & 317\\
+13--18  & $10\,969$ & $28\,944$ & $1\,638$ & $19\,879$ & 558\\
+19--25  & $23\,919$ & $68\,640$ & 949 & $13\,263$ & 133\\
+26--34  & $23\,087$ & $73\,905$ & 143 & 856 & 0\\
+35--71  & $75\,693$ & $224\,097$ & 0 & 0 & 0\\
+\midrule
+Total & $138\,580$ & $407\,055$ & $4\,762$ & $41\,754$ & $1\,008$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of \cref{thm:main}]
+The straight walk handles zero or one hydrophobic site. Otherwise
+\cref{lem:realize,lem:lift,lem:plan} justify the construction and
+\cref{prop:rate} ensures feasibility. The running-time argument is
+in \cref{sec:solver}. \Cref{cor:large} proves the second inequality
+at all lengths and the first for $N\ge72$.
+
+For $1\le N\le71$, \cref{chk:layers} and \cref{lem:partition} put
+the given gap word in a root family. If \eqref{eq:root} holds we are
+done. Otherwise follow the refinement containing the word. Each step
+removes a flag from its suffix. By \cref{chk:prefix} we reach either
+a successful join or a successful individual comparison. The former
+suffices by \cref{lem:join}. In the latter case \eqref{eq:leaf},
+\cref{prop:component}, and \eqref{eq:dom} give $3S\ge2\OPT$.
+In both arguments the score $S$ refers to the same output fold.
+\end{proof}
+
+\lead{What the stronger bound contributes}
+Among the $41\,754$ individual words, $\Ucomp$ strictly improves
+$\Uconf$ on $38\,938$. In $2\,136$ cases $U$ is strictly below
+\emph{both} $\Uconf$ and the simple estimate $3h-Z-d(h)$ obtained by
+applying the line bound to the whole set. In $1\,518$ of these cases
+the improvement lowers the integer target $\lceil2U/3\rceil$.
+These counts measure the effect of the estimate in this proof.
+They make no assertion that the upper bounds are attained.
+
+
+\section{Reconstructing the finite checks}\label{sec:reproduce}
+
+This section gives the finite algorithms behind the five checks.
+In particular, one need not take on trust a list of lower bounds found
+by a search. A proposed vector has to pass an inequality at each
+coordinate it claims. A proposed layout has to pass a geometric test.
+All arithmetic in the proof checks is integral.
+
+\subsection{Graph and additional plans}
+
+The graph is specified by \cref{sec:graph}. To reproduce the indexing
+in the supplement, begin with state zero. Scan discovered states in
+order of discovery, appending new states as they first occur. Try
+$\z,\sflag,\ellf$ in that order, directions in increasing index order
+for each step, and the upward ray before the downward ray. For each
+long gap enumerate the ray choice before the last step. Equal states
+have identical $r$ and both masks identical. Assign class numbers in
+order of first occurrence on each refinement pass. For the stability
+test, recompute all offers from the physical edges and compare the
+entire list for each class member with the one stored for the class.
+In particular an absent edge and an edge of credit zero are different.
+
+The sole external list of geometric examples is the plain-text
+catalogue \st{mobile.txt} supplied with the paper. Each record has
+three fields, illustrated by the right-hand walk of \cref{fig:example}.
+\begin{center}
+\st{LLLLLSS\quad 4313102055022151553\quad 5422525}
+\end{center}
+The first field is the gap word. The second lists the directions of
+all representative chain steps starting at the first $\HH$ at $(0,0)$.
+For each flag consume respectively one, two, or three digits to reach
+the next $\HH$. The third field gives the direction of the first tail
+pointing outward, then one direction for each long gap in order, then
+the outward direction of the last tail. The record above therefore uses
+$D_5$ at both ends and $D_4,D_2,D_2,D_5,D_2$ for its five long gaps.
+
+Reject a malformed record, repeated site, or intersection forbidden by
+\cref{lem:plan}. Count adjacent hydrophobic pairs from the coordinates
+and subtract the covalent pairs. Insert the record in both
+orientations, inserting a palindrome just once. Check that no two
+distinct records supply the same oriented word. This gives
+\cref{chk:catalogue}. The catalogue is only 31,226 bytes. Its SHA-256
+digest is printed here to identify the exact data used.
+\begin{center}
+{\footnotesize\ttfamily c74a267724e7f22b506eef27c2de6cd02a99dac07ee45d57ec816c0dd33c957b}
+\end{center}
+
+The mathematical search space for a missing layout is elementary.
+For any leaf of length at most 25 for which both graph tests fail,
+one can enumerate direction strings of lengths $N+g+L$ and $2+L$
+over the six directions, retaining the first legal pair of score at
+least $\lceil2U/3\rceil$. The supplied records are explicit witnesses
+to existence, avoiding this very expensive enumeration. Nothing about
+how a witness was found is used when verifying it.
+
+\subsection{Construction of the two profile systems}\label{sec:generation}
+
+The following instructions specify the searches as well as the final
+checks. For integers $l\le u$ write $Q_{l,u}$ for the coordinatewise
+operation that changes entries below $l$ to $-\infty$ and entries
+above $u$ to $u$. It leaves $-\infty$ unchanged.
+The search uses two ordered lists, one per tag. To insert a vector
+$W$ into the appropriate list, use the following rule.
+\begin{enumerate}
+\item If some stored $A$ satisfies $A\le W$, choose the first such
+$A$ as the destination and leave the list unchanged.
+\item Otherwise delete every stored $A$ with $W\le A$, append $W$,
+and use it as the destination. When links are being kept, transfer
+all the deleted entries' links to $W$ before adding the new link.
+\end{enumerate}
+The direction of comparison is important. One might prefer a large
+credit when choosing a fold, but here the aim is to retain a common
+lower bound for several families. Weakening preserves every transfer
+\emph{into} the stored vector. Transfers \emph{out of} a replacement
+must be computed afresh. We use
+\[
+ A\le W \ \Longrightarrow\
+ \mathcal T_{\alpha,k,e}(A)\le\mathcal T_{\alpha,k,e}(W)
+\]
+only for identical fees.
+
+\lead{Certificate A}
+Keep $(1,V^0)$ permanently, outside the two initially empty lists.
+Put it on a first-in, first-out queue. For each live profile $(p,V)$
+removed from the queue, try the three flags in order. Insert
+\[
+        Q_{-76,80}\big(\mathcal T_{14,k,5c(k,p)}(V)\big)
+\]
+into the list with tag $\ind{k\ne\z}$. Enqueue each new insertion.
+Skip deleted profiles when their queue entries are reached.
+After any insertion there will always be a vector at least as weak
+as that insertion in the same list, since deletion requires such a
+replacement. Thus a deleted vector never reenters. The clipped universe
+is finite, so the process terminates.
+
+Take the union of the final lists and the permanent base profile.
+Check the base and the initial-class minimum. For each profile and
+flag compute the right side of \eqref{eq:A} again, \emph{without}
+$Q$. Scan the list of the required tag, including the base where
+applicable, for a vector below it. Reject if none is found.
+This last loop proves the finite assertion in \cref{chk:rate}
+without depending on the search's handling of deleted entries.
+
+\lead{Certificate B}
+Construct layers in increasing order of length, starting with the
+single base node. For each new layer begin with two empty lists.
+Loop first over flags in order and then over the previous layer in
+list order, tag zero first. For $(k,Y)$ insert
+\[
+             Q_{-17,26}\big(\mathcal T_{3,k,e(k,Y)}(V(Y))\big)
+\]
+using the new tag. Append the link $(k,Y)$ to the destination.
+A new node inherits all links from the nodes it replaces. Upon
+finishing a layer, concatenate its two lists, tag zero first. The
+resulting layer is fixed before constructing the next one.
+
+Validate the layers from scratch. For each child keep three initially
+unset bits. A link must point to a node of the preceding layer, have
+the right tag at its parent, and set a previously unset bit of the
+child. Require all bits set at the end. For every link, recompute
+\eqref{eq:B} without clipping. Test \eqref{eq:root} node by node.
+All arithmetic with a missing claim can be implemented by skipping
+the corresponding term in a maximum. In particular, a move of high
+credit cannot resurrect a missing continuation.
+
+\subsection{Checking all the refinements}\label{sec:visit}
+The complete recursion is given below. The vector $F^0$ has entry zero
+at $\start$ and missing entries elsewhere. Let $\nm{Step}(F,k)$
+be the update in \eqref{eq:forward}. Every recursive call must pass.
+\begin{center}
+\begin{minipage}{.96\linewidth}
+\hrule\smallskip
+\noindent\textbf{Procedure} $\nm{Visit}(X,u,F,T)$\par\smallskip
+\small
+\begin{tabbing}
+\hspace{1.25em}\=\hspace{1.25em}\=\hspace{1.25em}\=\kill
+\textbf{if} some $i$ has $F_i,V_i(X)$ finite and $F_i+V_i(X)\ge T$ \textbf{then return} success\\
+\textbf{if} $|X|=0$ \textbf{then}\\
+\> \textbf{require} $u\ne\emp$ and $T=B(u)+7-a(u)-b(u)$\\
+\> compute $U(u)$ from \eqref{eq:partition} and \eqref{eq:upper}\\
+\> \textbf{if} $\max_{i\ {\rm terminal}}F_i\ge2U(u)$ \textbf{then return} success\\
+\> \textbf{if} $3G_{\start}(\rev u)\ge2U(u)$ \textbf{then return} success\\
+\> \textbf{return} whether the catalogue contains $u$ with $3C(u)\ge2U(u)$\\
+\textbf{for each} link $(k,Y)$ at $X$ \textbf{do}\\
+\> \textbf{require} $\nm{Visit}(Y,uk,\nm{Step}(F,k),T+e(k,Y))$ to succeed\\
+\textbf{return} success
+\end{tabbing}
+\hrule
+\end{minipage}
+\end{center}
+For each positive-length node failing \eqref{eq:root}, require
+$\nm{Visit}(X,\emp,F^0,7-p_X)$ to succeed. At a leaf, compute the
+backward credit by \eqref{eq:bellman} on the reversed flag word.
+The proof of \cref{lem:join} explains the early return. The recursion
+has depth at most 34 here. There is no depth cutoff in the test that
+could hide an unresolved family.
+
+\subsection{Replay and consistency checks}
+
+The electronic supplement contains the constructor, the catalogue,
+the finite checks, and the formal proof. The proof and solver files are fixed at
+\dataref. The following files specify the main operations.
+\begin{center}
+\small
+\begin{tabularx}{.985\linewidth}{@{}lX@{}}
+\toprule
+File & Role\\
+\midrule
+\st{mobile.hpp} & State exploration, masks, refinement and offers\\
+\st{layouts.py}, \st{mobile.txt} & Expansion, separation tests and catalogue\\
+\st{mobile\_solver.cpp}, \st{mobile.py} & Reconstruction and comparison of folds\\
+\st{mobile\_rate.cpp} & Search and final check for certificate A\\
+\st{component.hpp} & Integer dynamic program for \eqref{eq:partition}\\
+\st{mobile\_cover.cpp} & Layers, prefix traversal and leaf comparisons\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Run \st{./replay\_mobile.sh} from \st{HP2DTri} with C++20, Python
+3.10 or later, and assertions enabled. The expected transcript is
+\st{MOBILE\_REPLAY.txt}. The script also tests the geometry by a
+separate coordinate calculation of physical edges, enumerates integer
+partitions to recompute the individual upper bounds, and checks
+actual folds for concrete lengths and tails. These last experiments
+test the implementation. The uniform argument for all lengths is
+\cref{lem:expand,lem:plan}.
+
+For example, after building the solver one can run
+\begin{center}
+\st{echo HPPHPPHPPHPPHPPHPHPH | python3 -B mobile.py}
+\end{center}
+to obtain score 11 followed by the twenty coordinate pairs for
+\cref{fig:example}. Integer sizes in the running-time analysis grow
+with the input. The example executable uses 64-bit path credits.
+The accompanying \st{Paper/paper\_checks.py} derives \cref{tab:layers}
+and the comparison counts of \cref{sec:short} from the replay
+transcript and leaf file. It also checks the worked examples.
+One can recover the number of nodes even from a transcript that
+omits some layer sizes. If $n_m$ is the number of nodes in layer $m$,
+then $n_0=1$ and each layer $m>0$ has $3n_{m-1}$ links. Thus
+\[
+     \sum_{m=1}^{71} n_m
+     =\frac{407\,055}{3}+n_{71}-n_0
+     =135\,685+2\,896-1=138\,580 .
+\]
+
+
+\clearpage
+\section{What the two kernels verify}\label{sec:lean}
+
+The mathematical conclusion of the formal development is
+\cref{thm:main}, including the time bound. We describe its interface,
+the choice of algorithm, and how the finite computations enter the proof.
+The accompanying code uses Lean~4 \cite{Lean}. File names below are
+relative to the supplement's \st{Lean} directory.
+
+\subsection{The statement and the algorithm}
+
+In \st{Ratio/Target.lean}, an input is a list of bits, one per letter.
+The output represents the consecutive displacements of the fold.
+A step $(x,y)$ is coded by the three bits
+\[
+            \big(\ind{x=0},\,\ind{y=0},\,\ind{x<0\ \mathrm{or}\ y<0}\big).
+\]
+These distinguish the six possibilities. For a given input the
+$3\max\{n-1,0\}$ output bits determine the fold up to translation
+and hence determine its score. The predicate \st{Ratio.Timed} requires
+a deterministic single-tape Turing machine with finite support and
+a polynomial bound on its running time in $n$. It uses the machine
+interface from the pinned
+\href{https://github.com/starpos/lean-np-complete/tree/72a959ca6179763ede06f869588fc400b659fc32}{\st{lean-np-complete}}
+library.
+
+The closed theorem \st{Ratio.twoThirds} asserts the existence of one
+such solver whose fold satisfies both inequalities against the score
+of \emph{every} competing fold. The equivalent theorem \st{Ratio.t13}
+in \st{Ratio/Final.lean} compares directly with the maximum. The
+competitor is free of the window and reservation restrictions.
+
+There is a useful simplification for proving an existence theorem.
+The proof of \cref{lem:transfer} supplies an edge at each finite claim.
+Fix a target profile for each profile and flag in certificate A. In a
+backward pass, associate the resulting profile with each suffix. Now
+start at the initial state and read forward. The geometric state, next
+flag and profile of the remaining suffix determine a sufficient move
+by a fixed choice of witness. Its target again has a finite claim.
+Iterating the transfer inequality gives \eqref{eq:Aresult} for the
+credit actually earned, since the last claim is on a terminal state.
+Thus even the values of the maxima in \eqref{eq:bellman} need never be
+computed by this solver.
+
+For each word of one to 71 flags, certificate B also supplies a fixed
+plan in one orientation with enough credit for the first guarantee.
+Compare its credit with that of the plan supplied by A and keep the
+larger, breaking ties arbitrarily.
+The selected credit then suffices for both bounds. This finite choice
+is indexed by flags alone. Its table can be enormous, but its size
+is independent of the input. The proof implements the two passes by stack programs and compiles
+these to a single tape. The work of expanding the actual polar runs
+is included. Each detour has two straight legs with a bounded number
+of steps for the turn and the possible extra corner. The leg lengths
+can be calculated from the polar run in unary. Reversing a plan
+amounts to reversing its step list and negating each displacement. In particular, the formal
+solver and the maximizer of \cref{sec:solver} may return different
+folds. The latter is the one implemented for use in experiments.
+
+\subsection{From finite data to proofs}
+
+\lead{Geometry}
+It suffices to realize each offer from every permitted source state.
+For this purpose the formal proof uses $8\,431$ geometric variants
+of the $7\,227$ classes. One can obtain candidate variants by grouping
+states of equal frontier in a class, taking the union of their blocked
+sites and the intersection of their remembered hydrophobic sets,
+then splitting groups as necessary to find common witnesses.
+Lean checks the initial and terminal conditions and $281\,266$
+witnesses for the $247\,036$ offers. Each witness gives a legal move,
+a target variant in the required class, and enough real neighbors to
+pay its credit. This proves the lifting property directly. It requires
+neither minimality of the quotient nor verification of the search
+that proposed the groups.
+
+\pagebreak[3]
+\lead{Numerical claims}
+A finite claim needs just one paying offer. For A the retained claims
+use $6\,194$ class coordinates and $80\,387$ offers. Missing coordinates
+carry no obligation and cannot supply a payment. To check many
+inequalities at once, the proof packs integers into ten-bit fields,
+one per profile slot. Zero denotes absence. A present value is stored
+with 174 added for A or 115 for B. Range and bit-operation lemmas
+justify the comparisons field by field. For example, the smallest
+present code for A is 98, larger than the greatest possible move
+contribution $14\cdot6$. Adding a move to a missing continuation
+cannot pay a claim.
+
+For A, copies of the empty profile fill out $8\,192$ slots. For each
+flag a verified map sends old slots to new ones. It is crucial that
+the \emph{same} map is used for every class coordinate. Otherwise
+different coordinates could refer to different target profiles.
+The tests cover the padding as well. For B the maps run between
+successive layers. It suffices to check the coordinates used in the
+proof and the payments that justify them, recursively back to the base.
+
+\lead{Coverage}
+A dictionary of prefix paths provides witnesses for \eqref{eq:join}.
+Each entry starts at the initial class with the empty word or extends
+an earlier entry by a checked offer. The proof recovers a path by
+strong induction on the entry index, checking its final class, credit
+and exact flag word. A leading one followed by one base-four digit per
+flag gives an injective word code. Each outstanding request at a node
+is discharged by a join, by an individual proof at the empty suffix,
+or by checking the corresponding extended request for every incoming
+choice of suffix and flag, with the fee in \eqref{eq:fee} added.
+In particular the $41\,754$ individual witnesses are tied to the words
+actually requested. Counting successful tests would not prove coverage.
+The first 34 layers use this argument. The last 37 use the root bound
+directly.
+
+\subsection{Replay and trust assumptions}
+
+The generators produce proposed data and proof terms. The kernel
+checks the reasoning connecting the data to the theorem, including
+the finite reductions via \st{decide +kernel}. Neither the search
+programs nor the numerical transcripts are axioms. The certified
+conclusion concerns existence of the timed solver. It does not certify
+the source or binaries of the separate C++ and Python implementation,
+the minimality of any constant, or the descriptive statistics in
+\cref{tab:layers}.
+
+Use the pinned Lean 4.36.0 toolchain and Lake manifest. From \st{Lean}
+run \st{lake exe cache get} and then \st{./verify.sh}. The recorded
+audit covers $232\,324$ local declarations in 755 project modules.
+The two final theorems use only \st{propext}, \st{Classical.choice}
+and \st{Quot.sound} as axioms. The generated proof modules can be
+recreated from the supplement.
+
+After the Lean build, \st{python3 -B nanoda.py} on a fresh Git checkout
+exports the two theorems and their transitive dependencies for the
+independent kernel Nanoda \cite{Nanoda}. Nanoda accepted the export
+with the same three axioms. The $244\,261$ declarations in this export
+include library dependencies, explaining the different scope from
+the project audit. The supplement includes the build report
+\st{VERIFICATION.txt}, the inventory \st{NANODA\_INPUT.json}, and the
+receipt \st{NANODA\_ACCEPTED.json}.
+
+\clearpage
+\section{Further questions}
+
+The proof separates two possible sources of improvement. A better
+asymptotic guarantee requires a stronger comparison over arbitrarily
+long words. For instance, the transfer method could use an upper
+bound with a richer suffix tag, recording more than the positivity
+of the first gap. Improving the uniform ratio also requires close
+control of short words. Here the examples in \cref{ex:port,ex:layout}
+show two different ways to gain a contact in the comparison. One can
+rule out a putative competitor by accounting for polar sites, or
+allow the construction to use directions excluded by the window.
+In particular, we do not know the best ratio obtainable by
+increasing the dimensions of the window.
+
+A different question is whether the finite bookkeeping can be reduced.
+The graph has thousands of classes, yet the transfer proof often uses
+only one way of continuing from a given class. A smaller collection of
+moves with the same guarantees would reduce the time per letter and
+could help explain which geometric choices are essential.
+
+
+\begin{thebibliography}{9}
+\markboth{References}{References}
+\small
+\setlength{\itemsep}{.52em}
+
+\bibitem{Agarwala}
+R.~Agarwala, S.~Batzoglou, V.~Dan\v c\'ik, S.~E.~Decatur, M.~Farach,
+S.~Hannenhalli, and S.~Skiena.
+\href{https://dl.acm.org/doi/10.5555/314161.314328}{Local rules for protein
+folding on a triangular lattice and generalized hydrophobicity in the HP model}.
+In \emph{Proceedings of the Eighth Annual ACM--SIAM Symposium on
+Discrete Algorithms}, pp.~390--399, 1997.
+
+\bibitem{Dill}
+K.~A.~Dill.
+\href{https://doi.org/10.1021/bi00327a032}{Theory for the folding and
+stability of globular proteins}.
+\emph{Biochemistry} 24(6), 1501--1509, 1985.
+
+\bibitem{Harborth}
+H.~Harborth. Solution to problem 664A.
+\emph{Elemente der Mathematik} 29, 14--15, 1974.
+
+\bibitem{HI}
+W.~E.~Hart and S.~C.~Istrail.
+\href{https://doi.org/10.1089/cmb.1996.3.53}{Fast protein folding in the
+hydrophobic-hydrophilic model within three-eighths of optimal}.
+\emph{Journal of Computational Biology} 3(1), 53--96, 1996.
+
+\bibitem{IR}
+A.~S.~M.~S.~Islam and M.~S.~Rahman.
+\href{https://doi.org/10.1186/1748-7188-8-30}{On the protein folding problem
+in 2D-triangular lattices}.
+\emph{Algorithms for Molecular Biology} 8, article 30, 2013.
+
+\bibitem{Mohri}
+M.~Mohri.
+\href{https://doi.org/10.25596/jalc-2002-321}{Semiring frameworks and
+algorithms for shortest-distance problems}.
+\emph{Journal of Automata, Languages and Combinatorics} 7(3), 321--350, 2002.
+
+\bibitem{Lean}
+L.~de~Moura and S.~Ullrich.
+\href{https://sebasti.a.nullri.ch/publication/2021-01-01-The-Lean-4-Theorem-Prover-and-Programming-Language}{The Lean 4 theorem prover and programming language}.
+In \emph{Automated Deduction, CADE 28}, pp.~625--635, 2021.
+
+\bibitem{Nanoda}
+The Lean Project.
+\href{https://lean-lang.org/doc/reference/latest/External-Kernels/}{External kernels}.
+\emph{The Lean Language Reference}. See also the
+\href{https://arena.lean-lang.org/checker/nanoda/}{Nanoda checker}.
+
+\end{thebibliography}
+\end{document}

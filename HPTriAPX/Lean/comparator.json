@@ -1,0 +1,14 @@
+{
+  "challenge_module": "HPChallenge",
+  "solution_module": "HPSolution",
+  "theorem_names": [
+    "HPClaim.apx",
+    "HPClaim.gap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

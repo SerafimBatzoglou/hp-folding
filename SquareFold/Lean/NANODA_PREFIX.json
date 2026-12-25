@@ -1,0 +1,30 @@
+{
+  "first_invocation": {
+    "checked": 40736,
+    "checkpoint": "2026-12-23T00:15:41+00:00",
+    "flags_sha256": "5a90f1996694e7c010a6c44345e75009f6779368b7ca44d9942278a01b9dc057",
+    "retried": [
+      40736,
+      40737
+    ],
+    "started": "2026-12-22T19:49:30+00:00",
+    "workers": 2
+  },
+  "phase": {
+    "checked": 69928,
+    "checked_here": 29192,
+    "checker_exit": 0,
+    "checkpoints": 769,
+    "delivery": {
+      "bytes": 3816374213,
+      "sha256": "6de29ac2a4b47728b6662263b3cd03beaaced02925aded09f37d81d6b47285b6"
+    },
+    "finished": "2026-12-23T05:27:03+00:00",
+    "flags_sha256": "468c917c9176198e8e786d23d4cd48c25d3b56837f18d727fc97518be4d41dfd",
+    "identity_key": "82dd70ad43389efaa98064d8116b24f3a0869c9f8fee5fba28e97fe063d74603",
+    "offset": 0,
+    "previous": 40736,
+    "started": "2026-12-23T00:15:51+00:00",
+    "workers": 4
+  }
+}

@@ -1,0 +1,35 @@
+# Reading the clock in an unrestricted fold
+
+[Fold.sync](FccHP/Sync.lean) proves the physical orientation and reversal classification of [SYNC](../SYNC.md), with an explicit cost for failures. [Link.translate](FccHP/TranslatedPair.lean) verifies the one-interval displacement claim used when a whole row can turn. The [turn proof](TURN_PROOF.md) handles the matching of turns. See [the channel proof](CHANNEL_PROOF.md) and [the order proof](EXCURSION_PROOF.md) for the cross-section argument of [SEVEN](../SEVEN.md).
+
+## The actual hypotheses
+
+Use any binary word and any self-avoiding FCC fold in the original model. Choose a guarded [alphabet](FccHP/Alphabet.lean), $R\ge 10^8 M$, $T\ge100R$, and a neighborhood radius $n\ge16M$. The alphabet includes the two width bounds, distinct lengths, $k\ge5000$, and $M+4<4k$. The choice in SEVEN is available for every positive packet bit count.
+
+Let $E$ denote the original strip exceptions and $F$ the exceptional centers from the length comparison. Let $W$ consist of centers failing the [program test](FccHP/Program.lean). This last set is a property of the word alone. A successful test requires two actual maximal pieces of the appropriate signed lengths and a legal program neighbor at the other P end of every labeled arm. The test contains no spatial hypotheses.
+
+Take $G$ to be the indices within Cartesian radius $n$ of the positions of $E\cup F\cup W$. In addition to the previous [two bounds](LENGTH_PROOF.md), the theorem gives
+\[
+ |G|\le (|E|+|F|+|W|)(2n+1)^3.
+\]
+Indeed, each deleted position can cover at most the size of a box, by self-avoidance. The theorem returns the three explicit inequalities together, and supplies the local condition at every index outside $G$. Every center in the local box satisfies the program test, admits both arm charts, and has the common clock. No estimate on $|W|$ for the compiled word has yet been used or proved.
+
+## Reading adjacent rows without a prescribed coordinate chart
+
+A [Post](FccHP/ReadRow.lean) selects one incident arm at an actual center, its signed tag, its dock and the common-clock conclusion. The selected arm reads as the top. The two widths read in any chart with the same normal and a full sight of this center are its two label widths. Indeed [locate](FccHP/ChartLink.lean) compares rays at the common center to identify the chosen width. The common clock and distinct labels then identify the other width. Both widths together determine the tag. In particular [axial](FccHP/Phase.lean) identifies all tags along the visible part of one row.
+
+For posts $A,C$ let $A\to C$ mean that the normals agree and the center of $C$ is on the axial line through the middle behind the gate of $A$, within $4M$ axial steps. This is [Dock.Then](FccHP/Neighbors.lean). It uses the physical sites and allows either axial sign. In the chart of $A$, the center of $C$ is therefore at the first marker after the origin. Its own gate is at the following marker, displaced by at most $7M$ columns from the first gate. Conversely, in the chart of $C$ the first gate is on the marker at the origin. The [source-row proof](LABEL_PROOF.md) puts the first center at the preceding marker. Thus two choices for the next post have the same tag, and so do two choices for the previous post. These uniqueness statements allow the larger bound of $18M$ needed after a return crossing.
+
+Both a preceding and a following post exist in a $4M$ clean neighborhood. To see this, choose an axial index zero on each neighboring marker. The black interior supplies a real word center. Its two incident arms cannot both face the wrong way, since both would then read the same width. The chosen normal therefore occurs. The [row access proof](FccHP/RowAccess.lean) gives the offsets on the two sides and bounds each displacement in the ambient box by $4M$. The word partner of a post is within $3M$ by the two piece lengths and one bond.
+
+## Comparing layers
+
+Suppose $A\to C$, and write $A,B$ and $C,D$ for two actual joins crossing between layers. The [physical order theorem](ORDER_PROOF.md) applies because the second gate displacement is at most $7M$ and the comparison radius is $8M$. Its conclusion puts the second opposite gate at the origin marker of $B$. Hence $D\to B$ with axial bound $18M$. This reversal in [Link.order](FccHP/RowTransfer.lean) is from reading the two opposite arms as tops in their own charts.
+
+At least one lower top is compulsory. If both are compulsory, the two actual crossings supply the two comparisons in the [label proof](LABEL_PROOF.md). Suppose only $A$ is compulsory. Take its partner $B$ and choose a physical predecessor $D$ of $B$. If the selected arm of $D$ is designated, both arms being compared on the remaining row are designated. Otherwise follow the forced bond from $D$ to a post $C'$. Applying the order theorem from above gives $A\to C'$. Uniqueness of the *tag* of a successor gives the tag of $C$, without needing the same occurrence. If only $C$ is compulsory, use a successor above and uniqueness of a predecessor below. [CompareRows](FccHP/CompareRows.lean) formalizes both cases. The partner, neighboring post, and partner again require $3M+4M+3M=10M$ around the chosen lower center. The distance to the other lower center is at most $6M$, explaining the overall $16M$ radius.
+
+The [two-layer test](FccHP/Rigid.lean) now forces both signs and both phases. The next physical tag is precisely the advance of the first. To classify any particular crossing, only the case of a designated arm needs more work. The neighboring tag advances to an odd type and must cross. Applying the two-crossing result to this pair proves that the original crossing was normal too. Since a normal program join already forces a crossing, [reversal_iff](FccHP/Reversals.lean) proves that program reversals are exactly the same-row turns. The two P sites differ by one axial step and the two source centers are on one axial row within $5M+1$ steps.
+
+## The offset at a turn row
+
+Let $A,B$ be joined by a crossing, and use the coordinates of $A$. The half-length $z$ of $B$ is exactly the next interval width after the gate of $A$. This follows by advancing the type once on the first layer and twice, then reversing the sign, to read the opposite arm. The interval label is the same. [Link.interval](FccHP/Phase.lean) proves the width equality and the two changes of height. The two black bases translate in the common frame by the same vector $zp+mv-d$ for any axial shift $|m|\le8M$. Reindexing the opposing face costs at most $16M$ axial steps. Their relative row, axial and normal coordinates are unchanged. Each translated peak has an occupied white site because its sole opposite neighbor forces a mark. [Link.translate](FccHP/TranslatedPair.lean) gives actual maximal pieces beginning at these two sites and proves adjacency. It does not presume a word bond between the two sites. Reversing the original crossing gives the other direction when the corresponding local neighborhood is available.

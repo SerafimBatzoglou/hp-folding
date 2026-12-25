@@ -1,0 +1,109 @@
+\section{The approximation theorem}\label{sec:intro}
+The letters \(\HH,\PP\) represent hydrophobic and polar residues.
+A fold of \(w\in\{\HH,\PP\}^N\) is an injection
+\(f:\{0,\ldots,N-1\}\to\ZZ^3\) with
+\(\|f(i+1)-f(i)\|_1=1\) at every step. Define
+\[
+ \score(f)=
+ \#\{(i,j):0\le i,\ i+1<j<N,\ w_i=w_j=\HH,\ \|f(i)-f(j)\|_1=1\}.
+\]
+We count each contact once. Let \(\OPT(w)\) be the largest score.
+It exists because translating a nonempty fold to start at the origin
+leaves finitely many step sequences. The empty fold has score zero.
+
+\begin{theorem}\label{thm:main}
+One deterministic polynomial-time algorithm, on every finite linear HP word
+\(w\), outputs the steps of a fold \(f\) satisfying
+\[
+                       500\,\score(f)\ \ge\ 199\,\OPT(w).
+\]
+\end{theorem}
+
+Berger and Leighton proved NP-completeness for the cubic lattice
+decision problem \cite{BL}. Hart and Istrail obtained the factor \(3/8\)
+\cite{HI}. Newman and Ruhl used a subsequence problem on binary strings
+to raise the coefficient to \(0.37501\) \cite{NR}. We retain the
+idea of exploiting the order of the two parities but use the actual
+spacings as well. A short gap can force a turn in the walk. A longer
+gap can make room for a contact or a new center. We account for these
+effects before deciding where to fold the chain back on itself.
+
+\subsection{Why the two constructions fit together}
+Let \(k\) be the smaller of the two \(\HH\) counts at even and odd indices,
+breaking ties arbitrarily. Lattice color alternates along the backbone, so every contact
+has exactly one endpoint in this smaller class. An internal residue
+uses two neighbors on the backbone, and the two ends can contribute at most
+two extra opportunities in total. Hence
+\begin{equation}\label{eq:parity}
+              \OPT(w)\le 4k+2,\qquad k=0\ \Longrightarrow\ \OPT(w)=0.
+\end{equation}
+Putting approximately \(k\) centers in a diagonal strip with three
+neighbors each gives about \(3k/2\) contacts, the natural \(3/8\)
+benchmark. To get to \(199/500\) we need slightly more than another
+\(0.092k\) contacts, or a saving in the upper bound. We take the first route.
+
+Our first construction, called the \emph{mixed fold}, chooses a direction
+for each of two parts of the word. In each part it promotes one parity
+to centers. The remaining \(\HH\)'s can be used by branches that leave
+and return to the strip. Long runs of these remaining residues work well.
+Short, interspersed runs can be too expensive to collect. We assign a
+nonnegative integer price \(P\) to the word at the chosen cut, in units
+of one third. The second construction, called the \emph{circular fold},
+prices small edits to the two lists of centers and chooses a cut
+\emph{after} the edits. The crucial point is that the very runs charged
+to \(P\) give opportunities for edits.
+
+\begin{proposition}\label[proposition]{prop:pair}
+For \(k\ge K=25\,000\,000\) both constructions take polynomial time.
+Write \(M,C\) for their respective scores. There exist nonnegative
+integers \(d,V,P\) such that
+\begin{align}
+ 3(k-d)&\le P+10V+2,&
+ 3(k+d)+V&\le 2(M+2424).\label{eq:mixed}\\[-2pt]
+ \intertext{With \(\tau=921/10000\), the same \(P\) satisfies}
+ C+232&\ge(3/2+\tau)k
+ &\text{or}\qquad P&\le54+\tfrac{579}{500}k.\label{eq:circ}
+\end{align}
+\end{proposition}
+Here \(k+d\) counts potential centers in the mixed fold, and \(V\)
+is twice the net payment for its branches and ordinary intervals.
+The first inequality charges every remaining residue either to a
+price or to a payment. The second realizes the payments. We prove
+\eqref{eq:mixed} in \cref{sec:frame,sec:mixed} and \eqref{eq:circ}
+in \cref{sec:circular,sec:comparison}. We isolate the two finite
+computations and the local drawings in the appendices. Their complete
+proof objects accompany the paper.
+
+\begin{proof}[Deduction of \cref{thm:main}]
+In the low-price alternative,
+\[
+ M\ \ge\ \frac{3k}{2}+\frac{3k-P-2}{20}
+              +\frac{27d}{20}-2424
+     \ \ge\ \frac{15921}{10000}k-2427 .
+\]
+In the other alternative \(C\) already suffices. The small margin in
+the coefficient is deliberate. With \(r=199/500\),
+\[
+       (1.5921-4r)k=k/10000\ \ge\ 2500>2427+2r
+       \qquad(k\ge K).
+\]
+Now apply \eqref{eq:parity}. For \(0<k<K\) use the exact algorithm
+of \cref{thm:fixed} with the fixed bound \(K-1\). This gives the
+following complete algorithm. A straight walk is an admissible default
+when a construction is outside its range.
+\begin{lstlisting}
+Fold(w)
+    k = min(number of even H, number of odd H)
+    if k = 0 then return a straight walk
+    if k >= K then
+        A = Mixed(w)
+        B = Circular(w)
+        return the higher scoring of A and B
+    return Exact(w, K-1)
+\end{lstlisting}
+A solver may first try any legal fold on a small instance and accept it
+if \(500\,\score\ge199(4k+2)\). The formal solver permits this shortcut.
+The exact search has an enormous fixed exponent. Our result concerns
+worst-case approximation in polynomial time, with no claim of practical
+performance for that search.
+\end{proof}

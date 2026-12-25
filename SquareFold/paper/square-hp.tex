@@ -1,0 +1,1573 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.08in,top=1.05in,bottom=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,array,graphicx,xcolor,enumitem,fancyhdr,caption}
+\usepackage[unicode]{hyperref}
+\definecolor{accent}{HTML}{00655E}
+\definecolor{deep}{HTML}{142F40}
+\hypersetup{pdftitle={Beyond one third for square-lattice HP folding},pdfauthor={},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\scshape Square-lattice HP folding}
+\rhead{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.75em}
+\setlength{\parskip}{2.2pt plus .5pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\textfloatsep}{14pt plus 4pt minus 3pt}
+\renewcommand{\arraystretch}{1.12}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\supp}[1]{\textsc{#1}}
+\newcommand{\smallhead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent} DISCRETE ALGORITHMS \hfill 20 DECEMBER 2026}
+\par\vspace{7pt}
+\hrule height .55pt
+\vspace{13pt}
+\noindent{\color{deep}\fontsize{22}{26}\selectfont\bfseries Beyond one third for square-lattice HP folding\par}
+\vspace{10pt}
+\noindent\textbf{Abstract.}
+A fold of a binary HP word is a self-avoiding walk in the square grid.
+Its score is the number of neighboring H's that are nonconsecutive in
+the word. We give a deterministic polynomial-time algorithm with
+score at least \(69/200\) of the optimum for every finite word.
+The guarantee is \(34.5\%\), with no additive loss. The proof is
+computer-assisted. It uses two ways of pairing sites along a chain.
+The first counts a product of groups of one or two H's, then puts
+oppositely oriented pairs into gaps left by this product. The second
+places separated single sites opposite groups. A quadratic estimate
+for consecutive H's makes the two bounds compatible for arbitrarily
+long chains. For smaller populations we certify integer scores using
+run counts and an interval recurrence that treats infinitely many
+backbone spacings at once. The accompanying programs construct
+folds and reproduce the finite calculations.
+\par\medskip
+\section{The problem and the result}
+A word \(w=w_0\cdots w_{\ell-1}\) over \(\{\HH,\PP\}\) is given.
+A fold is an injection \(f:\{0,\ldots,\ell-1\}\to\mathbb Z^2\)
+with \(\|f(i+1)-f(i)\|_1=1\) whenever both indices exist. Its score is
+\[
+ C_w(f)=\#\{(i,j):0\le i<j<\ell,\ j-i>1,\ w_i=w_j=\HH,\
+                         \|f(i)-f(j)\|_1=1\}.
+\]
+Write \(\opt(w)=\max_f C_w(f)\). Both ends are free. The grid has
+four neighbors per site. We use only this combinatorial model.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic polynomial-time algorithm returning a fold
+\(f\) for every finite word \(w\) with
+\[
+                    C_w(f)\ \ge\ \ceil{\frac{69}{200}\opt(w)} .
+\]
+\end{theorem}
+
+The decision version of this problem is NP-complete
+\cite{crescenzi}. Hart and Istrail obtained a one-quarter
+approximation in two dimensions \cite{hart}. Newman raised the guarantee
+to one third \cite{newman}. See also Istrail and Lam
+\cite[Theorems 3.6 and 3.9]{survey}. Theorem~\ref{thm:main}
+improves the one-third guarantee by \(7/600\) of the optimum.
+Newman's algorithm runs in linear time. Our construction uses
+dynamic programming and a larger polynomial running time.
+
+The distinction between a bound for large words and a bound for
+every word matters here. For instance, a guarantee of \(10/29\)
+permits a score of 20 when the optimum is 58. A guarantee of
+\(69/200\) requires 21. A word with a given optimal score can have
+arbitrarily long stretches of P's. A finite check on the length
+of the input would leave this issue open.
+
+\section{The reduction to three ranges}\label{sec:reduce}
+
+Color each H by the parity of its index. Let \(m\le M\) be the
+two color counts and put
+\[
+              U=2m+1+\mathbf 1_{\{M>m\}} .
+\]
+Each contact uses opposite colors. Every interior H has at most two
+contact edges and each H endpoint has at most three. At a tie at least
+one color has at most one endpoint. Thus \(\opt(w)\le U\).
+If \(M=m\) and the two ends are not H's of opposite colors, one
+color has no H endpoint, giving the stronger bound \(2m\).
+These assertions also hold for the empty word and for a single letter.
+
+A \emph{selection} changes some H's to P's for the purpose of
+constructing a fold. It leaves every backbone position intact. A
+walk for a selection has at least its certified score when the
+original H's are restored. We often append a few P's, construct a
+simple even cycle and remove the added arc. The closing edge of a
+cycle is counted as a backbone edge until the cycle is opened.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.98\linewidth]{example.pdf}
+\caption{An example for \(\mathtt{HHPHPHHPPHHPHPHPHHHPPH}\).
+In (a) the labels are the original indices. The ten dashed edges score.
+Panel (b) uses the same word to illustrate the counting argument of
+Section~\ref{sec:product}. A row or column names a unit by its indices.
+Each cell gives the starting rank of the unique cut using that pair
+of units. Shading identifies the two pairs of nonempty outgoing gaps.
+The two panels illustrate different parts of the algorithm.}
+\label{fig:word}
+\end{figure}
+
+The following statements separate the proof. The small range
+concerns an arbitrary word. The other two use selected populations,
+with both the order and the lengths of all gaps unrestricted.
+
+\begin{proposition}[Small populations]\label{prop:small}
+The constructions of Section~\ref{sec:small} give at least
+\(3\opt(w)/8\) if \(m\le25\), and at least 21 contacts if \(m\ge26\).
+\end{proposition}
+
+\begin{proposition}[Large populations]\label{prop:large}
+For \(m\ge450\), select \(m\) H's on the smaller parity and
+\(m+\mathbf 1_{\{M>m\}}\) on the other. The constructions of
+Sections~\ref{sec:product}--\ref{sec:directed} give a score at least
+\(69U/200\).
+\end{proposition}
+
+\begin{proposition}[Intermediate populations]\label{prop:middle}
+For each integer \(22\le W\le311\) let
+\[
+               c_W=1+\floor{\frac{200(W-1)}{69}} .
+\]
+Form the 292 requests \((c_W,W)\) and \((62,22),(68,24)\).
+For any such request the score \(W\) is attainable by the algorithm
+on any word with H counts
+\(\floor{(c-1)/2},\floor{c/2}\), subject to one condition.
+For \(c=61,67\) the two endpoints must be H's of opposite parities.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from the propositions]
+Use Proposition~\ref{prop:small} for \(m\le25\) and
+Proposition~\ref{prop:large} for \(m\ge450\). For \(26\le m<450\)
+set \(B=U\), decreasing it by one when \(U\in\{61,67\}\) and
+the endpoint condition fails. We have \(\opt(w)\le B\le900\).
+For \(B\le60\), the 21 contacts of Proposition~\ref{prop:small}
+suffice, since \(69\cdot60/200=20.7\).
+
+Otherwise let \(W=\ceil{69B/200}\). The least integer capacity
+requiring \(W\) contacts is \(c_W\). Take \(c=c_W\), except that
+if \(c_W\in\{61,67\}\) and \(B>c_W\) take \(c=c_W+1\).
+The latter choice is exactly one of the two extra requests.
+In either case \(c\le B\). The two required populations are available
+because their sizes are nondecreasing in \(c\), and at \(U\) they
+are \(m,m+\mathbf 1_{\{M>m\}}\). Take the first required number of
+H's of each color in input order. If \(c=61\) or 67 we must have
+\(B=U=c\), and the entire H set and the two required endpoints
+are present. Apply Proposition~\ref{prop:middle} and restore the
+discarded labels. The score is at least \(W\).
+
+The algorithm uses the actual word to score each walk and can stop
+as soon as it reaches the prescribed bound. Ties may be broken by
+the order in which candidates are generated. The construction costs
+are discussed in Section~\ref{sec:implementation}.
+\end{proof}
+
+The 292 requests arise from changes in an integer score. Throughout
+the reduction every omitted position remains part of the walk.
+
+\section{Rungs with arbitrary backbone spacings}\label{sec:small}
+
+\subsection{One and two minority sites}
+Call two H indices eligible if their distance is odd and at least
+three. An eligible pair can be placed at \((0,0),(1,0)\), with a
+U-shaped path of the required odd length between them and parallel
+tails on the other side. Two eligible pairs sharing an index can
+also be realized together. Order the three indices \(i<j<k\),
+reversing the word if necessary to put their common index at \(i\)
+or \(j\). Join \(i,j\) by a U below the same two points. Put
+\(x=0\) or 1 according as the common index is \(i\) or \(j\).
+Then \(k-j=2b+x\) with \(b\ge1\). Continue from \((1,0)\) through
+\((b+x,0),(b+x,1),(x,1)\). Extend the prefix left and the suffix
+up. These paths meet only at their intended joins.
+
+If the optimum is at least three and \(m\le2\), two contacts must
+share a minority index. Thus these constructions suffice through
+optimum five. An optimum of six requires \(m=2\) and both minority
+sites at the two ends. Take three eligible partners of the initial
+site at indices \(2u+1,2u+1+2v,2u+1+2v+2z\), with \(u,v,z\ge1\).
+Join the successive points
+\[
+ (0,0),(0,-u),(1,-u),(1,0),(v,0),(v,1),(0,1),
+ (0,z),(-1,z),(-1,0)
+\]
+by straight unit steps, omitting empty segments. The partners are
+the three neighbors \((1,0),(0,1),(-1,0)\). The suffix extends
+left. This gives three contacts. If \(m=0\) a straight walk suffices.
+
+\subsection{The interval algorithm}
+Append two P's at even length and three at odd length. On the resulting
+circle choose H pairs in the order
+\(i_1,\ldots,i_t,j_t,\ldots,j_1\), allowing arbitrary skips.
+The pair \(i_s,j_s\) is a \emph{rung}. Its sites have opposite colors.
+The two arms advance inward in opposite backbone directions. The
+two advances \(d,e\) from one rung to the next have the same parity.
+
+After translation put the current rung at \((0,0),(1,0)\). All
+higher rows are empty. Keep two bits recording whether the left and
+right exterior rays of the current row are empty. A set bit can
+always be forgotten. Every new rung earns one contact, except that
+a closing arc of length one uses that rung as a backbone edge. Longer
+closing arcs are odd and are drawn as a U entirely on the unused
+side of the rung. The following moves give bonuses in addition to
+the new rung.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\linewidth]{moves.pdf}
+\caption{Three transitions, read upward. Dark vertices are required
+H's and open vertices may have either label. Dashed horizontal edges
+at the bottom and top are rungs. The orange edges are additional
+contacts. The advances in (a), (b) and (c) are \(5,5\), \(4,4\)
+and \(8,8\), respectively.}
+\label{fig:moves}
+\end{figure}
+
+\smallhead{Links and switches.}
+For even advances rise two rows on each side. An advance of two goes
+straight and frees its exterior ray. A longer left advance puts
+\(a=(d-2)/2\) extra horizontal steps in each direction. If its
+ray is free, pass through \((-a,0),(-a,1),(0,1),(0,2)\).
+Otherwise pass through \((0,1),(-a,1),(-a,2),(0,2)\).
+Thus a free ray stays free. For two even advances at least four,
+rise four rows and put the excursions on rows 1 and 2, freeing both
+rays. Two odd advances at least three admit the analogous rise of
+three rows. Reflect the left-arm formula in \(x=1/2\) for the right arm.
+
+For odd advances one can instead rise one row, using an exterior ray
+on each side longer than one. The left path goes through
+\((-a,0),(-a,1),(0,1)\) with \(a=(d-1)/2\). Each side longer than
+one earns one contact with its old endpoint. A unit side frees its ray.
+
+\smallhead{Slides.}
+For a right slide put \(a=d/2-1,\ b=e/2-1\) with both advances
+even. Use
+\[
+ (0,0),(-a,0),(-a,1),(1,1)
+ \quad\hbox{and}\quad
+ (1,0),(2+b,0),(2+b,1),(2,1).
+\]
+This needs the right ray and, if \(d>2\), the left ray.
+The new left endpoint touches the old right endpoint. The right
+ray remains free when \(e=2\). Include the reflection.
+
+\smallhead{Hooks and a second partner.}
+For a left hook take an interior H at odd distance \(u\ge3\) with
+\(d-u\ge3\) odd. With \(a=(u-1)/2,\ b=(d-u-3)/2\), pass through
+\[
+ (-a,0),(-a,1),(0,1),(0,2),(-b,2),(-b,3),(0,3),(0,4).
+\]
+The interior H scores against the old left endpoint. Two hooks
+also score across row 1. The other side can use a height-four link.
+A further move uses an intermediate H splitting the right advance
+as \(e=v+s\), \(s\ge2\) even. For the even case used below require
+\(d\ge4,\ v\ge2\), and either a free right ray, \(d\ge6\), or
+\(v=2\). This earns one contact for the intermediate site against
+the new left endpoint. The bent paths, including the reflected case,
+are given in the supplement, \supp{Capacity}, under \emph{Drawing a list}.
+All moves place new vertices in previously empty rows or on promised
+empty rays. Each bonus uses a newly placed site, and the two endpoints
+are separated by at least three steps on either arc.
+
+For the actual word store, for each ordered pair of opposite H's
+and each input mask, the best score on its inward interval.
+Maximize over stopping and moving to a strictly inner rung, trying
+the permitted intermediate H sites. Take the largest value with
+both rays free at the opening, deducting a unit outer cap if present.
+Induction on interval length proves the recurrence. Storing maximizing
+choices reconstructs the walk. Even direct enumeration of all such
+transitions is polynomial. The range maxima in \file{sublist.py}
+give the faster implementation described in \supp{Sublist}.
+
+\subsection{A certificate for all spacings}\label{sec:spacings}
+For \(3\le m\le6\) retain the \(m\) minority H's and \(m+j\)
+others, \(j=\min(2,M-m)\). For \(7\le m\le26\) retain \(m\)
+of each. For larger \(m\) use any 26 of each when invoking the
+absolute score bound. Let \(n\) be the number retained. Their
+circular order gives a binary list of colors. Equal successive colors
+require a positive even gap, distinct colors a positive odd gap.
+At a color change indicate whether the gap is one by a bit that
+may still be unknown. At least one gap is nonunit because of the
+padding.
+
+The usual target with minority count \(m\) is
+\(g_m=\ceil{3(2m+2)/8}\). When \(m\le6,\ j<2\) all H's are
+retained. After exposing \(u\) unit gaps we may substitute
+\[
+      \min\{2m+1+j,\ m(m+j)-u,\ 2n-\ceil{2\sqrt n}-u\}
+\]
+for \(2m+2\). Indeed the occupied H rows and columns, in numbers
+\(r,s\), support at most \(2n-r-s\) grid edges between H's, with
+\(rs\ge n\). The \(u\) known backbone edges cannot score.
+
+Here is the first test, for a partially specified list. Use two
+states, both rays clear or no promise. Only anchor a rung when
+its inner cap is certainly nonunit, and require this of the outer
+cap at the root. For a rung at ranks \(i,j\), expose the first and
+last inward unit bits \(l,r\). For each allowed pair of bits,
+maximize over stopping and choosing a rung \(i<x<y<j\).
+Then minimize over those bits. The child table uses only the old
+information. In particular, the algorithm may choose different
+drawings for different physical spacings.
+
+If the left color stays the same, even links preserve the state
+and a slide from clear earns one bonus. A reset is possible when
+\(x-i\ge2+l,\ j-y\ge2+r\), since each even advance must then
+be at least four. If the color changes, the left advance is long
+exactly when \(x-i>l\), and similarly on the right. Use the odd
+moves above. These tests follow by adding the positive gaps and
+using their known parities. For every realization the actual bits
+are among those minimized over. Thus induction on the interval
+gives a certified lower bound.
+
+On failure of the test branch on an unknown unit bit. When all
+bits are known, code odd gaps by 1 or 3, with 3 meaning at least
+three. An unsplit even gap has lower bound two but does not certify
+equality. If needed, split it into exactly two or at least four.
+At each node use the interval moves with lower bounds, exploiting
+an equality only when forced. A sum of lower bounds equal to two
+is exact for two unit steps or a known two. In particular the
+calculation never assumes that a drawing at a shortest even gap
+extends automatically to larger ones.
+
+There is a useful extra test at 26. For a cut of the 52 sites take
+the zeros in the first half and the ones in the other half in
+reverse. The counts agree. Pair in order, dropping a rung at a unit
+cap. Each drop enlarges the cap. If no rungs remain the test gives
+zero. Between retained rungs let \(S\) be the sides known to advance
+exactly two, and \(F\) the free rays. An even link returns \(F\cup S\),
+or both rays if both lower lengths are at least four. A slide toward
+side \(s\) is allowed if \(s\in F\) and \(F\cup S\) contains both
+sides. It earns one and returns \(S\cap\{s\}\). Keeping the best
+score for each output mask suffices. The independent calculation
+works from the last rung backward.
+
+\subsection{Projecting an unknown suffix}
+For balanced lists take the lexicographically first representative
+under rotation, reversal and exchange of colors. It starts at zero
+and ends at one, since otherwise a rotation extends the first run
+of zeros. Suppose prefix \(P\) leaves \(a\) zeros and \(b\) ones,
+including the last one. Every completion contains \(P1^b\) and
+\(P0^a1\) as subsequences. A successful unknown-spacing test on
+either proves the target for the entire prefix. For \(1\le i\le a\),
+\(2\le j\le b\), there is also a disjunction
+\[
+             P0^i1^j\qquad\text{or}\qquad P1^{b-j+1}0^{a-i+1}1 .
+\]
+Look at the \(i\)-th remaining zero. If fewer than \(j\) ones follow
+it, at least \(b-j+1\) precede it. This proves the disjunction.
+Both tests must pass when it is used. Skipping an H merges gaps and
+preserves the parity rule.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+H's per parity & Prefix tests & Successful projections & Full orders & Leaves\\
+\midrule
+17--23 & 256,151,178 & 185,099,497 & 3,777 & 152,216\\
+24 & 320,320,101 & 232,069,791 & 394 & 15,467\\
+25 & 1,387,726,940 & 1,008,380,451 & 3,405 & 185,719\\
+26 & 2,429,851,283 & 1,783,128,569 & 27,990 & 1,704,774\\
+\bottomrule
+\end{tabular}
+\caption{The small-population calculation. Full orders are those
+sent to the spacing test after projection. Leaves are residual
+even-gap classes, each verified by a separate scalar program.}
+\label{tab:prefix}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small}]
+The computation through 16 visits 25,946,081 circular lists and
+leaves 585 spacing classes for the additional moves. The prefix
+calculation above gives Table~\ref{tab:prefix}. In the last two
+rows the 16-bit prefixes, with first bit zero, are partitioned by
+their last six bits. Thus there are 64 disjoint classes before any
+further pruning. At 26, the 41,143 refinement roots produce
+3,368,405 nodes and 1,704,774 leaves, consistent with a binary
+forest. Of these leaves 23,917 use consecutive slides, 520,851
+use the two-ray recurrence and 1,160,006 use the interval paths.
+There are zero unresolved cases. Section~\ref{sec:implementation}
+identifies the reproduction programs. These computations give
+\(g_m\) through 25 subject to the small-count adjustment above,
+and \(g_{26}=21\). Taking a selection of 26 of each color proves
+the last assertion.
+\end{proof}
+
+In particular the small-population construction alone gives three
+eighths whenever \(\opt(w)\le56\), since \(8\cdot21=3\cdot56\).
+
+\section{Products of units}\label{sec:product}
+
+For the rest of the proof we work with the selected H's, adding
+four P's for even length and five for odd length. An H below means
+a selected H. All backbone distances count steps, including steps
+through unselected positions.
+
+\subsection{Cuts and charges}
+
+On each parity separately form maximal clusters of H's with successive
+distances two. Read the X parity forward and the Y parity backward.
+A cluster of odd size starts with a singleton. Pair the remaining
+sites consecutively into doubles. Call a singleton or a double a
+\emph{unit}. Use both readings, reversing the two directions together
+and regrouping the clusters. We use the notation
+\[
+\begin{array}{c|ccc}
+ & \text{sites} & \text{doubles} & \text{units}\\ \hline
+ X&N&x&a=N-x\\
+ Y&L&y&b=L-y
+\end{array}
+\qquad a\ge b,\qquad m=\min(N,L).
+\]
+Here \(m\) is the smaller count \emph{after} selection. All six
+counts are independent of the reading. Write \(u\) for the number of
+HH backbone edges.
+
+Represent each unit by its first site in its own reading. At each of
+the \(a+b\) cuts of the circular list of representatives, take the X's
+among the next \(b\) representatives in order and the Y's on the
+complementary arc in reverse. The counts agree. Match them in order.
+This gives a nested list, possibly empty.
+
+\begin{lemma}[Product of the cuts]\label{lem:prod}
+Each ordered pair of an X unit and a Y unit occurs exactly once.
+Among the pairs in any subproduct of \(r\) X units and \(s\) Y units,
+at most \(r+s\) occur as the first pair of a cut.
+\end{lemma}
+\begin{proof}
+Number ranks periodically from zero. Fix an X at rank \(i\), and
+let \(A(i)\) count the X's strictly before \(i\), with the count
+extended periodically by increments of \(a\). At a cut starting
+at \(j\) with \(i-b+1\le j\le i\), the forward rank among Y's
+of its partner is \(j-1-A(i)\pmod b\). Indeed start at the last
+Y preceding \(j\) and discount the X's between \(j\) and \(i\).
+These \(b\) ranks are distinct. For the second assertion the
+opening coordinates are the next X and the last preceding Y.
+Each moves once around its list as the cut moves around the circle.
+Keep only openings in the subproduct. Between consecutive retained
+pairs at least one coordinate changes, and there are at most \(r\)
+and \(s\) changes respectively. The cases of zero or one retained
+pair are immediate.
+\end{proof}
+
+It is useful to count in half contacts. Give a match of units
+\(g,h\) the charge \(2+|g||h|\), hence \(3,4,6\) for two singles,
+one double or two doubles. The total base charge over the cuts is
+\[
+                         NL+2ab .
+\]
+The geometry can realize a sum \(H\) of admissible charges to within
+one half contact, with a separate deduction of one contact per
+unit-length cap. Individual matches need not realize their charges
+separately. This is the reason for keeping a short list of pending
+sites in the drawing algorithm.
+
+\subsection{How a list becomes a walk}\label{sec:schedule}
+
+We specify the computer-assisted drawing lemma used below. Its
+coordinate tables and separate finite inductions are included in
+the mathematical supplement. The only data read from the input
+are the ordered sites, gaps, and the H indicators carried by certain
+gaps. A gap label 1 or 2 is exact. Larger labels are lower bounds
+of the indicated parity.
+
+\begin{lemma}[Drawing lists]\label{lem:schedule}
+For the nested lists described below the drawing algorithm realizes
+at least \(\floor{H/2}-c\) contacts, where \(c\) counts unit caps.
+The permitted charges are the base charges with the marked and
+terminal rules of Section~\ref{sec:marks}, the two alternatives
+for inserted blocks in Section~\ref{sec:insert}, and the separate
+directed charges of Section~\ref{sec:directed}. An outside cap
+credit, where applicable, is additional.
+\end{lemma}
+
+\begin{proof}[Proof by finite induction]
+We give the induction, the interface with the geometric moves and
+the sizes of the closure computations. In the supplement the full
+move lists and their coordinate proofs appear in \supp{Bilateral},
+\supp{Swing} \S1, \supp{Unit Switch} \S2 and \supp{Coupled Marks}
+\S1. The proof guide gives the source for each extension.
+
+A record consists of a contact interface, two pending suffixes of
+advances, and an integer lower bound on
+\[
+       2\,(\text{contacts obtained so far})-
+                         (\text{charges read so far}).
+\]
+There are four horizontal interfaces with the two ray bits and two
+vertical ones distinguished by which arm ends lower. The vertical
+case makes it possible to turn around the second site of a double.
+A record describes a partial drawing, with the unused upper region
+and any promised exterior rays free. Different records may represent
+different drawings. In particular a state is a \emph{set} of records.
+
+Open on the first sites of the two arms, or use a second partner in
+a horizontal or vertical opening. Leave unused sites pending. On the
+next input subtract its charge and append the advances on the two
+arms. Close under the legal moves. Each move consumes nonempty
+prefixes on both arms, using the last consumed site on either arm
+as center against the last and possibly one earlier site on the
+other. Add twice the guaranteed contact gain to the balance.
+A move shortens the pending lists, so this closure terminates.
+If the orientation changes, the preceding block must have started
+physically. Any unconsumed sites from that block are included in the
+new odd advances according to the switch rule. A terminal overlap
+is handled by a separate last input.
+
+For instance a marked even advance of two has a prescribed H in
+the middle. When several even advances are combined, a mark on the
+first interior step is guaranteed if the first advance is a marked
+two. A mark on the last interior step is guaranteed if the final
+advance is marked. These are sufficient data for the marked
+single-partner moves. The actual excursions use the physical lengths.
+Increasing a long gap by an even amount lengthens a pair of parallel
+segments in the free region. The coordinate tables check the occupied
+sites, incoming rays and outgoing promises for each move.
+
+After closure keep at most two pending advances per arm and the
+highest balance for a given key. Discarding records or lowering a
+balance can only weaken a guarantee. For the same input context a
+new state covers an old one if it supplies each old record with
+the same pending data, at least the same free-region promises and
+at least the same balance. Every continuation of an old record
+is then available. The context includes the orientation and any
+restrictions on the next labels. Start at the root, examine every
+allowed next input and retain uncovered successors. The check must
+terminate with all successors covered and every nonempty prefix
+allowing termination at balance at least \(-1\). Pending sites at
+termination are included in the closing arc. Since the realized
+score is integral this proves the floor in the lemma. A cap using
+a rung as a backbone edge accounts for the stated deduction.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Forward}&\multicolumn{2}{c}{Replay}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Family & States & Transitions & States & Transitions\\
+\midrule
+Base product &126&1,134&69&625\\
+Changes of orientation &410&6,748&310&5,090\\
+Directed end charges &174&1,559&26&227\\
+Marked units &850&32,266&588&22,310\\
+Isolated insertions &323&2,995&243&2,205\\
+Marked units with insertions &1,176&36,406&885&25,677\\
+\bottomrule
+\end{tabular}
+\caption{Selected closure calculations. The two programs use
+different reductions of the sets of records. The last row also
+has 20,904 and 9,600 terminal checks, respectively.}
+\label{tab:closure}
+\end{table}
+
+Table~\ref{tab:closure} records the results. For example, for the
+marked-unit calculation the first program clips upper balances at
+\(2+(\text{balance}\bmod 2)\) and drops balances below \(-10\).
+The replay clips above 1, drops below \(-12\), uses signed gap
+coordinates, and rechecks the retained states. For the version
+with insertions the replay checks all sixteen terminal choices.
+The supplementary checkers enumerate the finite inputs and verify
+these closure conditions. For an actual list one can keep the
+attaining predecessor of every record and draw its moves in order.
+\end{proof}
+
+\subsection{Consecutive H's pay for marked moves}\label{sec:marks}
+
+In either reading mark an H if the preceding site in its own reading
+is an H of the other parity. Each backbone HH edge marks both its
+endpoints in exactly one of the readings. Write \(q_+,q_-\) for
+the respective numbers of such edges, so \(q_++q_-=u\).
+An entry to a first site is short if the previous site of that parity
+is two steps away in the reading, and long otherwise.
+
+Here are the ordinary bonus rules in half contacts. On a noninitial
+match of two marked units credit at least one, except for a short
+first-only double facing a long second-only double. Credit two for
+two fully marked doubles or a marked singleton against a marked unit.
+The full table used in the finite range is given in
+\supp{Matched Edges} \S1. A double with its first site marked
+and a long entry can also earn credit against an unmarked double. At an ordinary opening
+use only the outside credit. When the two first sites are marked
+and the outer cap has length at least five, the two adjacent H's
+inside that cap touch and are nonconsecutive. They earn one actual
+contact. The same two sites touch in the double openings
+(\supp{Outer Cap}).
+
+Only the innermost units can overlap. Let \(D_0\) be the inward
+distance between their representatives. If it is at most the sum of
+the two extensions, each zero or two, retain just the first sites.
+At \(D_0=1\) with one double there are two backbone edges between
+the units. With two doubles there are three, for \(D_0=1\) or 3.
+These edges pay the full base price of the overlapping pair at two
+per edge. For a noninitial overlap the terminal rule charges four
+if one unit is a marked singleton or both doubles are fully marked,
+and three otherwise. At distance one the first condition always
+holds in one of its two forms. Deducting two for its unit cap leaves
+two. At distance three the net credit is at least three. In
+particular the ordinary marked bonus survives. A cut consisting
+only of the overlap can be bounded directly by allowing a score of
+two in the comparison. The actual algorithm needs no special move
+at the root.
+
+Every other unit cap uses an HH edge of the retained pair. These
+payments are disjoint over the cuts since each pair occurs once and
+a site belongs to one unit. Let \(G\) be the total net extra credit
+in a reading, including the opening and terminal rules. If all
+scores are at most \(t\ge2\), put
+\begin{equation}\label{eq:jk}
+ T=2t+1,\qquad J=NL+2ab-T(a+b),\qquad K=2u-J.
+\end{equation}
+The floor costs at most \(a+b\) half contacts. Thus
+\begin{equation}\label{eq:marked}
+ NL+2ab-2u+G\le T(a+b),\qquad G\le K.
+\end{equation}
+
+\begin{lemma}\label{lem:bonus}
+In a reading with \(q\) marking edges, \(G\ge7q^2/16-2q\).
+\end{lemma}
+\begin{proof}
+Let \(r,s\) count marked units, with \(v=2r-q,\ w=2s-q\)
+units having one mark. The other \(q-r,q-s\) units have two
+marks. On the two sides let \(c,d\) count short first-only
+doubles, and \(e,h\) long second-only doubles. We have
+\(c+e\le v,\ d+h\le w\), and also
+\[
+                 c+d+h\le s,\qquad d+c+e\le r.
+\]
+Indeed an X double of the first kind starting at \(i\) has a
+selected Y at \(i-1\) and none at \(i+1\). Hence \(i-1\) is
+the first site of a backward Y cluster with a marked long entry.
+Different such X units force distinct Y units outside the two
+exceptional kinds. Reverse roles for the other inequality.
+
+Before opening losses, the available bonus is at least
+\[
+       rs+(q-r)(q-s)-ch-de=(q^2+vw)/2-ch-de .
+\]
+If \(c\le v/2,\ d\le w/2\), then
+\(ch+de\le c(w-d)+d(v-c)\le vw/2\) by monotonicity on this rectangle.
+If \(c\ge v/2\), then
+\[
+ ch+de\le c(q/2-c)+cw/2+d(v-2c)\le q^2/16+vw/2.
+\]
+The case \(d\ge w/2\) follows by symmetry. This gives \(7q^2/16\).
+Lemma~\ref{lem:prod} loses at most \(r+s\) first credits at
+openings and \((q-r)+(q-s)\) second credits. The terminal rule
+has already protected the overlap credits. The sum lost is at most
+\(2q\).
+\end{proof}
+
+\subsection{Filling the opposite gaps}\label{sec:insert}
+
+The estimate above improves when many consecutive H's are available.
+When \(u\) is small there is a different source of contacts. Call an
+H \emph{isolated} if neither backbone neighbor is an H. On the
+circular list of all selected H's, split into maximal runs of one
+parity. Keep the isolated counts of the runs that contain at least
+one isolated site. Write these counts as \(e_1,\ldots,e_P\) and
+\(f_1,\ldots,f_Q\) for X and Y, with totals \(E,F\). Put
+\[
+ Z=\sum_{i=1}^P\sum_{j=1}^Q\min(e_i,f_j),\qquad
+ \delta=\pos{a+b-(N-2x)(L-2y)} .
+\]
+In particular \(Z\ge\min(E,F)\ge m-u\). For the first inequality
+use \(\sum_j\min(d,f_j)\ge\min(d,F)\), then sum over \(i\).
+For the second, each backbone edge excludes at most one site on
+each parity.
+
+\begin{lemma}[Insertion inequalities]\label{lem:insert}
+If none of the drawing procedures scores more than \(t\ge2\), then
+in each reading
+\begin{equation}\label{eq:insert}
+            2Z+2PQ+\delta\le K,\qquad G+2Z-PQ\le K .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In forward order assign every isolated Y to the preceding X
+representative. Assign every isolated X to the following Y
+representative, so the assignment is forward in that arm's own
+reading. Each resulting nonempty list is one run's isolated sites.
+Indeed between two successive X representatives the only possible
+other X is the second site of the first unit, two steps after its
+representative. Any Y before this second site is adjacent to X and
+cannot be isolated. Likewise on the other arm. The representative
+of an isolated member's own unit lies in the same gap, since a move
+by two steps to its mate cannot cross an opposite site without
+violating isolation.
+
+For every base pair match its two outgoing lists in their inward
+orders, stopping when one ends. A nonempty block reverses the roles
+of X and Y. Before a following base pair the block fits because
+all switches to or from the isolated sites have length at least
+three on each arm. For the final base pair consider the division
+between the two arcs of representatives. After the last X on the
+first arc there are only Y's, and before the first Y on the second
+arc there are only X's. When both lists are nonempty either both
+these intervening segments are nonempty or both are empty. Indeed
+the next representative on each arm must be of opposite color.
+
+In the first case insert the block at the end. The sites may differ
+from their representatives by two, but cannot cross. A crossing
+would require opposite representatives one or three steps apart.
+At distance one an inward move by two would be adjacent to the
+opposite representative, and the same is true at distance three.
+In the second case the division is an X-to-Y boundary. Move the
+block to the opening of the cut starting at that boundary. It now
+fits before the first base pair, or constitutes the whole list.
+This reassignment is unique because the first arc has length \(b\).
+Lemma~\ref{lem:prod} now counts each pair of nonempty lists once.
+Thus there are \(PQ\) inserted blocks with \(Z\) pairs in all.
+
+First use the unmarked rule, which charges \(2h+2\) for a reversed
+block of \(h\ge1\) pairs. Drop an overlapping final base pair.
+Its entire charge is covered by its two or three backbone edges.
+No inserted site can incur an end cost. The only possible source
+of odd total charge is a singleton facing a singleton. These
+pairs number \((N-2x)(L-2y)\) over the entire product, so the
+rounding allowance drops by \(\delta\). A list consisting solely of
+a single reversed pair has charge four and is covered by \(t\ge2\).
+This proves the first inequality.
+
+Now give the reversed block charge \(2h+1\), keeping ordinary
+marked bonuses except at the return to base. A block may lose
+at most two units of bonus on that next pair. This also covers the
+opening credit when the block moves to the front. At a terminal
+overlap following a reversed block the two first sites receive
+charge three before the cap deduction, losing at most one from
+the marked rule. There is no loss after a final block. Thus each
+block adds at least \(2h-1\) to the marked comparison. With a
+rounding allowance of one per cut we obtain the second inequality.
+The two block rules use the last two finite inductions in
+Table~\ref{tab:closure}. The proof of their input conditions is
+given in \supp{Inserts} \S\S1--2 and \supp{Five} \S1.
+\end{proof}
+
+Adding the first inequality to twice the second cancels the run
+product \(PQ\). This cancellation lets the same argument handle
+words dominated by isolated H's and words with many HH edges.
+
+\begin{corollary}\label{cor:J}
+Under the same score assumption,
+\[
+    3K\ge6Z+2G+\delta,\qquad
+    J\le -2m+\frac{14}{3}u-\frac7{96}u^2 .
+\]
+\end{corollary}
+\begin{proof}
+Take the reading with larger \(G\). Its credit is at least the
+mean of the bounds in Lemma~\ref{lem:bonus}, which is at least
+\(7u^2/64-u\) since \(q_++q_-=u\). Use \(K=2u-J\),
+\(Z\ge m-u\) and \(\delta\ge0\).
+\end{proof}
+
+\section{Separated centers against units}\label{sec:directed}
+
+The symmetric bound is weakest when the two unit counts differ
+substantially. In that case we can keep just one site of each X
+unit and use the resulting separation. In the forward X clusters
+choose the first, third and subsequent alternate sites. The set
+of \(a\) centers so obtained is fixed in both directions.
+Its sites are at least four steps apart around the padded circle.
+Let \(p\) count backbone edges joining centers to Y sites.
+In particular \(p\le\min(u,L)\) since a Y cannot touch two centers.
+
+\begin{lemma}[Directed estimate]\label{lem:D}
+If all the directed lists have score at most \(t\), then
+\begin{equation}\label{eq:directed}
+           D=2a(L+2b-T)-4b^2\ \le\ 4p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the alignment and its accounting. The full local
+conditions and the construction at the ends of an alignment are
+in \supp{Long Entry} \S2 and \supp{Switch Ends} \S\S1--2.
+
+Make two rows by reading the circle in opposite directions.
+In each regroup Y in that reading. Order the centers and Y units
+by their last site, placing a center inside a double before its
+Y token. Suppose first \(a>b\). Starting after a minimum of the
+running count of centers minus tokens, cancel each Y against the
+latest uncanceled center. Put each surviving center in a plain
+slot. Between plain slots end a marked slot at each Y, including
+the centers since the preceding slot. There are \(a\) slots and
+\(b\) marks in each row. A run of \(v\) marked slots has \(v\)
+centers and at least \(i\) in its first \(i\) slots. Indeed no
+cancellation crosses a surviving center.
+
+Align the rows at all \(a\) shifts. A singly marked column uses
+the Y against the opposite plain center. In a doubly marked column
+of ranks \(i,j\) in the two runs, use the partner of larger rank
+against the center of smaller \emph{ordinal} in the other run.
+Break all equal ranks by a fixed priority and try both priorities.
+This respects circular order. A run supplies centers only at an
+initial overlap, and supplying its \(i\)-th center leaves unused
+its partners through rank \(i\).
+
+Charge four for an accepted double, three for a singleton. The
+drawing rules for these lists are as follows. Let \(d,e\) be the
+advances to the new X and the first new Y from the last used
+sites on their respective arms. A switch means the X side changes.
+\[
+\begin{array}{lccc}
+\toprule
+ &\text{Y size}&(d,e)&\text{charge}\\ \midrule
+ \text{same}&1&(4,4)&3\\
+ \text{same}&2&(4,2),(4,4)&4\\
+ \text{switch}&2&(1,3),(3,3)&4\\
+ \text{switch}&1&(3,5)&3\\
+ \text{switch}&1&(1,3)&2\\
+ \text{switch}&1&(3,3)&1\\
+\bottomrule
+\end{array}
+\]
+As before 3, 4 and 5 are lower bounds with parity fixed. A used
+center and an immediately following Y token cannot both be used
+in that row, by the cancellation and ordinal rule. This excludes
+a center inside a used double or one step before a used partner.
+Three steps before a used singleton is impossible as well. No
+other center can intervene, and an intervening Y token would end
+two steps before a singleton, contrary to the grouping. Hence the
+only ordinary loss is one on a singleton at a switch with \(d=1\).
+Such a center is plain, for a marked center would have left the
+preceding partner unused. Flag a run if its final Y is followed
+one step later by the next plain center.
+
+When two run ends align and the row supplying the center is
+flagged, pair its unused last Y site with the next plain center
+in the opposite row. Both following slots are plain. The advance
+to the inserted Y is at least three by center separation. The
+opposite advance is one exactly when its run is flagged. Thus
+the insertion earns two with both flags and one otherwise, using
+the last two rows of the table. The skipped plain center ensures
+the next used center in that row is at least five steps beyond
+the insertion. These insertions use disjoint doubly plain columns.
+
+Before resolving double marks, the total charge over all shifts
+is \(2a(3b+y)=2a(L+2b)\). Deduct four for each of the \(b^2\)
+double marks, saving one whenever the discarded partner is a
+singleton. Average over the two priorities. We check that savings
+and insertions cover the switch losses.
+
+Fix runs of lengths \(v,w\) in the two rows. A loss after the first
+run requires its flag and an opposite singleton of rank \(j\).
+There is at most one such shift per \(j\). For \(j>1\) the preceding
+column has ranks \(v,j-1\) and must have used the first partner.
+The loss has weight at most one for \(j\le v\), one half for
+\(j=v+1\), and zero later. Compare that singleton with the
+\emph{last} partner of the first run, possibly at a different shift.
+
+If the last partner is a double, the comparison saves one for
+\(j<v\) and one half for \(j=v\). The unpaid amount is at most
+zero, one half, or one according as \(v>w,v=w,v<w\). Those are
+exactly the probabilities that the flagged row supplies the center
+when the ends align. The insertion then covers the balance.
+If the last partner is a singleton the comparison saves one
+whichever partner is discarded. Only the two final singletons
+could use the same saving twice. When both flags occur the
+insertion there earns two. In the two-double case the two sets
+of singleton savings are disjoint, and either only the shorter
+run needs the insertion or the two priorities pay separately.
+Thus the average net charge is at least \(2a(L+2b)-4b^2\).
+
+To split an alignment into nested lists, represent the used units
+by their first sites in their own readings. The circular
+correspondence is order reversing. Interpolate it by a decreasing
+circle homeomorphism. Its two fixed points follow by subtracting
+the identity from a decreasing lift, which drops the difference by
+two circumferences per turn. No paired representative is fixed,
+since its partner has opposite parity. The two intervening arcs
+are exchanged. Each gives a nested list on its own copy of the
+word. Only a last match can overlap after a double expands. Drop
+it at cost four, paid by the two edges from the center between
+the Y sites. A unit cap costs two, paid by its edge. For a given
+supplying direction the center slot and partner slot determine the
+shift. Summing over directions costs at most \(4p\) for each
+priority. The extra insertion cannot use a cap edge. Its only
+possible adjacent center is the skipped one, which in the opposite
+order would be canceled against the following token and could not
+be the plain center of the insertion.
+
+For \(a=b\) simply shift all centers against all opposite partners.
+The total charge is \(a(L+2b)\ge2a(L+2b)-4b^2\), since \(L\le2b\).
+The same split and end bounds apply. There are at most \(2a\)
+lists, so rounding costs at most \(2a\) half contacts. Consequently
+\(4at\ge2a(L+2b)-4b^2-4p-2a\), as required.
+\end{proof}
+
+\section{Eliminating the unit counts for large inputs}\label{sec:large}
+
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+Suppose \(m\ge450\) and the best score \(t\) is strictly below
+\(69U/200\), where \(U=N+L+1\). We can replace \(t\) by
+\(\max(2,t)\) if needed. By Corollary~\ref{cor:J} and
+Lemma~\ref{lem:D},
+\begin{equation}\label{eq:two}
+ J\le-2m+\frac{14}{3}u-\frac7{96}u^2,\qquad D\le4u.
+\end{equation}
+Both left sides decrease when \(T\) increases, so these inequalities
+remain true with
+\[
+ T=1+69U/100\le1.38m+2.38\le1.386m .
+\]
+Set \(s=2b,\ d=T-s,\ A=2(L-d)\). Then
+\[
+             J=NL-Ts/2-da,\qquad D=Aa-s^2.
+\]
+If \(d\le0\), use \(a\ge s/2\) to obtain
+\(J\ge NL-Ts+s^2/2\ge NL-T^2/2>0\). The right side of the
+first inequality in \eqref{eq:two} is negative, a contradiction.
+
+We therefore have \(0<d\le0.386m\) since \(s\ge L\).
+It follows that \(A\ge1.228m\) and \(4d/A\le4/3\).
+Adding \(d/A\) times the second inequality to the first eliminates
+\(a\) and gives
+\[
+ J+\frac dA D\le -2m+6u-\frac7{96}u^2
+       \le -2m+\frac{864}{7}<-2m+124.
+\]
+Multiplying by \(A>0\) and collecting terms would give
+\begin{equation}\label{eq:cubic}
+ \mathcal F=(2(NL+2m-124)-Ts)(L+s-T)-s^2(T-s)<0 .
+\end{equation}
+Put \(r=m-450,\ k=s-L\), both nonnegative. In all three assignments
+of the selected counts, the coefficients of \(10^4\mathcal F\)
+are positive, as shown in Table~\ref{tab:coeff}. This contradicts
+\eqref{eq:cubic}.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Monomial & \(N=L=m\) & \(N=m+1,\ L=m\) & \(N=m,\ L=m+1\)\\
+\midrule
+\(1\)&660363650&22032200&1295647044\\
+\(r\)&13402961&10605444&16256532\\
+\(k\)&7423361&9496244&5357244\\
+\(r^2\)&46344&43288&49532\\
+\(rk\)&41744&46288&37288\\
+\(k^2\)&1046200&1032400&1062400\\
+\(r^3\)&44&44&44\\
+\(r^2 k\)&44&44&44\\
+\(r k^2\)&2400&2400&2400\\
+\(k^3\)&10000&10000&10000\\
+\bottomrule
+\end{tabular}
+\caption{Complete expansion of \(10^4\mathcal F\). Integer polynomial
+multiplication gives the displayed coefficients. A second check
+takes exact finite differences in the two variables and verifies
+positivity in the binomial basis.}
+\label{tab:coeff}
+\end{table}
+
+\section{The intermediate calculation}\label{sec:middle}
+
+We now prove Proposition~\ref{prop:middle}. This part uses a finite
+calculation on necessary conditions for failure. We give the
+variables, the bounds, the structure of both enumerations and the
+final rejection tests. The accompanying mathematical supplement
+is part of the proof. Its guide \file{proof/README.md} identifies
+the precise sections containing the additional drawing and counting
+lemmas, including the finite matching tables.
+
+\subsection{What a counterexample would have to satisfy}
+
+For a request \((c,W)\) put \(t=W-1\) and let \(N,L\) be the
+requested counts, in either order. Throughout this section
+\(T=2t+1\) is an integer. For each
+\[
+ 0\le x\le\floor{N/2},\quad 0\le y\le\floor{L/2},\quad
+ a=N-x\ge b=L-y,\quad k=L-2y ,
+\]
+form \(J,K,D,\delta\) as above for
+\(0\le u\le\min(N+2y,L+2x)\). To see the bound on \(u\), count
+HH edges at X sites. An X with two adjacent Y's uses two successive
+members of a spacing-two Y cluster. A cluster of size \(j\) has
+\(j-1\le2\floor{j/2}\) such pairs. This proves \(u\le N+2y\),
+and reversing colors proves the other bound.
+
+The first filters are
+\begin{equation}\label{eq:first}
+ \begin{gathered}
+ (7u-224)^2\le224^2-7\cdot96(J+2m),\quad D\le4\min(u,L),\\
+ 7u^2\le64(K+u),\qquad
+ 2u-10\le\max(G_+,G_-)\le K,\qquad J\le10.
+ \end{gathered}
+\end{equation}
+The first line is \eqref{eq:two} after completing a square and
+using \(p\le L\). The first inequality of the second line follows
+by averaging Lemma~\ref{lem:bonus}. The joint credit bound is
+explained below. It implies \(J\le10\).
+
+For \(a>b\) the finite algorithm also aligns rows of whole X units
+against Y units. A usable second X can be restored if the preceding
+column supplied a double partner in the same orientation. The
+comparison also distinguishes a change of orientation at a flagged
+end. The constructions and the two counts of these gains are
+proved in \supp{Flag Pairs} \S\S1--4 and \supp{Prior Double}
+\S\S1--2. We state the precise numerical tests. Write
+\[
+ Q_0=2aL-2b^2+k^2-2at,\qquad
+              H(v)=\pos{v-x}\pos{v-3}.
+\]
+The product and restored-center bounds require
+\begin{align}
+ \max\{0,u-2x,\ceil{D/4},\ceil{Q_0/2}\}
+                &\le p\le\min(u,L),\label{eq:inc}\\
+ H(\floor{p/2})+H(\ceil{p/2})&\le K.\label{eq:h}
+\end{align}
+Here \(u-2x\) follows by omitting \(x\) X sites. The last bound
+uses the two readings, splitting the incidence as evenly as possible
+in the convex function \(H\). The proof is in \supp{Matched Edges}
+\S3. For the flag counts \(i\ge j\) in the two rows, we need
+\[
+  0\le j\le i\le\min(u,a-b,b),\quad i+j\le u,\quad i(i-3)\le K.
+\]
+Set \(\lambda=\pos{x-k-i},\ \mu=\pos{x-k-j}\). The flag comparison is
+\[
+ 2\big(D-4u-2x+\pos{k-i}\pos{k-j}+ij\big)
+                   +\min(4\lambda\mu,y\lambda)\le0 .
+\]
+It suffices to keep the smallest \(p\) passing the lower bounds.
+Reducing required total incidence can only weaken the later
+requirements on the two readings. When \(a=b\) omit the strict
+alignment tests and retain \eqref{eq:first} and \(p\ge\max(0,u-2x)\).
+
+\subsection{Which marked edges can occur together?}
+
+In a reading with \(q\) directed edges count the marked units
+according to the following disjoint classes. All entries are
+nonnegative integers.
+\[
+\begin{array}{lcc}
+\toprule
+ & X &Y\\
+\midrule
+\text{Both sites marked} &f&g\\
+\text{Only first marked, short entry} &d_X&d_Y\\
+\text{Only second marked} &i&j\\
+\text{Only first marked, long entry, including singles} &A&B\\
+\bottomrule
+\end{array}
+\]
+Thus \(2f+d_X+i+A=2g+d_Y+j+B=q\). In this subsection write
+\(d_X=c_1,d_Y=c_2\) to distinguish these counts from the request.
+Put \(r=q-f,\ s=q-g,\ v=r-i,\ w=s-j\).
+If \(z\) edges join two second sites, the matrix of edge counts
+by endpoint rank within the X and Y units is
+\[
+ \begin{pmatrix}
+  e & g+j-z\\ f+i-z & z
+ \end{pmatrix},\qquad e=q-f-i-g-j+z .
+\]
+All entries must be nonnegative. A mixed edge gives an overlap at
+representative distance one. If both units are doubles there are
+two such mixed edges and both units are fully marked. Let \(h\)
+count these paired occurrences. Every other mixed edge uses a
+singleton on the first-site side. The long-entry constraint used
+in Lemma~\ref{lem:bonus} also applies. In all,
+\begin{equation}\label{eq:types}
+ \begin{gathered}
+  e\ge c_1+c_2,\quad 0\le h\le\min(f,g,g+j-z,f+i-z),\\
+  g+j-z-h\le A,\qquad f+i-z-h\le B,\qquad f+c_1+i\le x .
+ \end{gathered}
+\end{equation}
+In a single direction the edges incident to the spaced centers
+use distinct units on both sides. Their incidence is therefore
+at most \(\min(r,s)=q-\max(f,g)\).
+
+For completeness we give the numerical credit function used in
+the first pass. Let \(n_1,n_2\) count long-entry fully marked
+doubles. For a relaxation use \(n_1=\pos{c_2-A}\),
+\(n_2=\pos{c_1-B}\), since each short first-only mark forces a
+distinct long first mark across its edge. For the detailed pass
+let these counts range from those lower bounds through \(f,g\).
+Set
+\begin{align*}
+ S_0&=\min(f+c_1-n_1,g+c_2-n_2,v+c_1-e,w+c_2-e),\\
+ I&=\pos{i-z}+\pos{j-z},\qquad R_0=i(g+B)+j(f+A)+ij,\\
+ Z_0&=\pos{z-\min(f,g)+h},\\
+ F_0&=fg+Aw+(f+c_1)B+n_1c_2+c_1n_2 .
+\end{align*}
+When \(h=f=g>0\) and \(A=B=c_1=c_2=0\), further cap
+\(S_0\) by \(h-1\). A lower bound on \(G\) is
+\begin{align}
+ G_0={}&2z+I+\pos{F_0-e-\min(S_0,f-n_1,g-n_2)}
+ \nonumber\\[-2pt]
+ &+\max\{rs-c_1j-c_2i-r-s,\,
+       vw-e-S_0+\max(I+Z_0,R_0-r-s)\}.                  \label{eq:credit}
+\end{align}
+Here \(S_0\) bounds losses at the short outside openings.
+A second--second edge gives an overlap at distance three, accounting
+for \(2z\). At least \(I\) second-only units meet singletons, and
+at least \(Z_0\) of the distance-three overlaps have a second-only
+unit. The maximum counts first credits in two ways, either by
+the entire marked product or by first treating units with marked
+first sites. The positive part counts the protected second credits.
+The opening count, the special \(h-1\) bound and the disjointness of
+these charges are proved in \supp{Inner Turn} \S2, equations (4)--(6).
+
+\smallhead{Joint credit.}
+Minimizing \eqref{eq:credit} over the relaxed profiles for
+\(q=0,\ldots,11\) gives, in order,
+\[
+             0,\ 0,\ 2,\ 3,\ 6,\ 9,\ 13,\ 17,\ 24,\ 30,\ 39,\ 47 .
+\]
+For \(q\ge12\) Lemma~\ref{lem:bonus} gives at least \(4q-10\).
+The lower bound \(4q-11\) therefore holds throughout. If the two
+directed counts differ, the larger is at least \((u+1)/2\).
+Otherwise the only way to violate the joint bound in
+\eqref{eq:first} is equality at \(4q-11\) in both directions,
+with \(q\in\{5,6,7\}\).
+
+For these three values enumerate the long fully marked counts in
+\eqref{eq:credit}. Equality forces \(A+B+n_1+n_2\le2\) per
+reading. Over the two readings this quantity counts twice the
+number of maximal consecutive H blocks of length at least two.
+Indeed the other endpoint of a long first mark has exactly one
+backbone H neighbor. Hence there are at most two such blocks.
+The check of their two extension parities and their orientations
+in \supp{Short Runs} \S2 gives respective minima \(11,14,22\)
+for one block and \(12,15,20\) for two. Each exceeds \(4q-11\).
+This proves the joint lower bound.
+
+\subsection{From directed edges to isolated sites}\label{sec:profile}
+
+For each directed count \(q\), form a table of minimum credits
+for an upper bound on X doubles and a lower bound on incidence.
+The first enumeration uses \eqref{eq:types}--\eqref{eq:credit}.
+The second starts with the four entries of the edge matrix,
+separates the paired mixed edges and infers the possible unit types.
+Up to \(q=42\) they compute the preliminary table. For every \(q\)
+use Lemma~\ref{lem:bonus}. With \(Z_*\) a lower bound on \(Z\),
+retain a split \(q_++q_-=u\) only if both readings can meet the
+credit budget
+\begin{equation}\label{eq:budget}
+        C_*=\min\{K,\floor{(3K-\delta)/2}-3Z_*\}
+\end{equation}
+and the sum of their possible incidences reaches \(p\).
+The validity of this test follows from Corollary~\ref{cor:J}.
+Start with \(Z_*=\max(0,m-u)\). Repeat the test after bounding
+the size of one run as below. This repetition uses the same
+incidence constraint with a smaller budget.
+
+For the remaining cases keep actual long-entry counts. Restrict
+\(f+i-z-h\le k\) since that many Y singletons are required.
+Let \(\sigma_X=\max(r-x,g+j-z-h)\),
+\(\sigma_Y=\max(s-y,f+i-z-h)\). These bound the marked
+singletons from below. A second lower bound on the credit in
+the product of marked units is
+\[
+ G_1=rs-c_1j-c_2i+F_0+\sigma_Xj+\sigma_Yi-2(r+s)+2z .
+\]
+A marked singleton facing a second-only unit earns a second credit,
+outside the first-marked product counted in \(F_0\).
+At most \(r+s\) openings lose at most two credits apiece, and
+the distance-three terminal rule leaves at least two more per
+second--second edge. In addition, at least \(b_0=\pos{y-s}\)
+Y doubles are unmarked. Their pairs with the \(n_1\) long-entry
+fully marked X doubles supply one credit apiece except possibly
+at \(n_1+b_0\) openings, by Lemma~\ref{lem:prod}. This uses a
+disjoint product. The resulting lower bound is
+\[
+                g_*=\max(G_0,G_1)+\pos{n_1 b_0-n_1-b_0}.
+\]
+The detailed counting proofs are in \supp{Blocks} and
+\supp{Slots} \S4.
+
+For each reading record the lower credit \(g_*\), the incidence
+capacity \(v_*=q-\max(f,g)\) and the two long first counts
+\(\lambda_X=A+n_1,\lambda_Y=B+n_2\).
+If another record has at most the credit and at least the other
+three coordinates, it is sufficient to keep that other record.
+The comparison uses only upper bounds on these three coordinates.
+For the two retained readings require \(v_++v_-\ge p\) and set
+\begin{align*}
+ G_*&=\max(2u-10,g_+,g_-),\\
+ E_*&=N-\floor{(u+\lambda_{Y,+}+\lambda_{Y,-})/2},\\
+ F_*&=L-\floor{(u+\lambda_{X,+}+\lambda_{X,-})/2}.
+\end{align*}
+The last two expressions lower bound the isolated populations.
+Indeed, for actual counts a degree-one X in the backbone HH graph
+gives one long first mark on Y across the two readings, and every
+such mark comes from exactly one degree-one X. The other nonisolated
+X's have degree two, and the sum of X degrees is \(u\). This proves
+the formula for \(E_*\), with equality for the actual data. The
+same argument applies to \(F_*\). Replacing actual counts by upper
+bounds allows us to select just the guaranteed numbers of isolated
+sites for a weaker comparison.
+
+Require \(p\le L-F_*\). Among the \(x\) sites omitted from the fixed
+X centers, the number of isolated ones is at most
+\begin{equation}\label{eq:omit}
+ d_*=x-\max\{q_+-v_+,q_--v_-,\ceil{(u-L+F_*)/2}\}.
+\end{equation}
+Each omitted site meets at most one edge in each direction and at
+most two overall. At least \(u-L+F_*\) edges miss the centers,
+proving the bound. Discard a negative \(d_*\). At least
+\(\max(E_*-d_*,a-L+F_*)\) centers are free of adjacent Y sites.
+
+\subsection{Run sizes and auxiliary matchings}
+
+The following tests use two additional interval searches. In the
+first, select H sites with no two consecutive, group them into
+units as before, and permit at most one singleton in each
+spacing-two cluster. Match disjoint opposite units in nested order.
+The orientation can change between matches. The charge
+\(2+|g||h|\) is valid by the orientation-change induction
+in Table~\ref{tab:closure}. In the second search take an X center
+against one or two Y sites, allowing a one-step advance to a center
+on a change of orientation. The input restrictions and the interval
+recurrences are in \supp{Swing} \S1 and \supp{Unit Switch}
+\S\S2--3. These searches optimize over choices of sites. They
+therefore include the specific sublists used in the tests.
+
+Here is an example of a run bound. Write \(h_0=\ceil{W/2}\).
+If \(y\ge h_0\), a run of \(r_0\) isolated X sites can have at
+most \(\floor{(t+x)/2}\) members under failure. Group its sites
+into \(j_0\) doubles and \(r_0-2j_0\) singletons. All Y doubles
+lie on the complementary arc, since a Y double cannot straddle an
+isolated X. If there are at least \(h_0\) X units, match that
+many against Y doubles to earn \(2h_0\) contacts. Otherwise use
+all the X units to earn
+\(2(r_0-2j_0)+3j_0=2r_0-j_0\ge2r_0-x\).
+This proves the bound. After \eqref{eq:omit} use \(d_*\) in
+place of \(x\), since each isolated double contains an omitted
+site. Other useful run bounds split the opposite units into two
+blocks or match the entire run while giving priority to doubles.
+Their statements, with the ranges in which they apply, are in
+\supp{Concentration} \S2, \supp{Blocks}, \supp{Slots} \S\S2--3
+and \supp{Retain} \S4.
+
+The small requests require some information about the order of
+free centers and Y units. We illustrate the finite matching method
+at \(c=90,\ W=32\). Pick \(t_0\) isolated centers and retain the
+\(y\) doubles. In their circular order let \(r_0\) count the runs
+of Y tokens and \(S_i\) be the sum of the \(i\) largest such run
+sizes, taking all runs if fewer. The following conditions suffice
+for sixteen nested pairs, hence 32 contacts.
+\[
+\begin{array}{rrrl}
+\toprule
+ y&t_0&\text{minimum }a&\text{condition}\\ \midrule
+ 19&26&37&S_2\ge10\\
+ 20&24&35&r_0\le8\ \text{or}\ S_2\ge9\\
+ 21&22&33&r_0\le8\ \text{or}\ S_2\ge10\ \text{or}\ S_3\ge12\\
+\bottomrule
+\end{array}
+\]
+The proof of this table in \supp{Gaps} \S\S2--3 first tests the
+chosen circular orders. For a given order the interval recurrence
+allows deletion of either end or pairing of opposite ends, then
+maximizes over rotations. Any deficient order with more free centers
+remains deficient on deleting some of them. It can therefore be
+generated by inserting centers in smaller deficient orders.
+A blocked center may replace the one or two adjacent tokens it
+touches. Make a graph of possible replacements that leave the
+order deficient. Join replacements using disjoint places when
+performing both also leaves it deficient. If all repairs by at most
+two replacements fail, the actual blocked centers must give a
+clique. Bounding this clique eliminates the deficient orders.
+Only the repairs enter the folding algorithm, through the interval
+search. The graph enumeration is a proof calculation.
+
+In applying the table, \(E_*-d_*\) supplies isolated centers.
+Each represented Y run fits in one gap between retained centers.
+Of the chosen \(F_*\) sites at least \(F_*-k\) lie in doubles, so
+at least \(\ceil{(F_*-k)/2}\) different doubles are represented
+when \(F_*>k\). For example if \(y=19,\ E_*-d_*\ge26,\ a\ge40\),
+at most two represented Y runs and \(F_*-k\ge19\) suffice.
+The programs use the conservative thresholds stated in
+\supp{Gaps} \S4. The other small tables and their hypotheses
+are in \supp{Center Circles}, \supp{Slack}, \supp{Blocked Centers},
+\supp{Twelve}, \supp{Retain} and \supp{Mixed Gaps}. These include
+cases where some partners are singletons. The loss relative to
+a double partner is at most one half contact per singleton in the
+center matching.
+
+\subsection{End conditions and final exclusion}
+
+At \(c=61,67\) both ends are H's on opposite parities. In addition
+to the padded construction, run a symmetric pairing on the unpadded
+even cycle. On opening this cycle its closing HH edge scores one.
+An all-H cycle can use the perimeter of a two-row rectangle.
+Otherwise each parity has a break in its clusters. Closing the
+chain adds one HH edge. On either parity the double count stays
+fixed or increases by one, since joining two clusters of sizes
+\(i,j\) changes
+\(\floor{i/2}+\floor{j/2}\) to \(\floor{(i+j)/2}\).
+Try all four possibilities, regrouping in both directions.
+The tests for failure of this extra drawing are those of
+\supp{Open Cycle} at 67 and the marked version of \supp{Ring}
+\S2 at 61. If every possible closed inventory forces success the
+padded inventory is excluded.
+
+For the final test let \(P,Q\) now count runs represented by the
+chosen lower totals \(E_*,F_*\), respectively. Restricting to these
+sites weakens the unmarked bound. For the marked comparison one
+can use the selected subsets in their gaps, retaining all base
+units. Equivalently, \(2Z-PQ\) cannot decrease when one adds
+a site, even in a new run. Adding a new positive part against
+\(Q\) positive parts adds at least \(Q\) to \(Z\).
+The allowed integers satisfy
+\begin{align*}
+ P-Q&\le\min(L-F_*,\, b-\ceil{F_*/2}),\\
+ Q-P&\le\min(N-E_*,\, a-\ceil{E_*/2}).
+\end{align*}
+For instance between consecutive represented X runs a Y run
+must occur. A Y run without chosen sites uses at least one
+unchosen Y site. For the unit bound, separate the Y units
+needed for the chosen sites from those between the remaining
+represented X runs, as proved in \supp{Retain} \S2. Additional
+limits from alternating centers and partner tokens are given in
+\supp{Extended} \S2.
+
+Fix the number of positive parts on each side, the largest X part
+and the upper bounds on the others. Concentrate the remaining
+mass as far as the bounds permit. For fixed opposite entries the
+function \(z\mapsto\sum_j\min(z,f_j)\) is concave, so moving
+a unit from a smaller part to a larger one, respecting positivity
+and the cap, cannot increase the sum. Apply this argument on both
+sides. It gives the minimum \(Z_{\min}\) under the relaxed bounds.
+The first calculation works with the parts, the second with their
+column heights, using
+\[
+ Z=\sum_{h\ge1}\#\{i:e_i\ge h\}\,\#\{j:f_j\ge h\}.
+\]
+In particular \(Z\ge PQ+\min(E_*-P,F_*-Q)\) by removing one
+from each part. This also gives a useful early rejection test.
+
+\begin{proof}[Proof of Proposition~\ref{prop:middle}]
+Suppose all walks fail a request. The selected sites give an
+inventory satisfying \eqref{eq:first} and the applicable directed
+tests. Its two directed edge profiles must pass
+\eqref{eq:budget} and \eqref{eq:omit}. The actual runs supply
+admissible positive parts. Both computations verify \(u<m\)
+before invoking positivity of the isolated totals. A tie \(a=b\)
+can reach the detailed comparison only at \(c=64\).
+From Lemma~\ref{lem:insert} failure requires both
+\begin{equation}\label{eq:last}
+             2Z_{\min}+2PQ+\delta\le K,\qquad
+             2Z_{\min}-PQ+G_*\le K .
+\end{equation}
+The programs exhaust the following loops.
+\begin{enumerate}
+\item Generate the requests, enumerate the two double counts and
+the HH count, and apply the cap and incidence inequalities.
+\item Split the edges into their two orientations. Bound each
+credit and apply the incidence test, first at the elementary
+isolated lower bound and again under the single-run caps.
+\item Combine the undominated directional profiles. Compute the
+isolated totals, omitted-site bounds and stronger run caps.
+Use the small matching tests when their hypotheses hold.
+\item For each remaining number of parts and largest X part,
+test \eqref{eq:last}. A surviving choice terminates the
+verification with the offending data.
+\end{enumerate}
+The unit enumeration examines 3,955,372 assignments of the two
+unit counts before filtering. It uses 11,660 distinct detailed
+table keys and tests 214,367,988,811 detailed profiles. The largest
+directed count needed in this table is 34. No request has a
+surviving choice. The edge enumeration independently recovers the
+requests in reverse order from the largest possible failing score.
+It too excludes all 292 requests. Thus a failing inventory cannot
+exist.
+\end{proof}
+
+\section{Construction and reproducibility}\label{sec:implementation}
+
+\subsection{The folding algorithm}
+
+The entry point is \file{fold} in \file{direct_fold.py}. We summarize
+its control flow to distinguish the work on a word from the offline
+verification.
+\begin{enumerate}
+\item Compute the parity counts and the degree bound. For \(m\le2\)
+use the one-, two- and three-contact constructions. For \(3\le m\)
+with adjusted bound at most 60 use the interval algorithm on all
+H's of the original word.
+\item Otherwise form the selection of Section~\ref{sec:reduce}.
+For a special endpoint request try the unpadded cycle construction.
+Run the marked cuts in each reading, the fixed-center alignments
+and the two insertion constructions on the selection.
+\item For the intermediate requests include the whole-unit
+alignments, the restored pairs and the two additional interval
+searches. Evaluate the candidates in the original word. Stop as
+soon as the required integer score is reached.
+\end{enumerate}
+In the intermediate and large ranges the target is determined
+by the degree bound. At small populations even the simplest
+three-site construction may give the required guarantee without
+reaching that degree-based target. The interval calculation returns
+its best walk there. No part of the algorithm queries the optimum.
+
+For a polynomial bound, an interval table has \(O(\ell^2)\)
+intervals and a bounded number of interface states. Even trying
+all inner rungs and two intermediate sites by direct enumeration
+takes at most \(O(\ell^6)\) arithmetic operations on indices and
+scores. The auxiliary interval searches also use intervals and a
+bounded number of states. There are \(O(\ell)\) cuts or shifts for
+each of a constant number of families. Each list has \(O(\ell)\)
+sites. In scheduling a list, the pending suffix on each arm has
+length at most two between inputs. Before each closure it has
+length at most four. For a fixed input prefix and pending lengths
+the pending sites are determined. The best balance for each
+interface and pending pair suffices, with boundedly many consumption
+choices. Storing predecessors and expanding the chosen unit steps
+takes polynomial time. Coordinates relative to the first vertex
+and all scores are \(O(\ell)\) in magnitude. This proves the
+polynomial running-time assertion, also with binary arithmetic.
+
+\subsection{What is checked}
+
+The proof supplement includes the human-readable supporting lemmas,
+the construction, the verification programs and the manifests of
+the two largest prefix calculations. All integer and polynomial
+comparisons use exact arithmetic. The following distinctions are
+important for evaluating the computer-assisted parts.
+
+\begin{itemize}
+\item \emph{Geometry.} The coordinate formulas apply to unbounded
+lengths of the indicated parity. The finite checks prove closure
+on the specified input alphabets. Different state reductions in
+Table~\ref{tab:closure} yield different counts. Each retained
+transition must still meet its promised output condition.
+\item \emph{Orders and spacings.} The tree generator proves coverage
+by symmetry, projection and exhaustive splits. The scalar replay
+checks every residual even-gap leaf. The vectorized projection
+test was compared with a scalar recurrence on 33,486 inputs.
+This last comparison is a test of the implementation. Exhaustive
+prefix coverage rests on the generator and its recurrence.
+\item \emph{Counts.} The two proofs of the finite exclusion use
+different parametrizations of the same necessary conditions.
+The first enumerates marked units and then edge types. The second
+starts with edges and reconstructs possible units. The preliminary
+tables have different symmetries. The programs compare the
+compiled detailed calculations with direct Python enumeration for
+small directed counts. Their final tests use independently written
+run calculations.
+\item \emph{End-to-end checks.} The driver was compared with exact
+optima on all 65,534 nonempty words of lengths at most 15.
+Independent scoring checks injectivity, unit steps, and each
+nonconsecutive H pair. Further tests cover 2,532 selections, 232
+driver outputs, 1,847 component walks and 72 small-population
+examples. The last prefix calculation also checks two physical
+realizations of each of 96 sampled leaves. These tests supplement
+the proof by computation.
+\end{itemize}
+
+\subsection{Comparing the two enumerations}
+
+Table~\ref{tab:audits} gives the size of each calculation.
+A detailed key is \((q,x,k,y)\). One evaluation of a key can be
+used for many inventories. The preliminary unit pass folds the
+exchange of the two marked classes into a single iteration and
+updates both directions. The edge pass counts the orientations
+separately. Thus there is no reason for the preliminary profile
+totals to coincide.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Unit enumeration & Edge enumeration\\
+\midrule
+Requests & 292 & 292\\
+Preliminary profiles & 1,276,837,506 & 2,552,071,964\\
+Distinct detailed keys & 11,660 & 11,632\\
+Detailed profiles & 214,367,988,811 & 214,356,967,790\\
+Largest detailed \(q\) & 34 & 34\\
+Surviving requests & 0 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Independent computations for the intermediate range.
+The counts quantify verification work. None of these tables is
+needed to fold an input.}
+\label{tab:audits}
+\end{table}
+
+The difference in the detailed totals has a specific explanation.
+At \(c=64\) the populations are 31 and 32. When \(a=b\), the unit
+enumeration allows both names for X. The edge enumeration assigns
+X to the smaller population at a tie, as does the implementation.
+The additional orientation \(N=32,\ L=31,\ a=b\) contributes
+28 keys. None is needed by another request, since \(L=k+2y\)
+is fixed by the key and \(N\ge x+k+y=32\) is necessary.
+The separate check \file{audit_direct_ties.py} recomputes all
+28 keys using both generators. Their counts and undominated
+bounds agree in each case. The additional 11,021,021 profiles
+account for the entire difference in the two detailed totals.
+
+For a fresh reproduction run the commands in \file{proof/README.md}
+from the supplement root. The script \file{verify_direct.sh}
+allows the drawing, order, token, and count calculations to be
+repeated separately. The prefix computation can resume at completed
+class boundaries. Each stored digest identifies the ordered lines
+of one residual leaf file. The proof uses the checks on the lines
+themselves. No proof-assistant verification is claimed.
+
+\section{Discussion}
+
+The two products use the same sites in different ways. An HH
+backbone edge can cost a contact at a cap. A large number of
+these edges forces a quadratic number of marked bonuses.
+A small number leaves many isolated sites available for reversed
+insertions. Combining the two insertion inequalities removes the
+unknown number of run pairs. The remaining dependence on the larger
+unit count is linear and disappears on adding the directed estimate.
+These cancellations explain why the argument eventually reduces to
+a cubic with positive coefficients.
+
+The constant \(69/200\) is a lower bound on the worst-case
+performance of the construction. The proof gives no matching upper
+bound. The main cost in certifying an exact multiplicative constant
+comes from the integer scores between the small and large regimes.
+A useful open question is whether the intermediate range admits a
+shorter proof using fewer restrictions on the order of the units.
+
+\begin{thebibliography}{9}
+\bibitem{crescenzi}
+P.~Crescenzi, D.~Goldman, C.~Papadimitriou, A.~Piccolboni and
+M.~Yannakakis.
+\href{https://doi.org/10.1089/cmb.1998.5.423}{On the complexity of protein folding}.
+\emph{Journal of Computational Biology} 5(3), 423--465, 1998.
+
+\bibitem{hart}
+W.~E.~Hart and S.~Istrail.
+\href{https://doi.org/10.1089/cmb.1996.3.53}{Fast protein folding in the
+hydrophobic-hydrophilic model within three-eighths of optimal}.
+\emph{Journal of Computational Biology} 3(1), 53--96, 1996.
+
+\bibitem{survey}
+S.~Istrail and F.~Lam.
+\href{https://cs.brown.edu/courses/csci2840/spring-2025/resources/ch2/istrail_lam.pdf}{Combinatorial
+algorithms for protein folding in lattice models: A survey of mathematical results}.
+\emph{Communications in Information and Systems} 9(4), 303--346, 2009.
+
+\bibitem{newman}
+A.~Newman.
+\href{https://dblp.dagstuhl.de/rec/conf/soda/Newman02.html}{A new algorithm
+for protein folding in the HP model}.
+In \emph{Proceedings of the Thirteenth Annual ACM--SIAM Symposium
+on Discrete Algorithms}, 876--884, 2002.
+\end{thebibliography}
+\end{document}

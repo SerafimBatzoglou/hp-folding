@@ -1,0 +1,11 @@
+;; Constrain the export-only comparison and its child kernels on macOS.
+(version 1)
+(allow default)
+(deny network*)
+(deny file-write*)
+(allow file-write* (literal "/dev/null") (subpath (param "TEMP")))
+(deny file-read-data (subpath "/Users") (subpath "/Volumes"))
+(allow file-read-data (subpath (param "TOOLS")) (literal (param "CONFIG"))
+  (literal (param "CHALLENGE")) (literal (param "SOLUTION")) (subpath (param "TEMP")))
+(deny process-exec)
+(allow process-exec (subpath (param "TOOLS")) (literal "/usr/bin/which") (literal "/usr/bin/git") (literal "/usr/bin/env"))

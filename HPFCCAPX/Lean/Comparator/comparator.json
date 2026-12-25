@@ -1,0 +1,21 @@
+{
+  "challenge_module": "FCCChallenge",
+  "solution_module": "FCCSolution",
+  "theorem_names": [
+    "FCCSpec.certified"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "con-ron": [
+      "con-ron",
+      "--verified",
+      "--jobs=2",
+      "--progress=2000"
+    ]
+  }
+}

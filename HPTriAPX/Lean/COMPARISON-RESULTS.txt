@@ -1,0 +1,104 @@
+Triangular HP approximation hardness, 18 December 2026
+Selected output from successful runs. See COMPARISON.md for scope and reproduction.
+Proof commit 524f62d10279becaf92ada34e4c6506e7091d441
+Lean 4.36.0, 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+All file digests below use SHA-256.
+
+Build inputs
+------------
+ee3aea8e4145067cf479bf0f748d59aa8e9eba2e21f388a3338868f84b01526d  lake-manifest.json
+d23cf31c17628f7506d360982ebfcb56b487b60650741e0a3021b16caf43d04b  expander-proof.patch
+66376ba9805f388ed7a61771bff456d290e1f38fbd16a99d40fae706d3a508a1  .lake/packages/cubic_hp/HPAPX/Lean/CubicHP/StackExpanderPort.lean
+35471998152191ef809418ce5bf61f8fc5f209e5e3be05b48bdc4949fdb3e726  lean-4.36.0-linux_aarch64.tar.zst
+3842dc2b8e3c03c7d2dcaa23687d5b7060f69b1bf3d3b7421715f92b97380e06  HPStatement.lean
+7cf64ab0933a35503a7670754a8d1559474cc58de81c22a68f6bb26ebbc102f5  HPChallenge.lean
+d8c8520d23d8ed48ff6be817e282eff3c8bfbae948ca2f20a4b366c6b3bd2165  HPSolution.lean
+6b72c6029e37fc62c18f8f6fbf53272714aaa9fbed11e22b74eb55dd494c99a0  comparator.json
+8b03b3e2a1efe10044dfe1f73faace7bb514c721936997bcf6ad55dd87e4a9fa  /lean/bin/lake
+0d918179573ee9cfe9c353d96c1c487790f739c3d5a83f790f278c7d23a25053  /lean/bin/leanexport
+a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06  /lean/bin/leanchecker
+6f816aaf66c8d2299530cc63c288bf90dbed9b627478da61c51988f1deccf268  /lean/bin/leanchecker-paranoid
+4ab53d0ecba43b6b30ac4e7b481addd3eba6b3d4363e2565a7c33d411d3c8285  /lean/bin/lean4lean
+836a984eddb61a853b5a41ec5e71434ad7753fcfa2fa21d3e8237c56fa16974c  /lean/bin/nanoda_bin
+693af3d33db20de2ed6ea945d45ded97c7a7a9ffcd8c88d90b40c837d5a85a98  /lean/bin/con-leche
+79cea62c1a96e4b11320e8e8c08319e4f332fb82c073c53347f75e75d57c03ff  /lean/bin/con-ron
+
+Linux guest, lake comparator --paranoid
+---------------------------------------
+Linux (none) 6.12.117+deb13-arm64 #1 SMP Debian 6.12.117-1 (2026-11-12) aarch64 GNU/Linux
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+bubblewrap 0.12.0
+START Fri Dec 18 14:39:33 UTC 2026
+Resolving dependencies
+Building HPChallenge
+warning: HPChallenge.lean:9:8: declaration uses `sorry`
+warning: HPChallenge.lean:10:8: declaration uses `sorry`
+Build completed successfully (6 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HPClaim.apx, HPClaim.gap, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from HPChallenge
+Building HPSolution
+Build completed successfully (6 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, HPClaim.apx, HPClaim.gap, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from HPSolution
+Running Lean paranoid kernel on solution
+NDJSON   6877540 357871604 0025f02192de3bbb8bd47aaf1d10195b60d03d4e417e51bd62e1b3e5707fbe82  /tmp/tmp.XX9vp5Ox
+NDJSON    306573  16146167 c58a75aaf9739e27e71e3572c4f52e84cf87d44073c457e5061786214b5e99b6  /tmp/tmp.XXeOHVSV
+Lean paranoid kernel accepts the solution
+Running lean4lean kernel on solution
+checked 32871 declarations
+lean4lean kernel accepts the solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: accepted 32870 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: accepted 32870 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+real	6m 3.73s
+user	0m 11.04s
+sys	0m 0.32s
+COMPARATOR STATUS 0 Fri Dec 18 14:45:36 UTC 2026
+GUEST RESULT 0
+
+Linux guest, sh compare-controls.sh check
+-----------------------------------------
+Linux (none) 6.12.117+deb13-arm64 #1 SMP Debian 6.12.117-1 (2026-11-12) aarch64 GNU/Linux
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+bubblewrap 0.12.0
+c58a75aaf9739e27e71e3572c4f52e84cf87d44073c457e5061786214b5e99b6  /input/HPChallenge.ndjson
+0025f02192de3bbb8bd47aaf1d10195b60d03d4e417e51bd62e1b3e5707fbe82  /input/HPSolution.ndjson
+71b72a1f4f0e4ac6bdbc9387147cb7e9dc9e51de2bc676cb8c992562135409db  /input/contacts.ndjson
+75d449370c01c6992dd141057f2ceda860b7a999d4622e49e34f9fd08edf99f7  /input/fixedGap.ndjson
+c6ac38464437e76624c910c19165bac9485da3543d2882cedbc71f38fb2e5e8c  /input/legal.ndjson
+56eff00fdb52e19d89c97bf7278961cff14058463c17a62b9bb4a611d1c07857  /input/reduces.ndjson
+error: Illegal axiom detected: 'sorryAx'
+error: Const does not match between challenge and target 'HPClaim.contacts'
+error: Const does not match between challenge and target 'HPClaim.legal'
+error: Const does not match between challenge and target 'HPClaim.Problem.reduces'
+error: Const does not match between challenge and target 'HPClaim.fixedGap'
+All five negative controls rejected as expected.
+GUEST RESULT 0
+
+macOS, sh verify.sh and ComparisonAudit.lean
+--------------------------------------------
+Build completed successfully (6884 jobs).
+Reached 33888 constants including 12101 triangular and 2537 companion declarations. Axioms [Quot.sound, Classical.choice, propext].
+Checked 9061 imported declarations from 599 CubicHP modules.
+Checked 15913 declarations in [module list omitted]
+'TriAPX.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriAPX.hardness : TriAPX.Binary.APXHard ∧ TriAPX.Decision.FixedGapHard
+HPClaim.apx, statement only = true, 4407 constants, axioms [Quot.sound, Classical.choice, propext].
+HPClaim.apx, statement only = false, 33846 constants, axioms [Quot.sound, Classical.choice, propext].
+HPClaim.gap, statement only = true, 3899 constants, axioms [Quot.sound, Classical.choice, propext].
+HPClaim.gap, statement only = false, 33937 constants, axioms [Quot.sound, Classical.choice, propext].
+'HPClaim.apx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HPClaim.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+macOS, LEAN_NUM_THREADS=1 lake env leanchecker --fresh HPSolution
+-----------------------------------------------------------------
+real 317.80
+user 300.31
+sys 13.04
+HPSolution replay returned success

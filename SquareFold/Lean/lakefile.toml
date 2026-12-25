@@ -1,0 +1,13 @@
+name = "square_fold"
+defaultTargets = ["SquareFold"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[require]]
+name = "square_hp"
+path = "../../HPSquare/Lean"
+
+[[lean_lib]]
+name = "SquareFold"

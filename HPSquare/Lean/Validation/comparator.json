@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Validation.Challenge",
+  "solution_module": "Validation.Solution",
+  "theorem_names": ["SquareChallenge.squareHP"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "external_kernels": {"con-ron": ["con-ron", "--verified", "--jobs=2", "--progress=10000"]}
+}

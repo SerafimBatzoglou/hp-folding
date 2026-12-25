@@ -1,0 +1,33 @@
+{
+  "additional_for_companions": 64,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "closed_prefix": 69928,
+  "expressions": 23153182,
+  "main_flags_sha256": "eb0e24447b4b3e0c79b8c3df145a2b514ca574ce4310ab3942eee3541fcaa081",
+  "main_including_root": 191449,
+  "main_prefix": 69920,
+  "main_table_links": {
+    "Batch24W18": 3938,
+    "Batch26W19": 1341,
+    "Batch27W20": 7947,
+    "Batch28W21": 14253,
+    "Batch28W21B": 16188,
+    "Batch28W21C": 16418
+  },
+  "main_tail": 121529,
+  "order_sha256": "a7fa85d845a36de4517b439495a4df9aee6ab450a59c9bae8954cf4307a57cf6",
+  "proper_dependencies": 191448,
+  "public_specification": 3869,
+  "roots_reached": [
+    "SquareFold.algorithm_poly",
+    "SquareFold.algorithm_correct",
+    "SquareFold.beyond_one_third"
+  ],
+  "six_root_union": 191513,
+  "theorem": "SquareFold.beyond_one_third",
+  "transport_sha256": "59903dbf711e72419b126fb162b486adda2240a58ffc4db3fc43428cee84899d"
+}

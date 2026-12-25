@@ -1,0 +1,113 @@
+{
+  "comparator": {
+    "exit": 0,
+    "kernels": [
+      "Lean paranoid",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "log_sha256": "1119b064fd0a7422dcb5f149d67fc42de55486f9b453052852f330fb3c069e54",
+    "seconds": 185.68,
+    "verdict": "Your solution is okay!"
+  },
+  "comparator_isolation": "macOS sandbox-exec",
+  "controls": {
+    "BadProof": {
+      "exit": 1,
+      "rejected_by": [
+        "Lean paranoid",
+        "con-leche",
+        "con-ron",
+        "Lean default"
+      ]
+    },
+    "Consecutive": {
+      "diagnostic": "Const does not match between challenge and target 'HPReview.contacts'",
+      "exit": 1
+    },
+    "Unbounded": {
+      "diagnostic": "Const does not match between challenge and target 'HPReview.poly'",
+      "exit": 1
+    },
+    "Unproved": {
+      "diagnostic": "Illegal axiom detected: 'sorryAx'",
+      "exit": 1
+    }
+  },
+  "exports": {
+    "BadProof": {
+      "bytes": 1013180,
+      "sha256": "d5e1a2933edd41d0cf32f060d0168eeb94af82bff5483b8cd506390d7c0c3620"
+    },
+    "Challenge": {
+      "bytes": 15371399,
+      "sha256": "538075b22c53ebbaaf963a1a74802aa0590cb1465bc5676088c7d8b1a3b55188"
+    },
+    "Consecutive": {
+      "bytes": 15371309,
+      "sha256": "151201302a9448a75bffb1a78998d932ff238418d09220187a1e89fd9654cc69"
+    },
+    "Probe": {
+      "bytes": 1013180,
+      "sha256": "39d6beb6642eb08ae10e718f3db7f6a12127f4f0e082d01f37590da235d40467"
+    },
+    "Solution": {
+      "bytes": 220060704,
+      "sha256": "2c6c659c8fa81d1554b73785953dda49172c741dbfc48510c9c7bf5a62c20eca"
+    },
+    "Unbounded": {
+      "bytes": 15370543,
+      "sha256": "94b308b9f1a2a109bad430d970f67d528b2ab57592dad97fbb02455764e67fcc"
+    }
+  },
+  "input_sha256": {
+    "Review/Challenge.lean": "4df8daac0b723c6c5fcae60e61dffc6030e129e6ceac1e17200de49dbabcd343",
+    "Review/Check.lean": "42a85b136d70015d2b64642ccf791b223ce55cbd69db6179f134c98478c37a14",
+    "Review/Encoding.lean": "d6f9197ebab161c24c1f29f03c75f45b1d33deb5dc2e9711fc58e79285065b31",
+    "Review/Geometry.lean": "92fc8a4f5e1af57f1269924542b46d5faaef3fce9ef021962e2e082dfaea36e2",
+    "Review/Machines.lean": "c6251ade1838d40b05e6cc68b3dfa32407787e15346910cdd46361675f75a10f",
+    "Review/Solution.lean": "646d6e3a32f60b5dc87674176ad278b161b59cc000bd6d76f861d273d60c5fa4",
+    "Review/Statement.lean": "d7f39b28ec1c1b3a809d8ed05232318bb77b69564f26178278d7a0016e5db16c",
+    "Review/build.sb": "bc3232b3847a5e1603036f57a32210b732d2c9273b6a4add2feb3a3ad2862a51",
+    "Review/comparator.json": "436fbec96f753742997f2845cc962f1813ef8c46fe58793a741863dbcf41c108",
+    "Review/judge.sb": "af6eee714819b42b4f777e9ac41db05936be5506014cd29b33eda45f1a98473d",
+    "Review/verify.py": "6c109e2a629ee373e0a8eb022ffef3a88fc495cd8f3c4f653fb310c22143d49f",
+    "lake-manifest.json": "58f44ac830a1030c6916f12922c36d33353deb9c6ecee2b61f9c3aafae73929a",
+    "lakefile.toml": "fd873461243b891dc77d1cf252b481d8f0070a0fd05455161da2fa66e77fa6fc",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "platform": "Darwin-arm64",
+  "probe_acceptance": {
+    "exit": 0,
+    "kernels": [
+      "Lean paranoid",
+      "con-leche",
+      "con-ron",
+      "Lean default"
+    ],
+    "log_sha256": "2954ad4e7650cae1378dc7e4e6596932eae256b1ebf15a8d2cc2d53013e71eaf",
+    "seconds": 10.92,
+    "verdict": "Your solution is okay!"
+  },
+  "source_digest": "ddad69620845e9666c6918d10983ac091506007c5805778c7b2e1d31dd67d770",
+  "theorems": [
+    "HPReview.target",
+    "HPReview.reduction"
+  ],
+  "tool_sha256": {
+    "con-leche": "58dec62973c706787b42834f720f00b969f9862948bfc2b7ae6582e5fcb36c63",
+    "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+    "lake": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "leanchecker-paranoid": "668a0fbbd98996db5b1ef210386baf2304ad37562893625e105810e531b5c481",
+    "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897"
+  },
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)"
+}

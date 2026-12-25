@@ -1,0 +1,237 @@
+{
+  "checkpoint_key": "67cfcb6a0cc359ccf746a35339115ca95d28a6da0279787b76cc4fbf4a31ea28",
+  "controls": {
+    "driver_sha256": "f56f34909d56dac9c6c562f995d8c4ef293903cb5efbec6b4b96cb1700d26d5e",
+    "footprint_threshold_tested": true,
+    "rejected": [
+      "invalid proof",
+      "extra axiom",
+      "changed export",
+      "reordered plan",
+      "damaged checkpoint"
+    ],
+    "stock_sha256": "3abc5ce6baab2e70e99fbe3a0d018daffc7605ab96ebec8cdc1e535a145569ef",
+    "survived_kill": 3,
+    "test_declarations": 14,
+    "verified_after_restart": 11
+  },
+  "identity": {
+    "binary_sha256": "f56f34909d56dac9c6c562f995d8c4ef293903cb5efbec6b4b96cb1700d26d5e",
+    "config_sha256": "082284e348571ff1ef3350a1c25a630c5e2c23c1adb2b2f62ee7c2a289011e10",
+    "driver_sha256": "201e8c59809f9149b7a26784feccefc9d26f1836b2da3239ea4fe1ace9fabf1c",
+    "export": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bytes": 32337636716,
+      "compressed_sha256": "f0386c8995602ad1c380657e55b08283c14a497c3865e4195670af63af2b66e8",
+      "declarations": 191513,
+      "kinds": {
+        "axiom": 3,
+        "def": 6447,
+        "inductive": 687,
+        "opaque": 2,
+        "quot": 4,
+        "thm": 182789
+      },
+      "links": 60085,
+      "metadata": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      },
+      "order_sha256": "a7fa85d845a36de4517b439495a4df9aee6ab450a59c9bae8954cf4307a57cf6",
+      "roots": {
+        "SquareFold.Circle.Orbit.Batch27W20.total227": {
+          "proof": 20696786,
+          "slot": 96780,
+          "type": 20696454
+        },
+        "SquareFold.Circle.Orbit.Batch28W21.covered": {
+          "proof": 23119532,
+          "slot": 191391,
+          "type": 20696805
+        },
+        "SquareFold.Circle.Orbit.Batch28W21.total296": {
+          "proof": 21410294,
+          "slot": 125603,
+          "type": 21410148
+        },
+        "SquareFold.Circle.Orbit.Batch28W21B.total323": {
+          "proof": 22221561,
+          "slot": 158303,
+          "type": 22221442
+        },
+        "SquareFold.Circle.Orbit.Batch28W21C.total250": {
+          "proof": 23119519,
+          "slot": 191390,
+          "type": 23118945
+        },
+        "SquareFold.Circle.Short.through60": {
+          "proof": 23119600,
+          "slot": 191392,
+          "type": 17415435
+        },
+        "SquareFold.algorithm_correct": {
+          "proof": 23138203,
+          "slot": 191460,
+          "type": 23137662
+        },
+        "SquareFold.algorithm_poly": {
+          "proof": 23124692,
+          "slot": 191416,
+          "type": 23124611
+        },
+        "SquareFold.beyond_one_third": {
+          "proof": 23153181,
+          "slot": 191512,
+          "type": 23153173
+        },
+        "SquareFold.binary_guarantee": {
+          "proof": 23124604,
+          "slot": 191414,
+          "type": 23123855
+        },
+        "SquareFold.certified": {
+          "proof": 23119603,
+          "slot": 191393,
+          "type": 945382
+        },
+        "SquareFold.decoded_approximation": {
+          "proof": 23153167,
+          "slot": 191510,
+          "type": 23153159
+        }
+      },
+      "sha256": "59903dbf711e72419b126fb162b486adda2240a58ffc4db3fc43428cee84899d",
+      "tables": {
+        "Batch24W18": 3938,
+        "Batch26W19": 1341,
+        "Batch27W20": 7947,
+        "Batch28W21": 14253,
+        "Batch28W21B": 16188,
+        "Batch28W21C": 16418
+      }
+    },
+    "helper_sha256": "a629a13e44d2e486dc15ed2ce5ad7ba8eeba66aaac7520f226530695f2af092e",
+    "nanoda_rev": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "restore_sha256": "4ac77429f7e8d0e89579b7973d53fac63672114d73bfbfe9bef61bac5b215afa",
+    "supervisor_sha256": "02ca8bddf627e6b005492433a9baf49cebeaf588299ad8da48c2e745eb642f80"
+  },
+  "manifest": {
+    "bytes": 32337636716,
+    "compressed_bytes": 5256882047,
+    "compressed_sha256": "f0386c8995602ad1c380657e55b08283c14a497c3865e4195670af63af2b66e8",
+    "exporter_exit": 0,
+    "generator_sha256": "869577b2ea826e1115538d91e69d9a28823cada66900f303e0bf589a62bf015f",
+    "leanexport_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "nat_sha256": "a9744570a434ded2de080ef6d136980323f6f56c13f7f556b23688fe1340810d",
+    "roots": [
+      "SquareFold.certified",
+      "SquareFold.binary_guarantee",
+      "SquareFold.algorithm_poly",
+      "SquareFold.algorithm_correct",
+      "SquareFold.decoded_approximation",
+      "SquareFold.beyond_one_third"
+    ],
+    "sha256": "59903dbf711e72419b126fb162b486adda2240a58ffc4db3fc43428cee84899d",
+    "source_commit": "7aaa1efb4b06152c37ef94531556d590290140b2",
+    "sources_sha256": "4cd31b320ef1405c9df0202922e368fc9d356cf0f5da7bdaa208af55daa5e5a4",
+    "store_sha256": "c664de8be7f9976f1c8c17e4fe56227884d119ebccbbee732a8b96eec2012639",
+    "zstd_exit": 0
+  },
+  "pilot": {
+    "batch": "SquareFold.Circle.Orbit.Batch28W21.total0",
+    "bytes": 35733839,
+    "changed_bit_rejected": true,
+    "leanexport_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "malformed_nat_rejected": true,
+    "replay": {
+      "checked_here": 7818,
+      "checker_exit": 0,
+      "checkpoints": 2,
+      "delivered_bytes": 67571364,
+      "delivered_sha256": "211dd08f89a229068f9b5fd0796f01791c6f5123bc3462f901133902bc230ac6",
+      "finished": "2026-12-22T15:43:06+00:00",
+      "identity": {
+        "binary_sha256": "f56f34909d56dac9c6c562f995d8c4ef293903cb5efbec6b4b96cb1700d26d5e",
+        "config_sha256": "082284e348571ff1ef3350a1c25a630c5e2c23c1adb2b2f62ee7c2a289011e10",
+        "driver_sha256": "201e8c59809f9149b7a26784feccefc9d26f1836b2da3239ea4fe1ace9fabf1c",
+        "export": {
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "bytes": 62421424,
+          "compressed_sha256": "7095002c08284ad0e37722407faee11653e59b31e978440e852d959cc4a1b3c6",
+          "declarations": 7818,
+          "kinds": {
+            "axiom": 3,
+            "def": 2336,
+            "inductive": 326,
+            "opaque": 2,
+            "quot": 4,
+            "thm": 4424
+          },
+          "links": 52,
+          "metadata": {
+            "exporter": {
+              "name": "lean4export",
+              "version": "3.1.0"
+            },
+            "format": {
+              "version": "3.1.0"
+            },
+            "lean": {
+              "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+              "version": "4.36.0"
+            }
+          },
+          "order_sha256": "de07452a8afcec991b3ad840e580a873f8ca4dcef87d7abcf7ee1ac31c24aec9",
+          "roots": {},
+          "sha256": "5fb880838c63e7ed7237747b21b0b6510d5b7b3e0eb7df7b32d239bbac37fd8b",
+          "tables": {
+            "Batch24W18": 0,
+            "Batch26W19": 0,
+            "Batch27W20": 0,
+            "Batch28W21": 52,
+            "Batch28W21B": 0,
+            "Batch28W21C": 0
+          }
+        },
+        "helper_sha256": "a629a13e44d2e486dc15ed2ce5ad7ba8eeba66aaac7520f226530695f2af092e",
+        "nanoda_rev": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+        "restore_sha256": "4ac77429f7e8d0e89579b7973d53fac63672114d73bfbfe9bef61bac5b215afa",
+        "supervisor_sha256": "02ca8bddf627e6b005492433a9baf49cebeaf588299ad8da48c2e745eb642f80"
+      },
+      "previous": 0,
+      "started": "2026-12-22T15:42:38+00:00",
+      "total_checked": 7818,
+      "workers": 2
+    },
+    "sha256": "726c3ef2227033c2cc4596bce91a19446983bd224289395bf2ebf1b02c626190",
+    "stock_leaf": "SquareFold.Circle.Orbit.Batch28W21.link9",
+    "stock_output": [
+      "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b",
+      "",
+      "axiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)",
+      "",
+      "axiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1",
+      "",
+      "Checked 7537 declarations with no errors"
+    ],
+    "stock_sha256": "3abc5ce6baab2e70e99fbe3a0d018daffc7605ab96ebec8cdc1e535a145569ef",
+    "store_sha256": "c664de8be7f9976f1c8c17e4fe56227884d119ebccbbee732a8b96eec2012639"
+  }
+}

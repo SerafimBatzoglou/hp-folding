@@ -1,0 +1,156 @@
+\subsection{How to draw the other fixed patterns}\label{app:fixed}
+This section completes the instructions for all 75 tags. In the
+two-gap drawings below let the original markers be \(0,u,d,n'\),
+deleting \(u\), unless additional deletions are specified. An
+\emph{arch} follows a horizontal edge with the necessary downward
+extension. A \emph{stair} follows a vertical edge with the necessary
+\(T\) extension. Both operations set their radius to half the excess
+duration. An \emph{inset} H is the first inner H for codes
+\(2,3,7,13,17\) and the second for \(5,15\). Either choice is at least
+three steps from both ends. All instructions involving an offset
+from a marker refer to the actual input time, even for a deleted marker.
+
+\paragraph{Adjacent turns and bridges.}
+For 109, 110, 140 and 148--151 take an inset \(t\) in the first
+gap. Cross to \((0,1,0)\) by an arch ending at \(t\). Take an
+arch through \((-1,1),(-1,2)\) on the ground from \(t+1\) to
+\(u-1\), then step to \((0,2,0)\). Take the stair down there
+ending at \(c\), the inset in the second gap if available, otherwise
+\(u+1\). Use the same exit from \(c\) as for 100. The regions
+have sums \(0,1\), then \(2,3\) on \(x\le0\), then \(x>0\).
+The pairs \((0,t),(t,u),(t,d)\) always count. An inset at \(c\)
+adds \((u,c)\) and an H at \(d+1\) adds \((u,d+1)\). At least
+one is available, and both for the five-contact rules.
+
+For 93 and 107 use the same first arch. If \(d-u\ge4\) use the
+preceding path with \(c=u+1\). Otherwise step to \((0,2,0)\)
+at \(t+1\) and reach \((1,2,-1)\) at \(u\) by a stair down then
+a step east. Finish via \((1,1,-1),(1,1,0),(1,2,0),(2,2,0)\).
+Equivalently take the downward step first and stretch the east
+step as in 93. Both give \((0,t),(t,d),(u,d+1)\).
+
+\paragraph{Returning through the first corner.}
+For 116, 117, 124 and 125 enter as in 123 through time \(u\).
+Step to \((1,1,-1)\) at \(d-1\), inserting an arch through
+\((0,2),(1,2)\) at depth one if \(d-u>2\). Rise to the pin,
+then visit \((0,1,0)\) at \(d+1\) and \((0,2,0)\) at \(n'-2\).
+For \(n'-d>4\) insert an arch through \((-1,1),(-1,2)\) between
+the last two sites. Finish via \((1,2,0)\). This return misses
+the entrance by height or negative \(x\). Time \(d+1\) touches
+both 0 and \(u\). The exit bits of the middle and last long gaps
+add \((u,d-1)\) and \((d,n'-1)\) respectively when present.
+
+For 90, 91 and 112--115 use the same pins and return along
+\(J_{(n'-d-4)/2}\) backwards from \(d\) to \(n'-2\), then finish
+as above. The entrance stays below ground except at its endpoints.
+For 112--115 enter as for 123 through \(u\). Place the second
+gap's inset \(t\) at \((0,2,-1)\) by an arch through
+\((-1,1),(-1,2)\) from \(u+1\) to \(t-1\) at depth one.
+Use an arch through \((1,2),(1,1)\) at depth one from \(t+1\)
+to \(d-1\). For 90 and 91 instead go down two and cross by
+an arch at depth two to \((0,1,-2)\) at the first gap's inset
+\(t\). Use a stair up at \((-1,1)\) from \(t+1\) to \(u-1\).
+Step to \((0,1,-1)\) and proceed as for 124 up to \(d\).
+The contact between \(u,t\) augments the two corner contacts.
+The middle outgoing pair is used in 114 and 115, the final one
+in 90, 113 and 115.
+
+\paragraph{Turning immediately after a deletion.}
+In 98, 99, 102--105, 108 and 158 we have \(d=u+2\).
+Enter as in 124 up to \(d+1\), then step to \((0,2,0)\).
+If \(n'-d=4\) finish via \((1,2,0)\). Otherwise take a stair
+down ending at \(t\), then an arch at depth one to \((1,2,-1)\)
+by \(n'-2\), rise and finish. The stair uses \(x\le0\) and
+depths zero and one. The arch leaves depth one or moves to \(x=1\).
+Use \(t=d+3\) except for codes 5 and 15 after \(d\), and code
+18 for 98, 99 and 158, where we take the second inner H.
+Count \((0,d+1),(u,d+1)\) and any guaranteed pairs from
+\((1,u),(u,t),(d,n'-1)\), requiring separation at least three
+and using \(t\) only on a long enough exit. In 104 and 105
+also delete the original marker at \(d+2\). Then \(d+3\) is
+hydrophobic and \((d+2,n'-1)\) contributes as well.
+
+\paragraph{Bends.}
+For 126--133 write \(c,w\) for the first two inner H times after
+\(u\). End the first interval at \(d\) by a ground return.
+For 126, 127, 132 and 133 use one raised pair \(u,c\).
+Count \((u,c),(0,d-1),(u,d-1)\), adding \((1,u)\) for 132 and
+133. For 128--131 with \(u>2\) take outgoing times \(x,u\)
+and returning times \(w,c\) in outward order. For 128 and 129
+use \(x=t-1\) with first-gap inset \(t\), otherwise use 2.
+If \(u=2\) use the additional corner construction on \(u,w\)
+with corner \(c\). The two contacts of \(u\) with \(c,w\) are
+supplemented by \((t,u)\) for 128 and 129. The first interval has
+\(x\)-coordinate at most zero before \(d\), so append a basic
+interval, adding \((d,n'-1)\) for odd tags.
+
+\paragraph{Stretching the cube.}
+For 155, 156, 159 and 160 the original times are
+\(0,u,u+2,c,d,d+2\), keeping just \(0,d,d+2\).
+Use \cref{fig:cube}, reaching vertices 4 and 6 at \(c,d\).
+Stretch edges \(3\to4\) and \(4\to5\) by arches.
+At most one stretches since \(d=c+2\) or \(c=u+4\).
+Count \((0,u+1),(u+1,d),(u+2,d+1),(c,d+1)\).
+For 155 and 159 add \((u,d-1)\), for 156 and 160 add
+\((u,u+3)\). The two richer tags 155 and 156 have both of
+these pairs and one more, respectively \((u+3,c)\) and
+\((c,d-1)\).
+
+\paragraph{The remaining step words.}
+The electronic table \file{paths.txt} uses uppercase positive
+steps and lowercase negative steps. A prefix \texttt{!} makes
+a downward arch, \texttt{+} and \texttt{-} use \(T,T^-\), and
+\texttt{>} and \texttt{<} use the mixed pair in positive and
+negative \(x\) order. Gaps are listed in traversal order.
+Negative entries denote fixed lengths of the indicated magnitude,
+positive entries minima with one adjustable edge each. Thus the
+table and the sample choices here suffice without a path search.
+
+For 88, 89, 136 and 137 take two secondary samples before \(u\)
+and two after. Take the first two in each gap, except that 88
+and 89 skip the first in the initial gap of code 15. Minimum
+spacings through \(d\) are \(3,2,3,3,2,3\). Take the first fitting
+\file{narrow} row. The nine rows cover these spacings, checked
+by truncating even numbers at eight and odd numbers at nine.
+All four samples touch \(u\). Append a basic interval as for bends.
+
+For 92, 94--97, 152 and 154 use the identically numbered row.
+Take the original gaps, splitting a literal 18 at the second
+inner H. This gives two odd gaps of at least three. A \texttt{J}
+is kept whole with minimum four. Count the original markers,
+the H inside each 1, the two boundary H's of each \texttt{J}
+or 18, and the point of subdivision. For instance 92 has
+step word \texttt{zYZXz!YxZXX}. With third gap \(4+2s\), the
+pairs of base vertices \((0,3),(2,5),(2,7),(3,8),(4,9)\)
+remain contacts after adding \(2s\) to indices above 5.
+
+For the final nine rules write \(0,u,v,d,n'\) for the original
+times. In the table \(a\) is the first inner H before \(u\).
+Use \(b\) for the next one in 8 and the first between \(u,v\)
+in 138 and 139. Use \(c\) for the first between \(v,d\), or the
+second in 118 and 119. Include all original markers and just
+these indicated extra times when matching gaps, in increasing
+order. In the two rows with \(u=2,v=4\) include only \(c\)
+as an extra time. Take the first fitting path of the named family.
+\begin{center}\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Tags&Family&First pin&Contacts through \(d\)\\\midrule
+7&Across&\(u\)&\((a,v),(v,c)\)\\
+143&Rich&\(u\)&\((0,u+1),(a,v),(v,c)\)\\
+8&Spaced&\(v\)&\((a,u),(b,u),(u,c)\)\\
+118,119&Twice&\(v\)&\((0,3),(2,5),(2,c)\)\\
+134,135&Short&\(u\)&\((1,4),(4,c)\)\\
+138,139&Trio&\(v\)&\((a,u),(u,b),(u,c)\)\\\bottomrule
+\end{tabular}
+\end{center}
+Here \(d\) is the second pin. Tags 119, 135 and 139 add
+\((d,n'-1)\). For Twice and Short split by \(d-c=3\) or
+\(\ge5\), for Trio also by \(v-b=3\) or \(\ge5\), and for
+Spaced by \(c-v=3\) or \(\ge5\). This accounts for all twelve
+words. The program \file{paths.py} checks the pin positions,
+contact counts and disjoint boxes for all these extensions.
+The accompanying guide indexes each family by its Lean proof.
+The declaration \file{completeTiles} in \file{PaperProof.lean}
+assembles all 63 cases. Together with the boundary argument
+this proves \eqref{eq:draw}.

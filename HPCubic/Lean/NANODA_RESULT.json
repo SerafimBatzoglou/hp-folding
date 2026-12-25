@@ -1,0 +1,110 @@
+{
+  "accepted": {
+    "checked_here": 31651,
+    "checker_exit": 0,
+    "checkpoints": 140,
+    "controls": {
+      "driver_sha256": "2a63a4349109f7f41a202a59b633f96c0d454790ec90c5c5acdcca3d8855497d",
+      "footprint_threshold_tested": true,
+      "rejected": [
+        "invalid proof",
+        "extra axiom",
+        "changed export",
+        "reordered plan",
+        "damaged checkpoint"
+      ],
+      "stock_sha256": "4b95597fe8c8200f2b5c43db7e64922c468e72eda80fcaecf4e142a96f36b11b",
+      "survived_kill": 3,
+      "test_declarations": 14,
+      "verified_after_restart": 11
+    },
+    "delivered_sha256": "7d9a8791df74e9030dcadb2567f4ed64e459b79d5bd58edcf088b8c37e613cb6",
+    "finished": "2026-12-21T04:26:59+00:00",
+    "identity": {
+      "binary_sha256": "2a63a4349109f7f41a202a59b633f96c0d454790ec90c5c5acdcca3d8855497d",
+      "config_sha256": "34639f8f4918ca545b28f7229ca2a66038c3889fdf4a6e71eee15986cd05bede",
+      "driver_sha256": "a962b322681189061adfb9eb2f2bd61a2424adf49ec55ffe2b78c5d9ab9e66f7",
+      "export": {
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "batches": {
+          "extra": 406,
+          "graph": 971,
+          "trial": 646
+        },
+        "bytes": 604209536,
+        "declarations": 31651,
+        "kinds": {
+          "axiom": 3,
+          "def": 6462,
+          "inductive": 715,
+          "opaque": 2,
+          "quot": 4,
+          "thm": 22779
+        },
+        "metadata": {
+          "exporter": {
+            "name": "lean4export",
+            "version": "3.1.0"
+          },
+          "format": {
+            "version": "3.1.0"
+          },
+          "lean": {
+            "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+            "version": "4.36.0"
+          }
+        },
+        "order_sha256": "88d7a4a08d5ef934924fd7982552a5cc92b1929fe7bed9417f8c2e34f857095b",
+        "roots": {
+          "CubicHP.Ratio.cubic_199_500": {
+            "proof": 11625665,
+            "type": 252194
+          },
+          "CubicHP.Ratio.cubic_199_500_optimum": {
+            "proof": 11625671,
+            "type": 252205
+          }
+        },
+        "sha256": "7d9a8791df74e9030dcadb2567f4ed64e459b79d5bd58edcf088b8c37e613cb6"
+      },
+      "helper_sha256": "b415fa1e5d39eb4a87a931f75d3955ce598ab1cd1581e33f39685d21ee106632",
+      "nanoda_rev": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+      "supervisor_sha256": "4b86115173496e0ab7c6e7e7126c299082b50155e17a48c64db50b36223140bc"
+    },
+    "manifest": {
+      "bytes": 604209536,
+      "exporter_exit": 0,
+      "leanexport_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+      "roots": [
+        "CubicHP.Ratio.cubic_199_500_optimum"
+      ],
+      "sha256": "7d9a8791df74e9030dcadb2567f4ed64e459b79d5bd58edcf088b8c37e613cb6",
+      "source_commit": "1efb647e3d9eb7c32d986b762dcd73e45f992fc7",
+      "sources_sha256": "26e36f4d7729d132e9274b6b77bbd19ceab5cd0e42c0fedf3ee64b7757955c25"
+    },
+    "previous": 0,
+    "started": "2026-12-21T04:16:40+00:00",
+    "total_checked": 31651,
+    "workers": 2
+  },
+  "audit": {
+    "additional_recursors": 574,
+    "checked": 31651,
+    "checkpoints": 140,
+    "export_sha256": "7d9a8791df74e9030dcadb2567f4ed64e459b79d5bd58edcf088b8c37e613cb6",
+    "exported": 31651,
+    "formulas": [
+      "all competitors",
+      "optimum",
+      "time"
+    ],
+    "graph_checked": 971,
+    "kernel_declarations": 31077,
+    "kernel_names_sha256": "c79d794ad4faf6dfaf2e4f7bd91446f474446b40be0ff609bfce08b935cf4b4a"
+  },
+  "bitmap_sha256": "d1cb2fbf7f42eab83d99b5e7ebdf39fbaa8fca937a96340bf9bbe2d62901bad7"
+}

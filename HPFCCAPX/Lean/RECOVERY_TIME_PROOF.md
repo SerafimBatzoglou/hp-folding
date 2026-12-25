@@ -1,0 +1,27 @@
+# Recovering a source solution from a binary fold
+
+[ProbeCost.realize](FccHP/ProbeCostReadback.lean) reduces the reverse machine proof to one concrete computation. For $1<R<b$ let $u=\mathrm{level}(b,R)$ and $K=\mathrm{count}(b,u)$. [Physical.readback](FccHP/PhysicalProjection.lean) combines projection and correction. Its input resources are the ordinary feasibility and objective circuit tape with its baseline and a polynomial-time routine for point queries. For each fixed index in the K threshold tests it must compute the optional witness returned by [Verifier.assemble](FccHP/VerifierRecovery.lean). It has no optimality, feasibility or approximation promise about the trajectory. The statements below already account for the other computations, including the behavior on every invalid proposal.
+
+## Parse, test and restore
+
+[RecoverCost.framed](FccHP/RecoverCostFrame.lean) rewrites the paired input with a unary source length. Both strings can then be read by taking and dropping fields. On the valid source domain, [Keep.source](KEEP_PROOF.md) and [PolyCost.encoder](POLYNOMIAL_TIME_PROOF.md) regenerate the circuit tape and the single binary word. All transducers have total polynomial bounds, including outside this domain.
+
+The score machine applied to the word and proposed step string emits a code of length two for rejection and $k+3$ for success at score k. Testing length strictly greater than two accepts zero-score walks. [RecoverCost.legal_iff](FccHP/RecoverCostValid.lean) proves this is equivalent to parsing exactly the requested number of bits and satisfying StepCode.Valid. Rejection returns the original baseline. On acceptance the circuit-level solver uses the parsed point function.
+
+[RecoverCost.branch](FccHP/RecoverCostBranch.lean) combines algorithms whose correctness is known on complementary subdomains. Run both polynomial-time extensions and keep a prefix of each, choosing its full length or zero using the test. Concatenation returns exactly the required string. No time or output behavior outside the subdomain is inferred from a semantic correctness proof. Finally [Stream.final_pass](FccHP/StreamRestore.lean) removes the witness padding. This proves equality with the specified solution map for every proposal once the valid-fold computation is supplied.
+
+## Recovering points
+
+[ProbeCost.counter](FccHP/ProbeCostCount.lean) reads a step label as four little-endian bits and counts its positive and negative contributions to each of the three coordinates. A bounded column sum is the length of the concatenation of its unary entries after removing the delimiters. Each label from 12 through 15 contributes zero to every counter. The displacement theorem for the original scan identifies the three integer differences with the coordinates from the origin. [ProbeCost.point](FccHP/ProbeCostPoints.lean) gives the zero triple whenever the requested index is beyond the word. The same algorithm works after any polynomial reindexing of the source. For equality of signed displacements compare the cross sums of their positive and negative counters. This permits different representations of the same integer.
+
+## Candidate choice
+
+The code is one false bit for absence and a true bit followed by the witness for presence. Absence preserves the incumbent. In the presence branch evaluate the validity pin and objective digits of the candidate and the objective digits of the incumbent using the original circuit. For two little-endian values, the state after i digits is one bit recording the weak order of the two low parts. Equal next bits leave the state unchanged, while unequal bits determine the new state since both low parts are less than $2^i$. [RecoverCost.compare](FccHP/RecoverCostCompare.lean) proves that the initial true bit and this update give the exact comparison even for zero digits. The unary state takes at most two cells. The integers being compared can be exponentially large.
+
+[RecoverCost.better](FccHP/RecoverCostSelect.lean) uses the optimization mode to order the two arguments, accepts only a valid candidate and selects it on ties. [The scan](FccHP/RecoverCostScan.lean) starts at the feasible baseline and proceeds in the precise order of the plan. K is fixed for each source algorithm and precision. The proof is induction over the actual finite list of indices. No threshold success promise enters the scan. [RecoverCost.exactResult](FccHP/RecoverCostAnswers.lean) identifies the result with the specified hard branch. The loose branch has independent machines in [Stream](STREAM_PROOF.md).
+
+## Independent checks and scope
+
+Run `python3 -B recover_cost_check.py` in this directory. [Lean](RecoverCostCheck.lean) emits results for the actual candidate selection, binary comparison specification, score code length and displacement counters. [Python](recover_cost_check.py) independently selects the last valid optimum, compares integers modulo powers of two and traces FCC walks directly. It checks 504 scans in both modes combined, 320 comparisons, 768 certificates and 1,280 site queries. All two-step labels occur, with truncated and extended inputs and indices outside the word. The running-time result follows from the machine proofs.
+
+[The physical decoder](PHYSICAL_TIME_PROOF.md) now produces the actual decoded packing. [Projection](PROJECTION_TIME_PROOF.md) recovers the Boolean assignment, [correction](CORRECTION_TIME_PROOF.md) computes the witness, and Physical.verify checks that witness. This discharges Readback for [the final theorem](CERTIFICATE.md).

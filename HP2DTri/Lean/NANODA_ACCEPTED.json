@@ -1,0 +1,73 @@
+{
+  "accepted_true_equality": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "blocks": {
+    "axiom": 3,
+    "def": 79198,
+    "inductive": 483,
+    "opaque": 2,
+    "quot": 4,
+    "thm": 163453
+  },
+  "checker_exit": 0,
+  "checker_pid": 51162,
+  "configuration": {
+    "nat_extension": true,
+    "num_threads": 1,
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "string_extension": true,
+    "unpermitted_axiom_hard_error": true,
+    "use_stdin": true
+  },
+  "declarations": 244261,
+  "delivered_bytes": 1654829578,
+  "delivered_sha256": "0914ff1735844171fb4a574556724fc9ec299ddee55d5de3fa6e4d19ec6dcdf1",
+  "elapsed_seconds": 18772.26,
+  "end_utc": "2026-12-19T20:49:19+00:00",
+  "export_bytes": 1654829578,
+  "export_sha256": "0914ff1735844171fb4a574556724fc9ec299ddee55d5de3fa6e4d19ec6dcdf1",
+  "exporter_exit": 0,
+  "exporter_pid": 51161,
+  "leanexport_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+  "max_child_rss": 8355282944,
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "nanoda_sha256": "85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c",
+  "output_bytes": 0,
+  "phase": "accepted",
+  "rejected_extra_axiom": true,
+  "rejected_type_as_proof": true,
+  "roots": {
+    "Ratio.t13": {
+      "proof": 6308349,
+      "type": 6308343
+    },
+    "Ratio.twoThirds": {
+      "proof": 6306777,
+      "type": 1220810
+    }
+  },
+  "source_commit": "4e302cc765c0adad40aecf8efcbe50750e27788f",
+  "start_utc": "2026-12-19T15:36:26+00:00",
+  "supervisor": 51048,
+  "updated_utc": "2026-12-19T20:49:19+00:00"
+}

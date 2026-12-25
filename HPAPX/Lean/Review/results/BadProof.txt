@@ -1,0 +1,24 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel rejected the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: parse done: 498 fold records — 490 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.0s (parse 0.0s)
+con-leche: install 0/498 basis block ConLeche.BasisKind.eqK t=0.0s
+con-leche: install done: 498/498 declarations installed, 424 checks pending t=4.7s (install 4.7s)
+con-leche: check failed at fold position 9 t=4.7s (check 0.0s)
+con-leche: done: parse 0.0s, install 4.7s, check 0.0s, 2 workers t=4.7s
+con-leche: invalid: type mismatch in theorem HPReview.target [at theorem HPReview.target, fold position 9] (--verified) t=4.7s
+con-leche kernel rejected the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 498 fold records — 490 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.011s (parse 0.011s)
+con-ron: install 0/498 basis t=0.011s
+con-ron: install done: 498/498 declarations installed, 424 checks pending t=5.946s (install 5.935s)
+con-ron: check failed at fold position 9 t=5.946s (check 0.000s)
+con-ron: done: parse 0.011s, install 5.935s, check 0.000s, 2 workers t=5.946s
+con-ron: rejected: type mismatch in declaration [at thm HPReview.target, fold position 9] (--verified) t=5.947s
+con-ron kernel rejected the solution
+Running Lean default kernel on solution
+error: Lean paranoid exited with 1
+Lean default kernel rejected the solution

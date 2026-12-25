@@ -1,0 +1,276 @@
+\section{Why the two guarantees overlap}\label{sec:comparison}
+
+A price in the mixed fold is attached to a run, while a price in the
+circular fold is earned by editing one or more intervals. We first
+compare the two without choosing any cut in the circular construction.
+Then we use the cut average to translate the comparison into contacts.
+
+\subsection{Reading the same changes of parity}
+Call a transition from even to odd in the retained, original linear
+order a switch. A nonempty target in either mixed reading starts at
+a switch when viewed in the original direction, including possibly
+a transition over the end. Indeed the reverse reading reverses
+both the order and the roles. No switch is charged twice since the
+two readings use disjoint arcs. Include the last retained position
+if even as a possible switch over the end. Remove the first and last
+switches, costing at most 16 units of \(P\). A remaining switch
+has a previous odd and a subsequent even and crosses no end.
+
+Partition the remaining switches at the rotation and meeting cuts
+of the mixed fold into at most three consecutive groups in the
+original order. Assign a switch on a cut by its even position,
+charging zero if it straddles the cut. Inside a group read the
+switches in the mixed direction. For each use the \emph{full} run
+of primaries immediately followed by the full run of secondaries.
+Here full runs use the original linear list even if a cut shortens
+one in the mixed reading. In reverse order these are the original
+odd and even runs, respectively, reversed.
+
+Write \(x,y\in\{1,2,3\}\) for the run lengths truncated at 3,
+and \(d,e,f\) for the three unit-gap bits entering, between and
+leaving the two runs. The outgoing \(f\) becomes the next \(d\).
+A flag \(u\) records whether the preceding secondary run was
+nonsingleton, initially 1. Charge
+\[
+ c(x,y,u)=
+ \begin{cases}
+ 3& y=1,\\
+ 8& y=3,\ x\ge2,\ u=1,\\
+ 6& \text{otherwise}.
+ \end{cases}
+ \qquad u_{\rm next}=[y\ge2].
+\]
+This dominates the charge in \eqref{eq:bill}. A price of eight
+requires at least two consecutive primaries and a visible third
+secondary. If the preceding full secondary run within this group
+is a singleton, it is also the previous nonempty target seen at
+this switch, including across a piece boundary. At the first
+switch of a group we deliberately allow the larger charge.
+Extending the runs at an endpoint can only supply missing length.
+
+Compress one empty interval to 0 and a sequence of at least two
+empty intervals in a run to 9. Write \(U(1)=\varnothing\),
+\(U(2)=(0)\), \(U(3)=(9)\), and \(X(y,e,f)\) for the crossing code
+in \eqref{eq:code}. In reading order the two rows receive the blocks
+\begin{equation}\label{eq:feed}
+            U(x)\,X(y,e,f),\qquad X(x,d,e)\,U(y).
+\end{equation}
+Indeed the first row goes from the first primary through the next
+primary after the run pair. The second goes from the previous
+secondary through the last secondary. Consecutive blocks therefore
+share just a marker in each row. For switches in different groups
+the same physical intervals are disjoint, as can be seen by restoring
+the order and the row names. The graphs need only 36 possible
+inputs per state, given by \(x,y,e,f\).
+
+\subsection{Expanding a compressed match}\label{sec:expansion}
+In each row price the two directions separately. The compressed
+dictionary consists of the 85 entries specified in
+\cref{app:catalogue}. A tiling uses disjoint matches or skipped
+letters worth zero. Its price is attainable on the actual row
+by the following substitutions. Crossings remain unchanged. A
+compressed 0 expands to one of \(0,10\), a 9 to two or more such
+letters. For the 67 shared rules only initial stars and a possible
+last star can match a 9. Take the necessary number of physical
+intervals immediately before the first specified letter, and the
+first available interval for a last star. Interior masks consume
+one interval each. The physical tests for these rules treat 10 as 0.
+
+For the other 18 entries we give the complete reductions. Use the
+mask names in \cref{app:catalogue}. A reset means the first physical
+0 or 1 in the specified suffix. Skipped letters retain zero price.
+\begin{itemize}
+\item For 106 and 157 take the first interval of the continuation
+after the second 2. If the intervening empty block ends in 10 use
+rule 5 at that last empty. A single 0 gives rule 7. Otherwise it
+ends in 0 and there are at least two empties. Use rule 2 starting
+at the first 2 with a reset after the first empty.
+\item For 111 and 162--164 use the last predecessor of \texttt{A}
+and wait to the next reset after \texttt{A}. If immediate, use
+4, otherwise 3. For 147 and 165--168 use 1 through the first
+reset, except that 8 and 18 already earn as much from 120.
+For 169--172 use 2, taking one physical interval after the
+initial 2 before seeking the reset. The terminal 1 guarantees
+a reset in every such search.
+\item In 141, with one empty use 4 on the left for 0 or 6 on the
+right for 10. With more, use 121 with the first empty and 126 with
+the last. In 142 use 6 if the last empty is 10, otherwise 1 up
+to the first reset and 120 on the \texttt{F}.
+\item In 153, with one empty take 4 for 0 or 8 for 10.
+With more take 121 with the first empty and 100 with the last.
+\end{itemize}
+The sums dominate the printed prices column by column. For instance
+the split for 141 earns at least \((46,47,44,47)\), which covers
+\((46,46,44,44)\). There is no need to assume that a long empty
+interval can serve as a short reset.
+
+\subsection{The finite comparison}\label{sec:graph}
+Choose one parity as high, the other as low. Write \(H,L\) for
+the two sums of optimal prices, each sum over both directions
+on its parity at the indicated table size and sign.
+
+\begin{lemma}\label[lemma]{lem:graph}
+For either assignment of parities and each line of the table,
+\begin{equation}\label{eq:graph}
+                  a(P-54)\le hH+lL .
+\end{equation}
+\[
+\begin{array}{lrrrrr}
+\toprule
+\text{table}&a&h&l&\text{first row low, states}&
+                       \text{first row high, states}\\
+\midrule
+\text{small}&233&30&30&1013&1001\\
+\text{large, middle range}&216&27&30&700&995\\
+\text{large, last range}&24&3&6&40&126\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+We give the full induction verified by the six finite certificates.
+On a group process four streams, one per row and direction.
+For the reverse price on a stream interchange the entry and exit
+bits of each code and reverse every dictionary pattern. This is
+equivalent to reading the reversed stream in the ordinary dictionary.
+
+A state consists of \(d,u\), a debt \(0\le D\le12a\), and four
+lists of offers. An offer \((m,v)\) allows the stream to start by
+finishing the mask suffix \(m\) for value \(v\), then tile normally.
+One may instead start fresh, so \emph{at most one} such offer
+can be used on each stream. Both possible \(d\)'s have a start
+state with \(u=1\) and no offers.
+
+Given a state and an input, process \eqref{eq:feed} on each stream.
+Here is the entire update for one stream. A map on suffixes stores
+the maximum attainable value. Its empty key is a completed tiling.
+\begin{lstlisting}
+F = { empty: 0 } together with the incoming offers
+for each letter x of this block:
+    R = { empty: F[empty] }                    // skip
+    try each nonempty (word, value) in F
+    also try each rule (word, price) with value F[empty]+price
+    for each try whose first mask contains x:
+        maximize R[tail(word)] with the tried value
+    F = R
+\end{lstlisting}
+Set \(g=F(\varnothing)\), \(A(m)=\max(0,F(m)-g)\), taking zero
+for a missing entry. For the successor's requested list \(Q\)
+put
+\[
+                   \lambda=\max\big(\{0\}\cup
+                  \{v-A(m):(m,v)\in Q\}\big).
+\]
+Every continuation worth \(t\) at the successor is worth at least
+\(t+g-\lambda\) from the source with this block prefixed. Indeed
+one can complete the block for \(g\) if the continuation starts
+fresh. Otherwise realize the requested suffix at its available
+value, or complete the block and skip the letters of that suffix
+if the available value is zero. This proves the assertion even
+for a negative transfer.
+
+Let \(W\) be the sum of the four transfers weighted by \(h\) or
+\(l\) on their respective rows. For every input we check that the
+proposed successor has the correct exit bit \(f\), a flag at least
+\([y\ge2]\), and debt \(D'\) satisfying
+\begin{equation}\label{eq:edge}
+                         D+a\,c(x,y,u)\le D'+W .
+\end{equation}
+A larger flag can only raise the next charge and never changes a
+letter. The state counts in the table give 3,875 states in total.
+The supplied list of successors satisfies \eqref{eq:edge} on all
+\(36\cdot3875=139\,500\) inputs. The program \file{rows.py}
+recomputes the four transfers from the printed rules and checks
+each inequality using integer arithmetic. The data and the formal
+check are described in \cref{sec:verification}.
+
+Induction backwards from the empty continuation now gives tilings
+whose weighted total plus \(12a\) dominates the initial debt plus
+\(a\) times the entire group charge. This uses the debt ceiling at
+the last state and \eqref{eq:edge} at every earlier one. At a
+start state the tilings use no unfinished rules. Undo any reversal
+and permute the rows back to their fixed parities. In each of the
+four physical readings concatenate the expanded tilings in order,
+skipping unassigned intervals. The corresponding optimum covers
+their sum. At most three groups and two discarded switches cost
+\(3\cdot12+16=52\le54\) price units, proving \eqref{eq:graph}.
+\end{proof}
+
+\subsection{Balancing gains against changes of length}\label{sec:compare}
+Assume \(C+232<(3/2+\tau)k\). A bound on \(G_0+G_1\) alone would
+not follow from \cref{lem:cut}, since each gain is weighted by the
+other row's edited size. Instead assign to each candidate the rate
+\[
+                     \rho=(G-\tau k)/(k-\Delta).
+\]
+Then \(\rho_0+\rho_1<0\) for every pair, by multiplying by
+the positive product of the sizes. Every block satisfies
+\(G\ge\tau\Delta\) by the catalogue, so every rate is at least
+\(-\tau\). Choose the parity with larger maximum rate to be high.
+Let \(w\) be this maximum or zero, whichever is greater.
+Then \(0\le w\le\tau\), and for every candidate on the indicated side
+\begin{equation}\label{eq:balance}
+     G+w\Delta\le(\tau+w)k\quad\text{(high)},\qquad
+     G-w\Delta\le(\tau-w)k\quad\text{(low)}.
+\end{equation}
+
+Put \(z=1/24,\ x=1/12\). For the price \(p\) of any single block,
+\(s_Hp\le G+w\Delta\) on high and \(s_Lp\le G-w\Delta\) on low,
+with these multipliers.
+\[
+\begin{array}{ccrr}
+\toprule
+ w&\text{table}&s_H&s_L\\ \midrule
+ {[0,z]}&\text{small}&1/24&1/24\\
+ {[z,x]}&\text{large}&1/24&1/24\\
+ {[x,\tau]}&\text{large}&(1/2-w)/10&(1/6-w)/2\\
+\bottomrule
+\end{array}
+\]
+This is a finite arithmetic check. For each row of the physical
+catalogue take the indicated deletion count, both permitted insertion
+counts and the sum of both bonuses. Substitute in the two inequalities
+at the endpoints of each interval. For example tag 159 has
+\(G=1/2,\Delta=3\). At \(w=x\) the two large prices, 15 and 6,
+cost \(15/24\le3/4\) and \(6/24=1/4\). All intermediate values
+follow by affinity, and summation gives the inequalities for each
+complete row.
+
+Use both directions in \eqref{eq:balance}. In the first two ranges
+we get \(H\le48(\tau+w)k\), \(L\le48(\tau-w)k\).
+In the last range put \(b_H=2s_H,b_L=2s_L\). Then
+\(b_H H\le4(\tau+w)k\), \(b_L L\le4(\tau-w)k\).
+These imply \(H\le10k,\ L\le k\) throughout this range by the
+endpoint tests. Both \(b\)'s equal \(x\) at \(w=x\). Consequently
+\begin{align*}
+ x(H+2L)&\le4(3\tau-x)k+(w-x)(H/5+2L-4k)\\
+         &\le4(3\tau-x)k.
+\end{align*}
+Substituting in \cref{lem:graph} bounds \((P-54)/(3k)\) as follows.
+\[
+\begin{array}{clc}
+\toprule
+ w&\text{upper bound}&\text{distance below }193/500\\ \midrule
+ {[0,z]}&960\tau/233&761/116500\\
+ {[z,x]}&48(19\tau-z)/216&863/135000\\
+ {[x,\tau]}&(3\tau-x)/(6x)&1/15000\\
+\bottomrule
+\end{array}
+\]
+In particular \(P\le54+(579/500)k\), as asserted in
+\eqref{eq:circ}. The small margin in the last line is the reason
+for keeping the signed length changes and using exact fractions.
+
+\paragraph{Time bound for the two constructions.}
+The mixed algorithm may try every cut, recompute both partitions
+and solve the bounded tables from left to right. Its long pieces
+require counts, rank selection and arithmetic on the input length.
+The circular algorithm tries a constant number of table and direction
+choices, polynomially many interval tests per choice and a linear
+number of cuts per pair. Every drawing in \cref{app:routes} is
+evaluated by finite choices and bounded scans with at most polynomial
+work per residue. Counting contacts by testing all pairs also costs
+polynomial time. All coordinates may be translated to within \(T\)
+of the origin along each axis, and the computed counts and indices
+are polynomially bounded. These algorithms thus have polynomial bit
+complexity. This completes \cref{prop:pair}.

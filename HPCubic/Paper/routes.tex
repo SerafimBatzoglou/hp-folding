@@ -1,0 +1,428 @@
+\section{Local drawings and their certificates}\label{app:routes}
+
+We describe the drawings in the local coordinates of \cref{sec:frame}.
+All sample times are actual elapsed times. Unspecified letters may be
+polar. No test of the arrangement of polar letters between samples
+is needed. We use depth for \(-z\). The electronic part of this
+appendix supplies the coordinate tables and the proofs for the fixed
+families. Filenames below are relative to \file{Lean/CubicHP}.
+
+\subsection{Singles on two rising arms}
+A single goes from the origin to \((1,1,0)\) in an even time \(D\).
+The half-open walk uses the two private columns of the basic interval
+or the exterior
+\[
+     x\le0,\quad y\ge1,\quad x+2\le y,\quad 0\le x+y\le3 .
+\]
+Depth is nonnegative. For descent, first replace just the exterior
+points by \((1-y,1-x,z)\), then apply the descent map. This changes
+the local sum range to \([-1,2]\) before descent. It preserves all
+adjacencies since a site outside the exterior that touches it must
+be on the fixed corner column.
+
+\paragraph{The ground return.}
+From \((0,2,-1)\), suppose \(2a+3\) steps remain. Put
+\(T(j)=(-\floor{j/2},\ceil{j/2})\). On the ground plane visit
+\[
+\begin{array}{ll}
+ (0,2)+T(j) & j=0,\ldots,a-1,\\
+ (-\ceil{a/2},2+\floor{a/2}) & \text{once},\\
+ (-1,1)+T(j)& j=a-1,\ldots,0,\\
+ (0,1),\ (1,1).&
+\end{array}
+\]
+Call this list \(J_a\), starting at index 0. The first and third
+parts have disjoint sums and increasing or decreasing \(y-x\).
+The pivot has larger \(y-x\) than either, and the indicated steps
+are unit even for \(a=0\). Time \(D-1\) is next to the origin.
+For \(a\ge1\) time \(D-3\) is at \((-1,2,0)\).
+
+\paragraph{The climb.}
+Take \(r=n+1\) increasing even primary samples \(u_0,\ldots,u_n\)
+and \(r\) subsequent odd secondary samples \(b_n<\cdots<b_0\),
+where \(u_0>0,\ b_0\le D-3\). Draw two arms outwards on the
+following columns, placing the samples on the anchors at depth one.
+\[
+\begin{array}{lll}
+\toprule
+ &\text{corner at level }i&\text{anchor at level }i\\ \midrule
+\text{outgoing}&(-i,i)&(-i,i+1)\\
+\text{return, drawn backwards}&(1-i,i+2)&(-i,i+2)\\ \bottomrule
+\end{array}
+\]
+Use clocks \(a_i=u_i\) and \(a_i=b_0-b_i\), respectively. At time
+\(j\) use the first level \(i\) with \(a_i\ge j\) and set
+\(p=a_{i-1}\), or 0 at level zero. Up to \(2j\le p+a_i\) take
+the corner at depth \(j-p\), thereafter the anchor at depth
+\(a_i+1-j\). The returning level zero uses only its anchor at depth
+one. At the middle step the depths agree. The next corner after
+an anchor is reached at depth one. The four sums \(0,1,3,2\)
+separate the types of columns, and on any one column depth is
+strictly monotone. Only the start touches the ground.
+
+For the odd separation \(g=b_n-u_n\) extend the clocks by increments
+of two for \(\floor{(g+1)/4}\) and \(\floor{g/4}\) more levels,
+respectively. The resulting last anchors are adjacent, and crossing
+between them takes the one remaining step. Finish by \(J_a\) after
+\(b_0\). The \(2r-1\) pairs
+\[
+       (u_i,b_i)\quad(0\le i\le n),\qquad
+       (u_{i+1},b_i)\quad(0\le i<n)
+\]
+are distinct adjacencies. Only \((u_n,b_n)\) can be covalent.
+
+\paragraph{One additional corner.}
+Here \(u_0=2\) and an extra odd sample \(e\) satisfies
+\(u_n+3\le e<b_n\). We can put it at the outgoing corner of level
+\(n+1\) at depth one, next to \(u_n\). Set
+\[
+ L=n+\floor{(b_n-e+2)/4},\qquad R=n+\floor{(b_n-e+1)/4}.
+\]
+Extend the reversed arm to \(R\) as before. For the outgoing part
+take one step down, then use the reversed-arm formula translated by
+\((0,-2,0)\) with clock \(u_i-2\) through \(n\) and
+\(e-1+2(i-n-1)\) for \(n<i\le L\). Its anchors are outgoing
+corners and its next corners are outgoing anchors. This places
+the genuine samples at \(u_i\) and the new one at \(e\).
+Step to the as yet unused outgoing anchor at level \(L\), then
+across to level \(R\). Indeed \(L-R\in\{0,1\}\) and
+\(e+2(L-n)+2(R-n)=b_n\). This gives \(2r\) contacts.
+
+\paragraph{Selecting the samples.}
+Use the first \(h\) omitted primaries and the required number of
+following secondaries furnished by the action. Label the latter in
+\emph{increasing} order \(v_0,v_1,\ldots\), and put \(l=D-v_{\rm last}\).
+To use a list on return assign it to the \(b\)'s in reverse order.
+\begin{itemize}
+\item For plain, if \(l=1\) return on \(v_0,\ldots,v_{h-1}\),
+drop the tip pair and count \((0,D-1)\). Otherwise return on
+\(v_1,\ldots,v_h\). Skipping \(v_0\) separates the tip. Both pay
+\(2h-1\).
+\item For a tip with \(l=1\) return on \(v_1,\ldots,v_h\) and
+count \((0,D-1)\). For \(l\ge3,\ u_0\ge4\) prepend an artificial
+primary at time two, return on \(v_1,\ldots,v_{h+1}\) and drop
+the first pair. For \(l\ge3,\ u_0=2\) use the additional corner
+at \(e=v_1\) and return on \(v_2,\ldots,v_{h+1}\). Each pays \(2h\).
+For \(l=3,\ h\ge2\) one may also use the first drawing, replacing
+the last ground contact by \((u_1,D-3)\).
+\item For coupled and boosted let \(x\) be the second secondary
+before \(u_0\). Both \(x\) and \(u_0-x\) are at least three.
+Prepend the artificial primary \(x-1\), using plain for coupled
+and the short-exit tip above for boosted with \(l=1,3\), with
+\(h+1\) outgoing samples. Replace the first anchor pair by
+\((x,u_0)\). The corner at time \(x\) touches this next anchor.
+The counts are \(2h+1,2h+2\).
+\item For extra, \(l=1\), use the tip return on \(v_1,\ldots,v_h\).
+The corner at \(D-1\) touches both time zero and \(u_0\).
+For \(l\ge3,\ u_0\ge4\) prepend time two, use the additional
+corner at \(v_1\) and return on \(v_2,\ldots,v_{h+2}\), omitting
+the first pair. For \(l=3,\ u_0=2\) use that corner without
+prepending, return on \(v_2,\ldots,v_{h+1}\) and add
+\((u_1,D-3)\). These all pay \(2h+1\).
+\end{itemize}
+
+\subsection{Finite paths with arbitrary spacers}\label{app:elastic}
+The remaining singles use lists of unit edges with marked vertices.
+A prescribed gap has base length \(b\) and either is fixed or has
+one adjustable edge. To add \(2s\) steps replace that edge \(p\to q\)
+by two strands from its endpoints, joined at radius \(s\), traversing
+the second backwards. At radius \(j\) add to the endpoint one of
+\[
+   (0,0,-j),\qquad T(j),\qquad
+   T^-(j)=(-\ceil{j/2},\floor{j/2}),\qquad
+   I(j)=\begin{cases}T^-(j)&j<s,\\T(j)&j=s.\end{cases}
+\]
+Planar displacements keep \(z\) fixed. Use equal vertical strands
+on a horizontal edge, equal \(T\) or \(T^-\) on a vertical edge,
+or \(I\) at the left and \(T\) at the right of an \(x\)-edge.
+Each strand is simple by depth or \(y-x\). In the last case the
+inner strand below the tip has smaller sum than the outer one.
+The inner tip has larger \(y-x\) than any point of the outer
+strand. The two tips always differ by the original unit step.
+
+For distinct edges enclose the strands in boxes in
+\((x+y,y-x,z)\). A stair at a root of sum \(b\) uses respectively
+\([b,b+1],[b-1,b],[b-1,b+1]\) for its sum, fixed height and an
+increasing difference. A vertical strand keeps both planar
+coordinates fixed. Exclude the returning root by starting its
+radius at one. Check separation on at least one axis, the region
+bounds, and adjacency at fixed marks. All marks before the terminal
+are H's and consecutive marks are at least two steps apart.
+These checks suffice simultaneously for every even extension.
+The following list specifies the selection of all 428 paths.
+
+\begin{enumerate}
+\item \emph{Extra, \(l\ge5,\ u_0=2\).} Mark time zero, the \(h\)
+primaries, \(v_1,\ldots,v_{h+2}\), and \(D\). Choose the last
+\(i\ge1\) with \(u_i-u_{i-1}=2\), fixing this gap. If none exists
+use row zero and minimum internal primary gap four. At \(h=2\)
+in this latter case use row two if \(v_2-v_1=2\) and otherwise
+require that gap to be at least four. The switch to \(v_1\) has
+minimum three. This gives \(3+3+\sum_{h=4}^{28}h=406\) paths
+in \file{Extra/H*.lean}.
+\item \emph{Boosted, \(l\ge5\).} Add \(x\) after time zero to the
+preceding list of marks. When \(x=3\) split by \(u_0-x=3\) or
+\(\ge5\). Otherwise split independently by \(v_1-u_{h-1}=3\)
+or \(\ge5\) and \(l=5\) or \(\ge7\). This gives six rows at
+each of three heights in \file{ElasticRows.lean}.
+\item \emph{Octet.} Include the start, the two omitted primaries,
+the endpoint and the following one-based secondary offsets after
+the respective primaries. Read the first applicable line, with
+\(a,b,c\) the three target counts. The digits give successive base
+gaps, the sixth in the first line fixed. The data are in \file{OctetRows.lean}.
+\[
+\begin{array}{lcccr}
+\toprule
+\text{test}&\text{start}&\text{first}&\text{second}&\text{gaps}\\\midrule
+ a,c\ge7,\ u_1-u_0=2&3,4,5,6&-&2,3,5&5222323245\\
+ a,c\ge7&4,5&-&2,3,4,5&725432225\\
+ c\ge6&3&3,5&2,3,4&535433225\\
+ \text{otherwise}&3,4,5&3,4&2&522352535\\\bottomrule
+\end{array}
+\]
+The \(i\)-th secondary is at least \(2i-1\) steps from its primary
+and \(2(m-i)+1\) from the next if the count is \(m\).
+The latter bound increases by two for a final nonunit gap.
+These bounds give the displayed minima, including the two exceptions
+with a target of size three.
+\end{enumerate}
+The independent checker \file{routes.py} derives the gaps, reads
+only the edge lists and recounts all the required contacts. For
+example, it never assumes that an artificial primary or a dummy
+is hydrophobic.
+
+\subsection{A double is a smaller strip}
+Take \(h+2\) omitted primaries followed by \(h+4\) secondaries.
+Drop the first primary. Reserve the last secondary if it is at
+\(D-1\), otherwise drop the first secondary. Write the remaining
+times in increasing order as \(u_0,\ldots,u_h,v_0,\ldots,v_{h+2}\),
+so \(e=u_0\ge4\) and \(f=v_{h+2}\le D-3\).
+
+First draw the segment from \(e\) to \(f\) in its own coordinates,
+from \((0,0,0)\) to \((0,0,1)\). Put \(a=\ceil{h/2}, b=\floor{h/2}\).
+Each lane has anchors \((i+o,i,z)\), indexed in spatial order from
+zero. The four lanes in traversal order have the following data.
+\[
+\begin{array}{cccc}
+ (o,z)&\text{number}&\text{times in traversal order}&\text{spatial order}\\\hline
+ (0,0)&a&u_0,\ldots,u_{a-1}&\to\\
+ (1,1)&b&u_{a+1},\ldots,u_h&\gets\\
+ (1,0)&b&v_0,\ldots,v_{b-1}&\to\\
+ (0,1)&a&v_{b+3},\ldots,v_{h+2}&\gets
+\end{array}
+\]
+In increasing spatial order take the \(y\)-step first for \(o=0\)
+and the \(x\)-step first for \(o=1\). Extend the second step by a
+vertical excursion away from the other layer. The ranges of \(x-y\)
+are \([-1,0]\) and \([1,2]\), and the layers separate by height.
+All projections lie in \([0,b]\times[0,a-1]\).
+For \(v_0-u_h=2r+1\) join the middle two lanes at \((1,0)\)
+directly if \(r=0\). Otherwise step to \((1,-1,1)\), go down
+\(r\), step to \((1,0,1-r)\) and go up \(r-1\). Neither the
+negative \(y\) column nor the negative heights at \((1,0)\)
+occur on the lanes.
+
+\paragraph{Two outer turns.}
+Use the samples with indices \(a-1,\ldots,a+1\) on \(u\) and
+\(b-1,\ldots,b+3\) on \(v\). For odd \(h\) reverse both lists
+separately. Denote their positive successive spacings by \(p,q\)
+and \(r,s,t,w\). Use the following table in coordinates relative to
+\((a-1,a-1,0)\). For odd \(h\), before translating, apply
+\((x,y,z)\mapsto(y,x-1,1-z)\) and traverse each word backwards.
+
+\begin{center}\small
+\begin{tabular}{@{}rllccc@{}}
+\toprule
+ &from \((0,0,0)\)&from \((1,0,0)\)&base gaps&edges I&edges II\\ \midrule
+1&\texttt{YXZy}&\texttt{XYZYxZyxzy}&22,2224&\(-2,0\)&\(-2,4,-5,7\)\\
+2&\texttt{YXZy}&\texttt{XYZZxxzy}&22,2222&\(-2,0\)&\(-2,0,5,0\)\\
+3&\texttt{YXZy}&\texttt{XYZyZYxxzy}&22,2422&\(-2,0\)&\(-2,6,8,0\)\\
+4&\texttt{YXZXyx}&\texttt{XYYxZZyxzy}&24,2224&\(-2,5\)&\(-2,-4,0,7\)\\
+5&\texttt{YXYZyy}&\texttt{XYZZxxzy}&24,2222&\(0,-3\)&\(-2,0,5,0\)\\
+6&\texttt{YzXXyZZx}&\texttt{YXZYxyxy}&44,2222&\(-3,-5\)&\(0,4,-5,7\)\\
+7&\texttt{YXXZyx}&\texttt{XzYYZZxyxy}&24,82&\(-2,5\)&\(7,9\)\\\bottomrule
+\end{tabular}
+\end{center}
+Lowercase steps are negative. A signed edge number is one-based
+within its word. Extend that edge by a vertical excursion in the
+indicated direction to supply the excess over the base gap.
+Zero fixes the gap. Use the first applicable choice in each line.
+\[
+\begin{array}{c|llll}
+ q=2 &1\ (w\ge4)&2\ (s=2)&3\\
+ q\ge4 &7\ (r+s+t\ge8)&4\ (w\ge4)&5\ (p=2)&6
+\end{array}
+\]
+In row 7 combine the first three spacings of the second list.
+Summing the unit steps gives ends \((1,0,1)\) and \((0,0,1)\).
+All internal projections satisfy \(x,y\ge0,\ -1\le x-y\le2\)
+and \(x\ge2\) or \(y\ge1\), so the turns miss the lane rectangle
+after placement. To check simplicity, on each column give a vertex
+incident to an adjustable edge the entire closed vertical ray in
+its extension direction. Give each other vertex its singleton.
+These sets are disjoint on each column by inspection of the seven
+rows, also checked by \file{routes.py}. Reading the positions at
+the base partial sums, starting at index 0 on each list, gives
+the two adjacent pairs \((1,0),(1,1)\) except in row 6 where
+they are \((1,1),(2,3)\). At least one index in each is interior
+to its turn. Their time differences exceed one since \(b\ge2\).
+
+The lanes have \(h\) columns numbered \(0,\ldots,h-1\) at
+\((\ceil{i/2},\floor{i/2})\). Column \(2j\) carries
+\(u_j,v_{h+2-j}\), and column \(2j+1\) carries \(u_{h-j},v_j\).
+Each ordered pair of equal or consecutive columns gives a distinct
+primary--secondary adjacency. These \(3h-2\) pairs and the two
+turn pairs yield \(3h\) contacts, except for the possible covalent
+pair \(u_h,v_0\).
+
+\paragraph{Attachment and shift.}
+Let \(\sigma\) be zero normally and one for a shift. For descent
+interchange \(x,y\) in the small strip first. Place it by
+\[
+              (x,y,z)\longmapsto(-1-\sigma-y,2-\sigma+x,z-1).
+\]
+The difference of the new horizontal coordinates is at least
+three in the order \(y'-x'\). Their sum is in \([-2\sigma,3-2\sigma]\)
+on ascent and \([-1-2\sigma,2-2\sigma]\) on descent, as needed
+before the maps of \cref{sec:frame}.
+
+Start with one step down. Move to column \((0,1)\), descend to
+depth \(e/2-1\), cross to \((-1,1)\), climb to depth one and
+step onto the strip. At its exit climb to height \((D-f-3)/2\),
+step in positive \(x\), descend to height zero and finish through
+\((0,1,0),(1,1,0)\). Only the first exit column reaches difference
+three, and the original strip at \((0,0)\) has height at most one.
+The approach and exit use disjoint heights where their projections
+coincide. If \(u_h+1=v_0\), we necessarily reserved \(D-1\), since
+otherwise the discarded secondary intervenes. Its contact with the
+origin restores the missing pair. Thus both placements pay \(3h\).
+
+\subsection{Circular blocks, including cuts}\label{app:blocks}
+We now prove the local claim used in \cref{lem:cut}. Use indices
+in pricing order. The owner of a slot is the rule that issued it.
+Give the last marker of the row a separate owner. Each track is
+a consecutive cyclic list in its row, since the selection takes an
+arc of the merged order. Even a rule ending at the end of the row
+has a real closing marker before the wrap. Thus a positive block
+on track indices \([a,z]\), with one owner on \([a,z)\), uses
+a substring starting at offset \(r\) of that rule. If \(r>0\)
+then \(a=0\), and if the closing marker is missing then \(z=n-1\).
+All elapsed times in the block are therefore differences of actual
+dates in the pricing direction, even if the track itself wraps.
+
+The main bonus is placed at offset \(h=0\) or 1. For \(h=1\)
+there are no deletions. A surviving main bonus at \(a+i\) needs
+\(r+i=h\), \(a+i>0\) and \(a+i+3<n\). If \(r>0\) this would
+give \(i>0\) and \(r+i\ge2\). Hence \(r=0\). Also any right
+truncation leaves at least \(h+3\) intervals. A separate direct
+bonus is always on a last interval of length at least four, with
+real endpoints and an H one step before the end. If only this
+bonus survives, use basic intervals. These observations also
+settle rule 120. They explain the three-slot margin at the right
+of the cut.
+
+\paragraph{Two ways to leave a boundary.}
+One may draw basic intervals in reverse and reflect by
+\((x,y,z)\mapsto(w-y,w-x,z)\) on a block of width \(w\).
+This extends the second step instead of the first. It leaves the
+starting sum immediately and satisfies the strict upper bound
+in \eqref{eq:slab} if the last gap is short (two steps).
+At a free track end the upper bound may be attained early.
+For 1 and 146 this pays the pair from time one to the second
+marker. The first interval is long with an incoming H, and the
+last interval is short unless the track ends early.
+
+For 4, 121 and 144 the first gap \(D\) has an interior H at \(t\)
+with \(t\ge3,\ D-t\ge5\), both odd. The second gap is short,
+possibly by insertion. Cross from \((0,0)\) to \((0,1)\) at
+depth \((t-1)/2\), returning to the surface at \(t\). This H
+touches both real markers. Step to \((0,2)\), descend to depth
+\((D-t-3)/2\), cross through \((1,2)\) to \((1,1)\) and ascend.
+Take the two-step reset through the unused surface point \((1,2)\).
+The disjoint columns and the positive second depth prove simplicity.
+
+For 5, 6, 122 and 145 a long first gap \(g\) precedes the paid
+gap. In that gap the first interior H has odd distances \(s,t\ge3\)
+from the ends. Cross from \((0,0)\) to \((0,1)\) at depth \(g/2-1\),
+ascend to depth one, step below marker one and rise. Follow
+\(J_{\floor{s/2}}\) at indices \(s,s-1,\ldots,0\) translated by
+\((1,0,0)\). Its end at \((1,2,0)\) touches both markers.
+Cross to \((2,2)\) at depth \((t-1)/2\) and ascend. The two
+underground parts use disjoint columns. The path can reach sum
+four early, but the following short gap leaves it immediately.
+Finish any unpaid suffix by basic intervals.
+
+\paragraph{The two longer patterns.}
+In 3 the paid gap is second, has code 3 or 13, and is followed
+by at least one more gap even under clipping. If the first gap
+is long use the preceding drawing through the first inner H.
+For a short first gap reverse and reflect the drawing for 4 through
+the \emph{second} inner H, which is at least five steps after
+the start and three before the end of its gap. The reversed
+drawing can touch its final sum early. Use reversed basic intervals
+for the suffix. Its last gap is short unless the end is free.
+
+For 2 the deleted marker gives \(D-t\ge5\) in the first edited
+gap, with \(t\ge3\) the interior H of the initial code 2.
+A short next gap admits the drawing for 4. For a long next gap
+of length \(g\), keep that drawing through time \(t\), step to
+\((0,2)\), cross to \((0,3)\) at depth \((D-t-5)/2\), return
+to the surface and go via \((1,3),(1,2)\) to \((1,1)\).
+Step down, move under \((1,2)\), cross to \((2,2)\) at depth
+\(g/2-1\) and ascend. Thus the second visit to column \((1,2)\)
+stays below ground. Again finish by reversed basic intervals.
+If no suffix remains the long last gap implies a free end.
+
+\paragraph{The fixed cases.}
+The preceding drawings treat 12 tags. All other rules have
+\(h=0\) and edited width two or three. Hence every remaining
+positive main charge has the entire rule present. There are 49
+rules of width two, 11 of width three and three (100, 148, 149)
+with width depending on insertion. The electronic certificates
+below give the paths. We give two examples before describing the other families.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \j/\x/\y in {0/0/0,1/0/1.8,2/1.05/2.6,3/1.05/.8,4/3.55/.8,5/2.5/0,6/2.5/1.8,7/3.55/2.6,8/6.05/2.6}{
+ \coordinate (p\j) at (\x,\y);
+}
+\draw[clay,densely dashed,line width=1.1pt] (p0)--(p3) (p0)--(p5)
+ (p1)--(p6) (p2)--(p7) (p4)--(p7);
+\draw[sea,line width=1.55pt] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8);
+\foreach \j in {0,...,8}{
+ \node[draw=ink,fill=white,circle,inner sep=1pt,minimum size=5mm,font=\small] at (p\j) {\j};
+}
+\draw[ink,->] (-.95,-.4)--(-.27,-.09);
+\node[anchor=east,ink,font=\small] at (-.85,-.42) {entrance};
+\node[anchor=north,font=\small,ink] at (6.05,2.25) {last marker};
+\end{tikzpicture}
+\caption{Rule 123. Labels are time offsets from \(u\). The solid
+walk visits all eight vertices of a cube. Its five unused edges
+(dashed) are contacts. The sixth contact joins the original start
+to the vertex labeled 1.}\label{fig:cube}
+\end{figure}
+
+For 123 the first original gap has length \(u\), the other
+four have code 1. Delete markers 1, 2 and 3. All times from \(u\)
+to \(u+8\) carry H. Cross from \((0,0)\) to \((0,1)\) at depth
+\(u/2\) and ascend to depth one at \(u\). Starting there use
+\(Z\,Y\,\bar Z\,X\,\bar Y\,Z\,Y\,X\), as in \cref{fig:cube}.
+The earlier points of the entrance miss the cube. At offsets
+6 and 8 we hit exactly the required diagonal pins. The only point
+of sum four is the last. This proves the six contacts even at \(u=2\).
+
+For 100, 101 and 161 write \(0,u,d,n'\) for the original marker
+times. Delete \(u\), and denote by \(t,c\) the first two inner
+H times between \(u\) and \(d\). Enter as in 123. Step to
+\((-1,1,-1)\), extend the vertical step up there by the staircase
+\(T\) of radius \((t-u-3)/2\) on both layers and step to
+\((0,1,0)\) at \(t\). Step to \((0,2,0)\) and similarly extend
+the downward step by radius \((c-t-2)/2\). From \((0,2,-1)\)
+step to column \((1,2)\), cross to \((1,1)\) at depth
+\((d-c-1)/2\) and ascend. Finish with a short reset and any
+remaining basic interval. The two staircases have sums \(0,1\)
+and \(2,3\), respectively. The exit uses positive \(x\).
+The four contacts are \((0,t),(u,t),(u,c),(t,d)\).
+
+\input{fixed}

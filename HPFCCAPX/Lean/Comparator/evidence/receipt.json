@@ -1,0 +1,38 @@
+{
+  "arch": "arm64",
+  "exit_codes": {
+    "full": 0,
+    "mismatch": 1,
+    "placeholder": 1
+  },
+  "exports": {
+    "backbone.ndjson": "349870d44e94d12072c337e6e72ad0482521196888a58038a6f14dea43b74570",
+    "challenge.ndjson": "06569b018a3e6144f869dbb388cf8c7eaa8bef243c4bfc012456b49039f868e6",
+    "solution.ndjson": "2cce53b9bb3fe2c635b600aa6167f1f44af74d63aed512b8acbafa2576bbe113"
+  },
+  "inputs": {
+    "FCCBridge.lean": "7a408abf218bb7f5e583a9e7121ebcded4ee9c03394a8511c8c538bb9f37d63f",
+    "FCCSolution.lean": "4f03603f9b1d1c48b0eb813f2eeebed710978b2979230c1858cad7d629f4f663",
+    "FCCSpec.lean": "bdc29dfa9c2b2d6c060ece270139e72c7515345b49a5b5d473c3a5a0df6eb74f",
+    "SpecChecks.lean": "20b3389374ababd16a7f22eece308924e5b286fcc6d5ee867ee2722741692390",
+    "comparator.json": "adaf07c90ac63dd234a504103cbc9656eec6309e9d8ba84292ff17fd394d8bc8",
+    "macos.sb": "9fea4429dfa1ada2e862edddc052bfca9547073a01755d32adc00c4e0b7aa900",
+    "replay.py": "988d40ae1e9356899d78f742f361af4000cab72f5df1ad17b01bd12c3e8ac7fd"
+  },
+  "lean": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "library_tree": "6bb9d834c4116aa13afd09b335bfeae5da00bcee",
+  "logs": {
+    "full": "28bf7049d522cc0de5f38469ad45f2ce4d07695f45b030f62102b56964371a85",
+    "mismatch": "ab9b35c66e4f06d710e021ce3faead79baa964bdd4792fac73752151e5a3f01d",
+    "placeholder": "f92af1651064174af2ddd537c7df77820b1bec2985886c34bb8b5a4838878700"
+  },
+  "manifest": "e515946b581c03aed5491cda90a4f83c6f1713f0517d9a21be2f9a34ac7875cb",
+  "platform": "Darwin",
+  "tools": {
+    "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+    "lake": "a0e516de0ba03a26cb90c80f06666022ef9de3f0943f8b26e9b902d229b43ebe",
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897"
+  }
+}

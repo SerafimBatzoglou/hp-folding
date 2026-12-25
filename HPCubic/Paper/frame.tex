@@ -1,0 +1,153 @@
+\section{One geometry for both folds}\label{sec:frame}
+
+\paragraph{Times and colors.}
+List the \(\HH\)'s in order of their original indices, called their
+\emph{times}. Keep \(k\) of each parity. For definiteness keep both
+ends of every even-to-odd change in the list first, then fill each quota
+from the left. These changes are disjoint, so neither quota is exceeded.
+Unselected residues still take their original time. Only the lower
+bound on score ignores them.
+
+Pad the word on the right with polar letters to the even period
+\(T=N+2+(N\bmod 2)\). We construct a simple lattice cycle of length
+\(T\) with the specified times, then read off times \(0,\ldots,N-1\).
+Every contact we count joins original \(\HH\)'s separated by at least two
+steps in \emph{both} directions around the cycle. This proves that
+cutting through any part of the drawing loses none of them.
+
+\paragraph{The centers.}
+A marker is a prescribed time at a prescribed center. Usually its
+letter is \(\HH\). A dummy marker requires no particular letter.
+There are two arms numbered \(o=0,1\), each with \(2n\) markers
+of parity \(o\) in its own traversal order. Put \(t=n-1\) and
+\(E(x,y,z)=(y+1,x,z)\). For \(0\le i<2n\) set
+\[
+   b=[i\ge n],\qquad r=\min(i,2n-1-i),\qquad
+   c_o(i)=E^{[o\ne b]}(r,r,b).
+\]
+Here brackets are indicators. Each arm ascends along the diagonal
+on layer 0 and returns on layer 1. We call each half a track.
+A \emph{turn} joins the two tracks of one arm. Two \emph{links}
+connect the arms. In the mixed cycle we reverse the second arm,
+whereas the circular cycle traverses both arms in order.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=.78cm,y=.78cm,thick,>=Latex]
+\foreach \b/\off/\labelname in {0/0/Lower,1/8.2/Upper}{
+ \begin{scope}[shift={(\off,0)},x={(.69cm,-.41cm)},y={(.69cm,.41cm)}]
+ \foreach \i in {0,...,4}{
+   \draw[ink!22,thin] (\i,0)--(\i,3);
+ }
+ \foreach \i in {0,...,3}{
+   \draw[ink!22,thin] (0,\i)--(4,\i);
+   \draw[ink,densely dashed] (\i,\i)--(\i+1,\i);
+ }
+ \foreach \i in {0,...,2}{
+   \draw[ink,densely dashed] (\i+1,\i)--(\i+1,\i+1);
+   \ifnum\b=0
+    \draw[sea,line width=1.4pt] (\i,\i)--(\i,\i+1)--(\i+1,\i+1);
+    \draw[clay,line width=1.4pt] (\i+1,\i)--(\i+2,\i)--(\i+2,\i+1);
+   \else
+    \draw[clay,line width=1.4pt] (\i,\i)--(\i,\i+1)--(\i+1,\i+1);
+    \draw[sea,line width=1.4pt] (\i+1,\i)--(\i+2,\i)--(\i+2,\i+1);
+   \fi
+ }
+ \foreach \i in {0,...,3}{
+   \ifnum\b=0
+     \node[circle,fill=sea,inner sep=2.7pt] at (\i,\i) {};
+     \node[rectangle,fill=clay,inner sep=2.45pt] at (\i+1,\i) {};
+   \else
+     \node[circle,fill=sea,inner sep=2.7pt] at (\i+1,\i) {};
+     \node[rectangle,fill=clay,inner sep=2.45pt] at (\i,\i) {};
+   \fi
+ }
+ \end{scope}
+}
+\node[font=\small,ink] at (3.1,2.08) {Layer 0};
+\node[font=\small,ink] at (11.3,2.08) {Layer 1};
+\draw[ink,->] (1.2,-2.45)--(5,-2.45);
+\draw[ink,<-] (9.4,-2.45)--(13.2,-2.45);
+\end{tikzpicture}
+\caption{Plan views of the tracks for \(n=4\). Circles and squares
+belong to arms 0 and 1. Solid lines show minimum-length intervals.
+Dashed segments join neighboring centers. Superposing the panels gives
+the third matching, joining equal projections on opposite layers.
+The arrows show increasing arm rank. Turns and links are omitted.}
+\label{fig:tracks}
+\end{figure}
+
+\begin{lemma}[Assembly]\label[lemma]{lem:frame}
+Suppose each track is simple and reaches its centers on time. In
+coordinates before applying \(E\), require \(x\le y\) and
+\begin{equation}\label{eq:bounds}
+  (y>0\ \text{or}\ x=y=0),\qquad
+  (x<t\ \text{or}\ x=y=t).
+\end{equation}
+Suppose the two tracks on each side of the diagonal are disjoint.
+Given even turn lengths at least eight and positive odd link lengths,
+these tracks form a simple cycle in either traversal order.
+\end{lemma}
+\begin{proof}
+The image of \(x\le y\) under \(E\) lies in \(x>y\).
+For the turns, subtract \((t,t,0)\). Write \(X,Y,Z\) for positive
+unit steps, with overbars for negative steps. For arm 0 and arm 1,
+respectively, use
+\[
+\begin{array}{ccl}
+ 2s+2 & (0,0,0)\to(1,0,1) &
+ Y^s X\bar Y^{s-1} Z\bar Y,\\
+ 2s+6 & (1,0,0)\to(0,0,1) &
+ X^s Y\bar X^{s-1} Z^2\bar X^2\bar Z\bar Y .
+\end{array}
+\]
+The two \(s\)'s are independent. In absolute coordinates the interiors
+lie in \(\{y>t,x\ge t\}\cup\{x>t+1,y\ge t\}\), which misses both
+images of \eqref{eq:bounds} with \(x\le y\). In these interiors the
+second turn is distinguished by \(x>t+1\), \(z=2\) or \((x,z)=(t,1)\).
+Each displayed word is simple by following its straight segments.
+
+For a link of length \(2a+1\), go \(a\) steps out, one across, \(a\)
+back. In mixed order the endpoints have projections \((0,0),(1,0)\)
+at the same height, and the outward direction is \(\bar Y\).
+In circular order link the two heights at \((1,0)\) through negative
+\(y\), and those at \((0,0)\) through negative \(x\). The stated
+bounds exclude all link interiors. For \(a=0\) there is no interior.
+The joins identify only the prescribed endpoints.
+\end{proof}
+
+\paragraph{The three matchings.}
+For each arm-0 index \(i\) use the following neighbors on arm 1.
+\[
+\begin{array}{lll}
+  \toprule
+  \text{arm-1 index}&\text{omit these }i&\text{number}\\
+  \midrule
+  i&\varnothing&2n\\
+  i-1&0,n&2n-2\\
+  2n-1-i&0,2n-1&2n-2\\
+  \bottomrule
+\end{array}
+\]
+These are lattice neighbors by substitution. The exclusions remove
+the ends of the vertical matching, which might be backbone pairs in
+circular order. The only coincident partner formulas would be the
+last two at \(i=n\), already excluded. Every remaining circular pair
+has another center between its two times in each direction. A dummy
+destroys at most three pairs. Thus the circular count is at least
+\(6n-4-3D\) with \(D\) dummies. In mixed order use all three
+neighbors only for \(i\notin\{0,n,2n-1\}\). Neither end can then
+be a terminal dummy or form a link edge, giving \(3(2n-3)\)
+contacts for \(n\ge2\). All further contacts will be internal to
+an arm, so they are distinct from these.
+
+\paragraph{A basic interval.}
+Use local coordinates from \((0,0,0)\) to \((1,1,0)\). For an
+interval of \(2a+2\) steps take \(\bar Z^aY Z^aX\). Its half-open
+trace uses only the downward rays at the start and the corner
+\((0,1,0)\). If \(a>0\), an \(\HH\) at the start and another one
+step before the endpoint earn a contact. Translate by \((r,r,0)\)
+on ascent. On descent use \((x,y,z)\mapsto(r-y,r-x,1-z)\) at the
+starting row \(r\). Apply \(E\) last when required. Each interval
+owns its start but leaves its endpoint to the next interval. Closed
+intervals can share one time, never an entire contact.

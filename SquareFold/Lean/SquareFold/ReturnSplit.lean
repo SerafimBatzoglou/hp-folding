@@ -1,0 +1,67 @@
+module
+
+public import SquareFold.ReturnScan
+
+/-! Divide each large q row into small kernel reductions on Y counts. -/
+@[expose] public section
+namespace SquareFold.Middle.ReturnScan
+
+def row11 (q b : ℤ) :=
+  allBetween (Scan.start 46 46 46 65 b) (min 46 (last 46 65 b))
+    (Sparse.band (returns 33) q q 46 46 46 65 b)
+
+theorem split11 (q : ℤ)
+    (h23 : row11 q 23 = true)
+    (h24 : row11 q 24 = true)
+    (h25 : row11 q 25 = true)
+    (h26 : row11 q 26 = true)
+    (h27 : row11 q 27 = true)
+    (h28 : row11 q 28 = true)
+    (h29 : row11 q 29 = true)
+    (tail : allBetween 30 32 (row11 q) = true) :
+    Sparse.segment (returns 33) 46 46 46 65 q q := by
+  apply Sparse.one
+  apply Bool.and_eq_true_iff.mpr
+  refine ⟨by decide,between_intro fun n low high => ?_⟩
+  change row11 q n = true
+  rcases (show n = 23 ∨ n = 24 ∨ n = 25 ∨ n = 26 ∨ n = 27 ∨ n = 28 ∨ n = 29 ∨ 30 ≤ n by omega) with
+    rfl|rfl|rfl|rfl|rfl|rfl|rfl|h
+  · exact h23
+  · exact h24
+  · exact h25
+  · exact h26
+  · exact h27
+  · exact h28
+  · exact h29
+  exact between tail h (by omega)
+
+def row12 (q b : ℤ) :=
+  allBetween (Scan.start 47 48 47 67 b) (min 48 (last 47 67 b))
+    (Sparse.band (returns 34) q q 47 48 47 67 b)
+
+theorem split12 (q : ℤ)
+    (h24 : row12 q 24 = true)
+    (h25 : row12 q 25 = true)
+    (h26 : row12 q 26 = true)
+    (h27 : row12 q 27 = true)
+    (h28 : row12 q 28 = true)
+    (h29 : row12 q 29 = true)
+    (h30 : row12 q 30 = true)
+    (tail : allBetween 31 33 (row12 q) = true) :
+    Sparse.segment (returns 34) 47 48 47 67 q q := by
+  apply Sparse.one
+  apply Bool.and_eq_true_iff.mpr
+  refine ⟨by decide,between_intro fun n low high => ?_⟩
+  change row12 q n = true
+  rcases (show n = 24 ∨ n = 25 ∨ n = 26 ∨ n = 27 ∨ n = 28 ∨ n = 29 ∨ n = 30 ∨ 31 ≤ n by omega) with
+    rfl|rfl|rfl|rfl|rfl|rfl|rfl|h
+  · exact h24
+  · exact h25
+  · exact h26
+  · exact h27
+  · exact h28
+  · exact h29
+  · exact h30
+  exact between tail h (by omega)
+
+end SquareFold.Middle.ReturnScan

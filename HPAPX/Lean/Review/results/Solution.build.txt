@@ -1,0 +1,4 @@
+HPReview.target reaches CubicHP.Machine.unrestricted_cubic_hp_certificate. Axioms [propext,
+ Classical.choice,
+ Quot.sound]
+HPReview.reduction reaches CubicHP.Machine.unrestricted_walk_transfer. Axioms [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,28 @@
+name = "tri_apx"
+defaultTargets = ["TriAPX"]
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+[[require]]
+name = "np-complete"
+git = "https://github.com/starpos/lean-np-complete.git"
+rev = "72a959ca6179763ede06f869588fc400b659fc32"
+[[require]]
+name = "cubic_hp"
+git = "https://github.com/SerafimBatzoglou/ai-math-papers.git"
+rev = "42f60441904eb694d8ff1333297d51cdd4f435d7"
+subDir = "HPAPX/Lean"
+[[lean_lib]]
+name = "TriAPX"
+
+# Comparator inputs are separate targets. Only the solution links the proof.
+[[lean_lib]]
+name = "HPStatement"
+[[lean_lib]]
+name = "HPChallenge"
+[[lean_lib]]
+name = "HPSolution"

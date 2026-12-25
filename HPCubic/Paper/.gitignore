@@ -1,0 +1,8 @@
+/tmp/
+/output/pdf/*.aux
+/output/pdf/*.out
+/output/pdf/*.log
+/output/pdf/*.fls
+/output/pdf/*.fdb_latexmk
+/output/pdf/*.toc
+*.zip

@@ -1,0 +1,41 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "blocks": {
+    "axiom": 3,
+    "def": 79198,
+    "inductive": 483,
+    "opaque": 2,
+    "quot": 4,
+    "thm": 163453
+  },
+  "declarations": 244261,
+  "export_bytes": 1654829578,
+  "export_sha256": "0914ff1735844171fb4a574556724fc9ec299ddee55d5de3fa6e4d19ec6dcdf1",
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "roots": {
+    "Ratio.t13": {
+      "proof": 6308349,
+      "type": 6308343
+    },
+    "Ratio.twoThirds": {
+      "proof": 6306777,
+      "type": 1220810
+    }
+  }
+}

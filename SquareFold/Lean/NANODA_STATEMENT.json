@@ -1,0 +1,23 @@
+{
+  "comparison": {
+    "different_binder_annotations": 1,
+    "different_binder_names": 13,
+    "leanexport_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "matched_declarations": 3869,
+    "matched_expressions": 236883,
+    "matched_records": 3423,
+    "statement": "SquareFold.Public.Theorem",
+    "statement_sha256": "69c394208ae6e2bd6d01d09fcd6071f33c42ec2b18e80d3ca9f953b2a4f3236a",
+    "theorem": "SquareFold.beyond_one_third",
+    "transport_sha256": "59903dbf711e72419b126fb162b486adda2240a58ffc4db3fc43428cee84899d"
+  },
+  "controls": {
+    "binder_renaming_passed": true,
+    "rejected": {
+      "denominator": 1,
+      "numerator": 1,
+      "rounding": 1
+    },
+    "statement_sha256": "69c394208ae6e2bd6d01d09fcd6071f33c42ec2b18e80d3ca9f953b2a4f3236a"
+  }
+}

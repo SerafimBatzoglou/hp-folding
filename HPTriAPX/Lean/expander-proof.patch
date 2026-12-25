@@ -1,0 +1,34 @@
+--- a/HPAPX/Lean/CubicHP/StackExpanderPort.lean
++++ b/HPAPX/Lean/CubicHP/StackExpanderPort.lean
+@@ -36,3 +36,9 @@
+-theorem route {q : U → ℕ} (c : Count k x q)
+-    {p : ∀ u, Fin (q u)} (i : Count k x (fun u => (p u).val)) (a : Fin (degree*degree)) :
+-    let z := fun u => routing graphs (by decide +kernel) (q u) (p u,a)
++-- Keep the degree a variable during reductions of the port equivalence.
++private theorem route_for {d : ℕ} (base : 1 < d) (P : Powers d)
++    (step : ∀ {q : U → ℕ}, Count k x q → ∀ (pos : ∀ u, 0 < q u)
++      {p : ∀ u, Fin (d * q u)}, Count k x (fun u => (p u).val) → ∀ a : Fin d,
++      Count k x (fun u => (padded (upper base (pos u))
++        (P (Nat.clog d (q u)) a) (p u)).val))
++    {q : U → ℕ} (c : Count k x q)
++    {p : ∀ u, Fin (q u)} (i : Count k x (fun u => (p u).val)) (a : Fin (d*d)) :
++    let z := fun u => routing P base (q u) (p u,a)
+@@ -44,5 +50,5 @@
+-  have b := padded_at c pos (p := y) f t.2
+-  let w := fun u => padded (upper (by decide +kernel : 1 < degree) (pos u))
+-    (graphs (Nat.clog degree (q u)) t.2) (y u)
+-  obtain ⟨l,r⟩ := Count.split_pair (n := fun _ => degree) (m := q) (i := w) b c
+-  have s := Selects.of_count (Numbering.fin degree)
++  have b := step c pos (p := y) f t.2
++  let w := fun u => padded (upper base (pos u))
++    (P (Nat.clog d (q u)) t.2) (y u)
++  obtain ⟨l,r⟩ := Count.split_pair (n := fun _ => d) (m := q) (i := w) b c
++  have s := Selects.of_count (Numbering.fin d)
+@@ -52,0 +59,7 @@
++theorem route {q : U → ℕ} (c : Count k x q)
++    {p : ∀ u, Fin (q u)} (i : Count k x (fun u => (p u).val)) (a : Fin (degree*degree)) :
++    let z := fun u => routing graphs (by decide +kernel) (q u) (p u,a)
++    Count k x (fun u => (z u).1.val) ∧ Selects k x (fun u => (z u).2) :=
++  route_for (k := k) (x := x) (by decide +kernel) graphs
++    (fun {q} h pos {j} i a => padded_at (q := q) h pos (p := j) i a) c (p := p) i a
++

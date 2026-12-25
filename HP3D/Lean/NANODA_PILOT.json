@@ -1,0 +1,54 @@
+{
+  "checked_here": 2702,
+  "checker_exit": 0,
+  "checkpoints": 8,
+  "delivered_sha256": "885592eaea50fe3aaffeb9abd791ff97bf52dc64964afbd6f864147af544e7ff",
+  "finished": "2026-12-20T22:40:38+00:00",
+  "identity": {
+    "binary_sha256": "747bf952fc9ddf0b4464271237e8cefa24f7bad6a33476ad38aac46c675e0691",
+    "config_sha256": "34639f8f4918ca545b28f7229ca2a66038c3889fdf4a6e71eee15986cd05bede",
+    "driver_sha256": "0932be68990340c61e272b85f1cc7e15eba7e8db0f4b3c66875014c96acd0b3e",
+    "export": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bytes": 96989633,
+      "declarations": 9151,
+      "kinds": {
+        "axiom": 3,
+        "def": 4749,
+        "inductive": 284,
+        "opaque": 2,
+        "quot": 4,
+        "thm": 3473
+      },
+      "metadata": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      },
+      "order_sha256": "fe00796014dd06f08cac171f912d64fc753c7d7d9bf7720445fa1ad47682065b",
+      "roots": {},
+      "sha256": "885592eaea50fe3aaffeb9abd791ff97bf52dc64964afbd6f864147af544e7ff",
+      "strip_links": 6
+    },
+    "helper_sha256": "ffd4109de4fd352e0ea65a05e6982e367c1441d1129f5cfe00f17a69cb183c15",
+    "nanoda_rev": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "supervisor_sha256": "8e1cd02b23c5084b2b092610e4e50c1d0b1ed2a615ccd2572bf4958c27a77d1f"
+  },
+  "previous": 6449,
+  "private_test_group_killed": true,
+  "started": "2026-12-20T22:37:20+00:00",
+  "total_checked": 9151,
+  "workers": 2
+}

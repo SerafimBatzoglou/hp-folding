@@ -1,0 +1,46 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running Lean paranoid kernel on solution
+Lean paranoid kernel accepts the solution
+Running con-leche kernel on solution
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: parse done: 27173 fold records — 27165 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=0.9s (parse 0.9s)
+con-leche: install 0/27173 basis block ConLeche.BasisKind.eqK t=0.9s
+con-leche: install 5000/27173 def _private.Init.Data.List.Erase.0.List.mem_eraseP_of_neg.match_1_1 t=3.4s
+con-leche: install 10000/27173 theorem NPComplete.CookLevin.decListMachine_readBack_none t=3.8s
+con-leche: install 15000/27173 def CubicHP.Code.grow t=4.2s
+con-leche: install 20000/27173 theorem CubicHP.PortWalk.Graph.covariance t=4.6s
+con-leche: install 25000/27173 theorem CubicHP.Sim.Enumeration.advance t=5.0s
+con-leche: install done: 27173/27173 declarations installed, 26440 checks pending t=7.8s (install 6.8s)
+con-leche: check 5000/26440 theorem Multiset.zero_add t=9.3s
+con-leche: check 10000/26440 definition CubicHP.Machine.Stack.fork t=13.4s
+con-leche: check 15000/26440 definition CubicHP.Patch.pair t=16.0s
+con-leche: check 20000/26440 theorem CubicHP.Amplify.Amplifier.perfect t=20.3s
+con-leche: check 25000/26440 theorem CubicHP.Machine.Stack.Forms.Ready.spare t=39.6s
+con-leche: check done: 26440/26440 t=41.4s (check 33.5s)
+con-leche: done: parse 0.9s, install 6.8s, check 33.5s, 2 workers t=41.4s
+con-leche: accepted 27143 declarations (--verified)
+con-leche kernel accepts the solution
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: parse done: 27173 fold records — 27165 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=0.552s (parse 0.552s)
+con-ron: install 0/27173 basis t=0.552s
+con-ron: install 5000/27173 def _private.Init.Data.List.Erase.0.List.mem_eraseP_of_neg.match_1_1 t=2.394s
+con-ron: install 10000/27173 thm NPComplete.CookLevin.decListMachine_readBack_none t=2.817s
+con-ron: install 15000/27173 def CubicHP.Code.grow t=3.342s
+con-ron: install 20000/27173 thm CubicHP.PortWalk.Graph.covariance t=3.838s
+con-ron: install 25000/27173 thm CubicHP.Sim.Enumeration.advance t=4.367s
+con-ron: install done: 27173/27173 declarations installed, 26440 checks pending t=7.634s (install 7.082s)
+con-ron: check 5000/26440 theorem List.subperm_append_right t=8.559s
+con-ron: check 10000/26440 definition CubicHP.Machine.Stack.fork t=11.578s
+con-ron: check 15000/26440 definition CubicHP.Patch.pair t=13.522s
+con-ron: check 20000/26440 theorem CubicHP.Amplify.Amplifier.perfect t=16.793s
+con-ron: check 25000/26440 theorem CubicHP.Machine.Stack.Forms.Ready.spare t=33.558s
+con-ron: check done: 26440/26440 t=35.512s (check 27.878s)
+con-ron: done: parse 0.552s, install 7.082s, check 27.878s, 2 workers t=35.512s
+con-ron: accepted 27143 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

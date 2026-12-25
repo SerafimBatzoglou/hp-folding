@@ -1,0 +1,75 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+$ ./verify.sh
+Reusing 519 generated modules
+Lake confirmed current coverage through 71 gaps
+✔ [4249/4253] Built Ratio.Final (1.6s)
+✔ [4251/4253] Built Ratio (1.5s)
+Build completed successfully (4253 jobs).
+Audited 232324 declarations in 755 modules
+'Ratio.Fold.conflict_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Profiles.universal' depends on axioms: [propext, Quot.sound]
+'Ratio.via_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratio.TwoThirds : Prop
+'Ratio.Fold.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.verified_table' does not depend on any axioms
+'Ratio.route_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Graph.Physical.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Plan.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Catalog.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Window.test_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Cost.Reads.parseTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Cost.Gaps.thread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Machine.Stack.Fast.poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Walk.moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Cost.Parsed.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Cost.Emit.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Policy.render_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Profiles.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Cost.Solution.allWords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Policy.Sufficient.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.compile_profiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratio.compile_profiles {ι α β σ : Type} [Fintype α] [Fintype σ] {G : Ratio.Graph ι} {F : Ratio.Graph σ} (L : F.Lift G)
+  (M : F.Physical) {A : Ratio.Profiles G α} (a : A.Universal) {B : Ratio.Profiles G β} (layers : B.Layers)
+  (check : layers.Check Ratio.ShortPlan) : Ratio.TwoThirds
+'Ratio.Pack.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Pack.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Pack.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Lanes.bit_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Lanes.network_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Pack.mobile_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratio.Pack.mobile_suffices {α β : Type} [Fintype α] {A : Ratio.Profiles Ratio.Pack.mobile α} (a : A.Universal)
+  {B : Ratio.Profiles Ratio.Pack.mobile β} (layers : B.Layers) (check : layers.Check Ratio.ShortPlan) : Ratio.TwoThirds
+'Ratio.Lanes.certificateA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Lanes.all_lengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Lanes.remains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratio.Lanes.remains {β : Type} {B : Ratio.Profiles Ratio.Pack.mobile β} (layers : B.Layers)
+  (check : layers.Check Ratio.ShortPlan) : Ratio.TwoThirds
+'Ratio.large_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ratio.LargeResult : Prop :=
+∃ solve, Ratio.Timed solve ∧ ∀ (w : Ratio.Word) (g : Ratio.Fold w), Ratio.Large w (solve w).score g.score
+def Ratio.Large : Ratio.Word → ℕ → ℕ → Prop :=
+fun w s t => 5 * t ≤ 7 * s + 39 ∧ (73 ≤ List.count Ratio.Letter.H w → 2 * t ≤ 3 * s)
+'Ratio.Pack.case_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Band.Links.Checked.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Prefix.sound' depends on axioms: [propext, Quot.sound]
+'Ratio.Band.Rules.Valid.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Band.exact_of_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratio.Band.exact_of_71 {S : Ratio.Band.Stage} (p : Ratio.Band.Proved S 71) : Ratio.TwoThirds
+'Ratio.output_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.Band.path_ok' depends on axioms: [propext, Quot.sound]
+'Ratio.Band.complete71' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.certificateB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.twoThirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ratio.t13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratio.twoThirds : Ratio.TwoThirds
+Ratio.t13 :
+  ∃ solve,
+    Ratio.Timed solve ∧
+      ∀ (w : Ratio.Word), 2 * Ratio.optimum w ≤ 3 * (solve w).score ∧ 5 * Ratio.optimum w ≤ 7 * (solve w).score + 39
+def Ratio.Timed : ((w : Ratio.Word) → Ratio.Fold w) → Prop :=
+fun solve => Nonempty (NPComplete.CookLevin.TM0ComputableInPolyTime Ratio.letters id fun w => Ratio.output (solve w))
+def Ratio.TwoThirds : Prop :=
+∃ solve, Ratio.Timed solve ∧ ∀ (w : Ratio.Word) (other : Ratio.Fold w), Ratio.Guarantee (solve w).score other.score
+def Ratio.Guarantee : ℕ → ℕ → Prop :=
+fun s t => 2 * t ≤ 3 * s ∧ 5 * t ≤ 7 * s + 39

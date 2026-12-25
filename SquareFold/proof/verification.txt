@@ -1,0 +1,146 @@
+Square-lattice HP folding, 69/200, 20 December 2026
+Selected outputs from the component runs. See README.md for reproduction.
+
+Unit enumeration
+(0, 0) {(0, 0): Fraction(13207273, 200), (0, 1): Fraction(8479561, 10000), (0, 2): Fraction(5381, 25), (0, 3): Fraction(6, 1), (1, 0): Fraction(13449349, 10000), (1, 1): Fraction(11047, 2500), (1, 2): Fraction(12, 25), (2, 0): Fraction(11619, 1250), (2, 1): Fraction(11, 1250), (3, 0): Fraction(33, 1250)}
+(1, 0) {(0, 0): Fraction(110161, 50), (0, 1): Fraction(2634661, 2500), (0, 2): Fraction(5312, 25), (0, 3): Fraction(6, 1), (1, 0): Fraction(1331097, 1250), (1, 1): Fraction(12183, 2500), (1, 2): Fraction(12, 25), (2, 0): Fraction(2171, 250), (2, 1): Fraction(11, 1250), (3, 0): Fraction(33, 1250)}
+(0, 1) {(0, 0): Fraction(323911761, 2500), (0, 1): Fraction(1607411, 2500), (0, 2): Fraction(5462, 25), (0, 3): Fraction(6, 1), (1, 0): Fraction(4076527, 2500), (1, 1): Fraction(9933, 2500), (1, 2): Fraction(12, 25), (2, 0): Fraction(6208, 625), (2, 1): Fraction(11, 1250), (3, 0): Fraction(33, 1250)}
+coarse profiles 1276837506
+[292 request lines omitted]
+keys, max q, profiles, original comparisons 11660 34 214367988811 894
+
+Edge enumeration
+(450, 450) {(0, 0): 660363650, (0, 1): 7423361, (0, 2): 1046200, (0, 3): 10000, (1, 0): 13402961, (1, 1): 41744, (1, 2): 2400, (2, 0): 46344, (2, 1): 44, (3, 0): 44}
+(450, 451) {(0, 0): 1295647044, (0, 1): 5357244, (0, 2): 1062400, (0, 3): 10000, (1, 0): 16256532, (1, 1): 37288, (1, 2): 2400, (2, 0): 49532, (2, 1): 44, (3, 0): 44}
+(451, 450) {(0, 0): 22032200, (0, 1): 9496244, (0, 2): 1032400, (0, 3): 10000, (1, 0): 10605444, (1, 1): 46288, (1, 2): 2400, (2, 0): 43288, (2, 1): 44, (3, 0): 44}
+edge profiles 2552071964
+[292 request lines omitted]
+keys, max q, profiles, original comparisons 11632 34 214356967790 894
+
+Capacity 64
+coarse profiles 1276837506
+64 23 {'inventories': 288, 'refined': 4236}
+additional tie keys and profiles 28 11021021
+
+25 H sites per parity
+result 25 20 1387726940 1008380451 3405 120281 4780 366658 36592 149127 0
+leaf methods {'Z': 36592, 'C': 149127}
+physical walks 128
+
+26 H sites per parity
+[64 class audit lines omitted]
+result 26 21 2429851283 1783128569 27990 953360 41143 3368405 544768 1160006 0
+leaf methods {'R': 520851, 'C': 1160006, 'Z': 23917}
+physical walks 192
+
+Small orders and ray tests
+robust DP comparisons 3180
+words nodes tighter refined cases zip chain failures
+25946081 25950047 167 40 1130 121 464 0
+residual leaves 585 literal walks 1170
+possible exceptions to 35/104 54 57 60 63 66 69 72 75 78
+interval comparisons 33486
+totals from probes through errors 256151178 185099497 3777 107369 4533 299899 30566 121650 0
+rechecked 121650 paths and 30566 slides
+physical walks 636
+totals from probes through errors 320320101 232069791 394 13496 471 30463 2977 12490 0
+rechecked 12490 paths and 2977 slides
+physical walks 96
+suffix tests 229374
+recurrences 46837 exhaustive 44148 example 28
+physical walks 642 contacts 10669 example [36, 39]
+
+Drawing checks and short runs
+Drawing checks for bilateral
+126 states 1134 edges
+69 final states 625 rechecked edges 886 search edges
+Drawing checks for swing
+410 states including root 6748 edges
+310 states with root 5090 rechecked edges 5182 search edges
+Drawing checks for unit_switch
+6 states, 48 transitions, 72 output promises
+38 reachable states, 304 transitions
+Drawing checks for long_entry
+110 states with root 765 edges
+21 states with root 142 rechecked edges
+Drawing checks for restore
+280 states with root 5305 edges
+42 states with root 783 rechecked edges
+Drawing checks for coupled_marks
+states with root, transitions (216, 3014)
+states with root, closed edges, explored edges (177, 2468, 2818)
+Drawing checks for switch_ends
+174 states with root 1559 edges
+26 states with root 227 rechecked edges
+Drawing checks for flag_pairs
+states and edges (203, 3033) (102, 1519)
+states and edges (31, 453) (82, 1219)
+Drawing checks for matched_edges
+states including root, closed edges (850, 32266)
+states including root, closed edges (588, 22310)
+Drawing checks for outer_cap
+small q minima [3, 7, 12, 18, 24, 33]
+Counter({'inventories': 113380, 'incidence choices': 18})
+type configurations and minima [(1434, 3), (2785, 7), (5114, 12), (8810, 18), (14590, 24), (23126, 33)]
+inventories, incidence choices [135567, 18]
+Drawing checks for prior_double
+states with root, transitions (311, 4798)
+surviving states, rechecked edges (51, 790)
+Drawing checks for inner_turn
+states, ordinary and final checks (850, 32266, 20376)
+states, ordinary and final checks (588, 22310, 9392)
+Drawing checks for inserts
+states with root, transitions (323, 2995)
+states with root, replayed transitions (243, 2205)
+Drawing checks for marked_inserts
+states, feeds and final transitions (1176, 36406, 20904)
+states, replayed transitions, terminal tests (885, 25677, 9600)
+extremal classes 5 Counter({1: 6, 0: 2, 2: 2})
+marks, runs, cases, minimum 5 1 32 11
+marks, runs, cases, minimum 5 2 6656 12
+extremal classes 6 Counter({1: 4, 2: 1})
+marks, runs, cases, minimum 6 1 32 14
+marks, runs, cases, minimum 6 2 8192 15
+extremal classes 7 Counter({1: 2, 0: 1, 2: 1})
+marks, runs, cases, minimum 7 1 32 22
+marks, runs, cases, minimum 7 2 9728 20
+marks and minima 5 {1: 11, 2: 12}
+marks and minima 6 {1: 14, 2: 15}
+marks and minima 7 {1: 22, 2: 20}
+
+Directed credits
+directed marks and minimum 0 0
+directed marks and minimum 1 0
+directed marks and minimum 2 2
+directed marks and minimum 3 3
+directed marks and minimum 4 6
+directed marks and minimum 5 9
+directed marks and minimum 6 13
+directed marks and minimum 7 17
+directed marks and minimum 8 24
+directed marks and minimum 9 30
+directed marks and minimum 10 39
+directed marks and minimum 11 47
+extremal classes 5 Counter({1: 6, 0: 2, 2: 2})
+marks, runs, cases, minimum 5 1 32 11
+marks, runs, cases, minimum 5 2 6656 12
+extremal classes 6 Counter({1: 4, 2: 1})
+marks, runs, cases, minimum 6 1 32 14
+marks, runs, cases, minimum 6 2 8192 15
+extremal classes 7 Counter({1: 2, 0: 1, 2: 1})
+marks, runs, cases, minimum 7 1 32 22
+marks, runs, cases, minimum 7 2 9728 20
+marks and minima 5 {1: 11, 2: 12}
+marks and minima 6 {1: 14, 2: 15}
+marks and minima 7 {1: 22, 2: 20}
+extremal profiles [((5, 0), 2), ((5, 1), 6), ((5, 2), 2), ((6, 1), 4), ((6, 2), 1), ((7, 0), 1), ((7, 1), 2), ((7, 2), 1)]
+
+Exceptional orders
+doubles 19 orders up to reflection 26 walks {'inside': 74, 'before': 78, 'after': 96, 'none': 203, 'both': 81, 'walks': 64, 'contacts': 2166, 'need 1': 32, 'across': 38}
+doubles 20 orders up to reflection 8 walks {'inside': 96, 'before': 104, 'after': 139, 'none': 263, 'both': 104, 'walks': 84, 'contacts': 2843, 'need 1': 42, 'across': 51}
+doubles 21 orders up to reflection 192 walks {'inside': 817, 'before': 847, 'after': 835, 'none': 1537, 'both': 827, 'walks': 554, 'contacts': 19186, 'need 1': 277, 'across': 440}
+
+End-to-end tests
+exact comparisons 65534
+selection checks 2532
+additional walks {'driver': 232, 'all plans': 1847, 'small populations': 72}

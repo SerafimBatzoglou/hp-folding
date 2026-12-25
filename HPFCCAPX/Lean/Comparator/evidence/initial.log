@@ -1,0 +1,67 @@
+WARNING: Sandbox disabled, this run is not trustworthy.
+Running con-ron kernel on solution
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: parse done: 55884 fold records — 55876 declarations after the 8 built-in prelude records (8 stream copies of prelude records dropped) t=1.317s (parse 1.317s)
+con-ron: install 0/55884 basis t=1.317s
+con-ron: install 2000/55884 def Nat.Internal.Linear.Expr.brecOn.go t=2.949s
+con-ron: install 4000/55884 def Denumerable.nat t=3.094s
+con-ron: install 6000/55884 thm sup_comm t=3.225s
+con-ron: install 8000/55884 thm _private.Mathlib.Data.Multiset.UnionInter.0.Multiset.nodup_add._simp_1_1 t=3.394s
+con-ron: install 10000/55884 thm _private.NPComplete.RAMToTM.Generic.Machine.GenericSub.0.NPComplete.RAMToTM.Generic.sub_copyLhs_phase._proof_1_1 t=3.549s
+con-ron: install 12000/55884 thm _private.NPComplete.RAMToTM.Generic.Machine.GenericPrologue.0.NPComplete.RAMToTM.lookupD_bitLogRev._simp_1_4 t=3.745s
+con-ron: install 14000/55884 thm NPComplete.CookLevin.tape_move_right_prefix t=3.889s
+con-ron: install 16000/55884 thm NPComplete.RAMToTM.exists_cost_le_of_storeBounded t=4.026s
+con-ron: install 18000/55884 thm le_of_lt_or_eq t=4.220s
+con-ron: install 20000/55884 thm Set.nonempty_Ico t=4.415s
+con-ron: install 22000/55884 def Complex.ofReal t=4.648s
+con-ron: install 24000/55884 thm IsSemitopologicalSemiring.toContinuousAdd t=4.981s
+con-ron: install 26000/55884 thm Set.compl_empty_iff t=5.375s
+con-ron: install 28000/55884 thm Set.InjOn.eq_iff t=5.820s
+con-ron: install 30000/55884 thm Set.uIcc_of_ge t=6.283s
+con-ron: install 32000/55884 def UniformFun.uniformEquivProdArrow t=6.722s
+con-ron: install 34000/55884 thm FormalMultilinearSeries.derivSeries._proof_5 t=7.019s
+con-ron: install 36000/55884 thm Nat.cast_sum t=7.296s
+con-ron: install 38000/55884 thm ENat.toNatHom._proof_1 t=7.640s
+con-ron: install 40000/55884 def FccHP.Normalize.owner.match_1 t=7.924s
+con-ron: install 42000/55884 def FccHP.Issue.localize t=8.254s
+con-ron: install 44000/55884 thm FccHP.Table.Network.labels.eq_1 t=8.485s
+con-ron: install 46000/55884 thm Matrix.det_vandermonde_ne_zero_iff t=8.812s
+con-ron: install 48000/55884 thm FccHP.Tag.follows_iff t=9.142s
+con-ron: install 50000/55884 thm _private.FccHP.Pattern.0.FccHP.Fold.Rising.before_after._proof_1_9 t=10.264s
+con-ron: install 52000/55884 thm _private.FccHP.EmitTest.0.FccHP.Seven.test_cut._proof_1_13 t=10.812s
+con-ron: install 54000/55884 thm AddCon.ker._proof_1 t=11.536s
+con-ron: install done: 55884/55884 declarations installed, 54767 checks pending t=15.138s (install 13.821s)
+con-ron: check 2000/54767 definition Lean.Grind.AddCommMonoid.toAdd t=15.369s
+con-ron: check 4000/54767 theorem Classical.not_forall t=15.793s
+con-ron: check 6000/54767 theorem Fin.castPred_castSucc t=16.215s
+con-ron: check 8000/54767 definition NPComplete.RAMToTM.Generic.PrepState.casesOn t=16.739s
+con-ron: check 10000/54767 theorem NPComplete.RAMToTM.Generic.setIfLtCode_apply t=18.974s
+con-ron: check 12000/54767 theorem _private.NPComplete.RAMToTM.Generic.Machine.CallerAbiLocality.0.NPComplete.RAMToTM.Generic.run_pc_add_of_no_jump._proof_1_2 t=21.428s
+con-ron: check 14000/54767 definition List.filterMap_replicate.match_1 t=24.200s
+con-ron: check 16000/54767 theorem NPComplete.RAMToTM.timePoly._proof_2 t=31.652s
+con-ron: check 18000/54767 theorem Nat.xgcdAux_val t=32.758s
+con-ron: check 20000/54767 theorem Pi.addGroupWithOne._proof_5 t=34.216s
+con-ron: check 22000/54767 definition Filter.copy t=35.062s
+con-ron: check 24000/54767 theorem Real.toNNReal_pos t=35.520s
+con-ron: check 26000/54767 theorem _private.Mathlib.Order.Filter.Map.0.Filter.mem_comap_prodMk._simp_1_1 t=35.957s
+con-ron: check 28000/54767 theorem ENNReal.mul_lt_mul t=36.742s
+con-ron: check 30000/54767 theorem IsMaxFilter.comp_antitone t=37.659s
+con-ron: check 32000/54767 theorem _private.Mathlib.Order.MinMax.0.min_eq_iff._proof_1_1 t=38.636s
+con-ron: check 34000/54767 theorem Isometry.antilipschitzWith t=39.583s
+con-ron: check 36000/54767 theorem FormalMultilinearSeries.rightInv._proof_14 t=40.735s
+con-ron: check 38000/54767 definition _private.Mathlib.Tactic.NormNum.Result.0.Mathlib.Meta.NormNum.IsInt.to_isRat.match_1_1 t=42.759s
+con-ron: check 40000/54767 theorem _private.FccHP.KeepSkip.0.FccHP.Keep.cut_eq._proof_1_1 t=44.580s
+con-ron: check 42000/54767 theorem FccHP.FieldTable.Ops.next t=47.237s
+con-ron: check 44000/54767 definition OreLocalization.instMonoidWithZero t=48.488s
+con-ron: check 46000/54767 theorem _private.Mathlib.RingTheory.Multiplicity.0.emultiplicity_eq_of_dvd_of_not_dvd._simp_1_4 t=49.909s
+con-ron: check 48000/54767 theorem FccHP.Fold.Good.sole_mark t=57.619s
+con-ron: check 50000/54767 theorem _private.FccHP.CompareRows.0.FccHP.Fold.Post.orientation._proof_1_3 t=73.275s
+con-ron: check 52000/54767 theorem Submodule.gi._proof_2 t=79.996s
+con-ron: check 54000/54767 theorem _private.FccHP.RouteApproach.0.FccHP.Route.approach._proof_1_4 t=85.051s
+con-ron: check done: 54767/54767 t=88.870s (check 73.732s)
+con-ron: done: parse 1.317s, install 13.821s, check 73.732s, 2 workers t=88.870s
+con-ron: accepted 55854 declarations (--verified)
+con-ron kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

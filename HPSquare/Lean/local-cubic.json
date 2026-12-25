@@ -1,0 +1,11 @@
+{
+  "version": "1.3.0",
+  "packages": [
+    {
+      "name": "cubic_hp",
+      "type": "path",
+      "dir": "../../HPAPX/Lean",
+      "inherited": false
+    }
+  ]
+}

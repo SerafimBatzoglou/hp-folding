@@ -1,0 +1,54 @@
+207909 states, 7227 classes
+1 gaps, 3 profiles, minimum -3, refined 3, layouts 0
+2 gaps, 9 profiles, minimum -4, refined 9, layouts 0
+3 gaps, 25 profiles, minimum -5, refined 25, layouts 0
+4 gaps, 53 profiles, minimum -6, refined 48, layouts 0
+5 gaps, 112 profiles, minimum -7, refined 87, layouts 0
+6 gaps, 208 profiles, minimum -5, refined 131, layouts 0
+7 gaps, 356 profiles, minimum -6, refined 196, layouts 11
+8 gaps, 558 profiles, minimum -7, refined 294, layouts 5
+9 gaps, 694 profiles, minimum -5, refined 264, layouts 66
+10 gaps, 865 profiles, minimum -6, refined 351, layouts 61
+11 gaps, 939 profiles, minimum -4, refined 326, layouts 36
+12 gaps, 1090 profiles, minimum -5, refined 298, layouts 138
+13 gaps, 1302 profiles, minimum -3, refined 302, layouts 57
+14 gaps, 1531 profiles, minimum -4, refined 321, layouts 79
+15 gaps, 1736 profiles, minimum -2, refined 252, layouts 154
+16 gaps, 1917 profiles, minimum -3, refined 279, layouts 40
+17 gaps, 2072 profiles, minimum -1, refined 242, layouts 132
+18 gaps, 2411 profiles, minimum -2, refined 242, layouts 96
+19 gaps, 2726 profiles, minimum 0, refined 213, layouts 12
+20 gaps, 3250 profiles, minimum -1, refined 218, layouts 64
+21 gaps, 3529 profiles, minimum 1, refined 142, layouts 22
+22 gaps, 3720 profiles, minimum 0, refined 156, layouts 12
+23 gaps, 3632 profiles, minimum 2, refined 99, layouts 14
+24 gaps, 3612 profiles, minimum 1, refined 79, layouts 4
+25 gaps, 3450 profiles, minimum 3, refined 42, layouts 5
+26 gaps, 3189 profiles, minimum 2, refined 50, layouts 0
+27 gaps, 2945 profiles, minimum 4, refined 30, layouts 0
+28 gaps, 2787 profiles, minimum 3, refined 29, layouts 0
+29 gaps, 2650 profiles, minimum 5, refined 10, layouts 0
+30 gaps, 2680 profiles, minimum 4, refined 20, layouts 0
+31 gaps, 2518 profiles, minimum 6, refined 2, layouts 0
+32 gaps, 2327 profiles, minimum 5, refined 1, layouts 0
+33 gaps, 2089 profiles, minimum 7, refined 0, layouts 0
+34 gaps, 1902 profiles, minimum 6, refined 1, layouts 0
+35 gaps, 1707 profiles, minimum 7, refined 0, layouts 0
+40 gaps, 1972 profiles, minimum 9, refined 0, layouts 0
+45 gaps, 1779 profiles, minimum 10, refined 0, layouts 0
+50 gaps, 1846 profiles, minimum 11, refined 0, layouts 0
+55 gaps, 2217 profiles, minimum 12, refined 0, layouts 0
+60 gaps, 1939 profiles, minimum 13, refined 0, layouts 0
+65 gaps, 2337 profiles, minimum 14, refined 0, layouts 0
+70 gaps, 2699 profiles, minimum 15, refined 0, layouts 0
+71 gaps, 2896 profiles, minimum 15, refined 0, layouts 0
+407055 checked links, 3037579 family calls, 41754 direct checks, 1328 reversals, 1008 layouts
+Verified N = 1..71
+207909 states, 7227 classes
+14 S - 5 B - 0 N >= -43, 4442 profiles including empty, 13326 inclusions
+Audited 207909 states and 4779769 physical edges
+41754 independent upper bounds verified
+41754 physical winners verified, minimum margin 0 tight 1420
+7056 layout expansions verified
+11056 inputs, 23133 walks verified, 1025 using the extra layouts
+Completed the two-thirds replay

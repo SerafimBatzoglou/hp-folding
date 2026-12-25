@@ -1,0 +1,76 @@
+{
+  "checkpoint_key": "2115dae45cfa4cbb5ed8ea7bb3193c6bf94685525080fdbfff66137607e004fe",
+  "identity": {
+    "binary_sha256": "747bf952fc9ddf0b4464271237e8cefa24f7bad6a33476ad38aac46c675e0691",
+    "config_sha256": "34639f8f4918ca545b28f7229ca2a66038c3889fdf4a6e71eee15986cd05bede",
+    "driver_sha256": "0932be68990340c61e272b85f1cc7e15eba7e8db0f4b3c66875014c96acd0b3e",
+    "export": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "bytes": 14770610753,
+      "declarations": 555567,
+      "kinds": {
+        "axiom": 3,
+        "def": 250520,
+        "inductive": 1041,
+        "opaque": 2,
+        "quot": 4,
+        "thm": 301596
+      },
+      "metadata": {
+        "exporter": {
+          "name": "lean4export",
+          "version": "3.1.0"
+        },
+        "format": {
+          "version": "3.1.0"
+        },
+        "lean": {
+          "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+          "version": "4.36.0"
+        }
+      },
+      "order_sha256": "342f222248e6cc91b2fa57c1fc7f0cb10e06dfdfb41552615eaed32b7b71e653",
+      "roots": {
+        "HP3D.three_quarters": {
+          "proof": 110784041,
+          "type": 402684
+        },
+        "HP3D.three_quarters_against_all": {
+          "proof": 110784046,
+          "type": 110784051
+        },
+        "HP3D.three_quarters_machine": {
+          "proof": 110784047,
+          "type": 402682
+        },
+        "HP3D.three_quarters_optimum": {
+          "proof": 110784146,
+          "type": 110784062
+        }
+      },
+      "sha256": "502cb7c2d4aa27edde4ee72367240e98c1821323fe0829d3898a76b6a2436682",
+      "strip_links": 113974
+    },
+    "helper_sha256": "ffd4109de4fd352e0ea65a05e6982e367c1441d1129f5cfe00f17a69cb183c15",
+    "nanoda_rev": "7aa17cf6d5aca6a298db935f5a317076db2d1e25",
+    "supervisor_sha256": "8e1cd02b23c5084b2b092610e4e50c1d0b1ed2a615ccd2572bf4958c27a77d1f"
+  },
+  "manifest": {
+    "bytes": 14770610753,
+    "exporter_exit": 0,
+    "leanexport_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "roots": [
+      "HP3D.three_quarters_machine",
+      "HP3D.three_quarters_against_all",
+      "HP3D.three_quarters_optimum",
+      "HP3D.three_quarters"
+    ],
+    "sha256": "502cb7c2d4aa27edde4ee72367240e98c1821323fe0829d3898a76b6a2436682",
+    "source_commit": "d47acfb64cc607affcbbf115931df91a25959d4c",
+    "sources_sha256": "9a41079daa47f596a3f6ae8d0e4b5c320bd8fd00e2178851b145936fc76edf5e"
+  }
+}

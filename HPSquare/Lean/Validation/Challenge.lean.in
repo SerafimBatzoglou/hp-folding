@@ -1,0 +1,4 @@
+import Validation.Spec
+
+theorem SquareChallenge.squareHP :
+    ∀ U : SquareChallenge.Problem, U.APX → U.reduces :=

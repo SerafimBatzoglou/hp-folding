@@ -1,0 +1,33 @@
+{
+  "challenge_module": "Review.Challenge",
+  "solution_module": "Review.Solution",
+  "theorem_names": [
+    "HPReview.target",
+    "HPReview.reduction"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "Lean paranoid": [
+      "leanchecker-paranoid",
+      "--silent",
+      "--from-export"
+    ],
+    "con-leche": [
+      "con-leche",
+      "--verified",
+      "--jobs=2",
+      "--progress=5000"
+    ],
+    "con-ron": [
+      "con-ron",
+      "--verified",
+      "--jobs=2",
+      "--progress=5000"
+    ]
+  }
+}

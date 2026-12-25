@@ -1,0 +1,15 @@
+{
+  "driver_sha256": "747bf952fc9ddf0b4464271237e8cefa24f7bad6a33476ad38aac46c675e0691",
+  "footprint_threshold_tested": true,
+  "rejected": [
+    "invalid proof",
+    "extra axiom",
+    "changed export",
+    "reordered plan",
+    "damaged checkpoint"
+  ],
+  "stock_sha256": "91e01741597c3c88933dafc6b03f163726336027cd71edf4a325d20e50c0e2f6",
+  "survived_kill": 3,
+  "test_declarations": 14,
+  "verified_after_restart": 11
+}

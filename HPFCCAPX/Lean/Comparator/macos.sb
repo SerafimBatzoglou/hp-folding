@@ -1,0 +1,7 @@
+(version 1)
+(allow default)
+(deny network*)
+(deny file-read-data (subpath (param "USERHOME")))
+(allow file-read-data (subpath (param "TOOLCHAIN")) (subpath (param "INPUT")) (subpath (param "WORK")) (literal (param "CONFIG")))
+(deny file-write*)
+(allow file-write* (subpath (param "WORK")) (literal "/dev/null") (literal "/dev/tty"))

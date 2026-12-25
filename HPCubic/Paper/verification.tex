@@ -1,0 +1,60 @@
+\clearpage
+\section{Verification and reproducibility}\label{sec:verification}
+The electronic appendix is part of the proof. It contains the finite
+witnesses, the symbolic local drawings, independent arithmetic and
+geometry checks, and the full Lean sources. It takes no input from
+an optimizer, a search for counterexamples or an external proof log.
+
+\paragraph{Replaying the finite arguments.}
+From \file{Paper/}, run \file{make check} with Python 3.11 or later.
+The checks use only the standard library. The mixed check
+reconstructs the 646 trials of \cref{app:trial}, verifies 647,975
+inferences and rejects any undischarged assumption at a root.
+The row check verifies the edit prices at the multiplier endpoints.
+Of each 94-bit edge record it uses only the ten bits naming the
+successor. It recomputes all four transfers, so it need not trust
+the stored optimization hints. The drawing check reads the single
+paths without their lists of contact witnesses and also checks
+the two-turn table. The table check compares \cref{app:catalogue}
+with the export of the four Lean catalogues. The proofs for
+arbitrary input words, including all fixed circular drawings, are
+checked by \file{make formal}.
+
+\paragraph{Correspondence to the formal statement.}
+The Lean project uses version 4.36.0 with pinned dependencies.
+The main declaration is \file{CubicHP.Ratio.cubic_199_500_optimum}
+in \file{Lean/CubicHP/Verified.lean}. The theorem
+\file{all_words} in \file{CheckStatement.lean} spells this out in
+terms of injections, Manhattan distance and a set of ordered index
+pairs with \(i+1<j\). A single deterministic Turing machine and
+a single polynomial precede the quantifier over words. Input is
+one bit per residue. Each output step uses three bits indicating
+the \(x\)-axis, the \(y\)-axis and the negative direction, with
+both axis bits zero for the \(z\)-axis. This specifies the walk
+up to translation.
+
+The short file \file{PaperProof.lean} reassembles the circular cases
+and proves \cref{prop:pair} directly as \file{paired}. In particular,
+the mixed and circular estimates use the very same \(P\).
+The formal small-case theorem is \file{exact_fixed} in \file{Turns.lean}.
+The proof of \cref{lem:runs} here uses coarse explicit size bounds
+for the same routing construction. Tie choices among maximizing
+schedules and the order in which the fallback is tried can differ
+without affecting the proof. The machine theorem concerns the
+mathematical algorithm. The accompanying Python programs check
+certificates.
+
+\paragraph{Independent kernel check.}
+The dependency audit of the original theorem reaches all 646 trials,
+406 extra drawings and 971 graph batches. Nanoda 0.4.33 checked
+31,651 exported declarations, comprising 31,077 reachable declarations
+and 574 additional recursors. The only allowed axioms were
+\file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+The export identity, coverage and checker results are recorded in
+\file{Lean/NANODA_RESULT.json}. This independent run covers the
+original theorem, including its time bound. The new assembly in
+\file{PaperProof.lean} is checked with Lean. The verification guide
+also includes negative controls. For instance one mutated edge
+agrees with a legal drawing at all 23 minimum-length sites but
+creates two collisions when the final gap increases by two.
+The verifier rejects it.

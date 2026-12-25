@@ -1,0 +1,87 @@
+{
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "controllers": {
+    "prefix_controller": "1fea7eb0ec7826e63acc22b48d75f179f41e2c29bfdb3c657faece3a5c3cb4d1",
+    "prefix_key": "82dd70ad43389efaa98064d8116b24f3a0869c9f8fee5fba28e97fe063d74603",
+    "split_at": 69928,
+    "stream_controller": "467a5ade96cc0a5ce156574a8e402106ec0f5d7af1ff6ad125066a14d7524021",
+    "tail_controller": "a12bb6b7d809e1214bd32f931d5d97027726a5870be19c431fcfe53e52261876"
+  },
+  "decimal": {
+    "bytes": 38685975623,
+    "converted": 273497,
+    "decimal_sha256": "fd0a33be08be03d9e3a6ca746f8c9e23957a9734d29fb432288f46717ed64f05",
+    "largest_digits": 158703,
+    "python": "3.14.8",
+    "transport_sha256": "59903dbf711e72419b126fb162b486adda2240a58ffc4db3fc43428cee84899d"
+  },
+  "declarations": 191513,
+  "input_key": "67cfcb6a0cc359ccf746a35339115ca95d28a6da0279787b76cc4fbf4a31ea28",
+  "links": 60085,
+  "prefix": {
+    "checked": 69928,
+    "checked_here": 29192,
+    "checker_exit": 0,
+    "checkpoints": 769,
+    "delivery": {
+      "bytes": 3816374213,
+      "sha256": "6de29ac2a4b47728b6662263b3cd03beaaced02925aded09f37d81d6b47285b6"
+    },
+    "finished": "2026-12-23T05:27:03+00:00",
+    "flags_sha256": "468c917c9176198e8e786d23d4cd48c25d3b56837f18d727fc97518be4d41dfd",
+    "identity_key": "82dd70ad43389efaa98064d8116b24f3a0869c9f8fee5fba28e97fe063d74603",
+    "offset": 0,
+    "previous": 40736,
+    "started": "2026-12-23T00:15:51+00:00",
+    "workers": 4
+  },
+  "split_controls": {
+    "binary_sha256": "f56f34909d56dac9c6c562f995d8c4ef293903cb5efbec6b4b96cb1700d26d5e",
+    "controller_sha256": "a12bb6b7d809e1214bd32f931d5d97027726a5870be19c431fcfe53e52261876",
+    "prefix": 14,
+    "rejected": [
+      "incomplete prefix",
+      "overlap",
+      "different prefix bytes",
+      "ill-typed final proof",
+      "omitted final check"
+    ],
+    "remaining": 1
+  },
+  "statement": "SquareFold.Public.Theorem",
+  "statement_comparison": {
+    "different_binder_annotations": 1,
+    "different_binder_names": 13,
+    "leanexport_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "matched_declarations": 3869,
+    "matched_expressions": 236883,
+    "matched_records": 3423,
+    "statement": "SquareFold.Public.Theorem",
+    "statement_sha256": "69c394208ae6e2bd6d01d09fcd6071f33c42ec2b18e80d3ca9f953b2a4f3236a",
+    "theorem": "SquareFold.beyond_one_third",
+    "transport_sha256": "59903dbf711e72419b126fb162b486adda2240a58ffc4db3fc43428cee84899d"
+  },
+  "tail": {
+    "checked": 121585,
+    "checked_here": 121585,
+    "checker_exit": 0,
+    "checkpoints": 251,
+    "delivery": {
+      "bytes": 38685975623,
+      "prefix_bytes_compared": 3816374213,
+      "sha256": "fd0a33be08be03d9e3a6ca746f8c9e23957a9734d29fb432288f46717ed64f05"
+    },
+    "finished": "2026-12-23T08:24:58+00:00",
+    "flags_sha256": "5e7740a58f1ba0049badee860c6d4d11bc950f46d8f59d8ad332ac6c084ef606",
+    "identity_key": "bb6614e635f48029f85d8041d8b10d84dfdc1c6264074d369971ed831ec45e22",
+    "offset": 69928,
+    "previous": 0,
+    "started": "2026-12-23T05:28:01+00:00",
+    "workers": 3
+  },
+  "theorem": "SquareFold.beyond_one_third"
+}
